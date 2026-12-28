@@ -1191,3 +1191,22 @@ footer span {
     font-size: 11pt;
   }
 }
+.wind-data {
+  margin: 1.5rem 0;
+  padding: 0 1.1rem;
+  border: 1px solid currentColor;
+  border-radius: 0.6rem;
+}
+.wind-data summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.9rem 0;
+  line-height: 1.55;
+}
+.wind-data summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.wind-data[open] {
+  padding-bottom: 1rem;
+}

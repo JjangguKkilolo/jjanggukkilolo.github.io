@@ -77,14 +77,14 @@
       </section>
       <section id="team">
         <h2><span class="section-no">03</span>가지치기 비율에 따른 차이</h2>
-        <p>양자화 없이 가지치기만 해도 정밀도가 이만큼 떨어지는지 팀원의 실험 결과를 살펴봤습니다.</p>
+        <p>정밀도가 떨어진 이유가 양자화와 가지치기를 함께 적용했기 때문인지 궁금했습니다. 팀원이 가지치기만 한 결과와 비교했습니다.</p>
         <div class="table yolo-data"><table aria-label="팀 논문 표 1에서 발췌한 비교 조건"><thead><tr><th scope="col">실험 조건</th><th scope="col">mAP50</th><th scope="col">mAP50-95</th><th scope="col">추론 시간</th></tr></thead>
         <tbody><tr><th scope="row">기본 YOLOv8n</th><td>0.605</td><td>0.446</td><td>303.0ms</td></tr>
         <tr><th scope="row">5% 가지치기</th><td>0.606</td><td><b>0.446</b></td><td>66.7ms</td></tr>
         <tr><th scope="row">10% 가지치기</th><td>0.457</td><td>0.315</td><td>66.2ms</td></tr></tbody></table></div>
-        <p class="caption">coco128 평가 결과. 두 표 모두 논문 879쪽 표 1에서 발췌했습니다. T4에서 5회 측정한 조건은 제가 맡은 두 실험에 해당합니다.</p>
-        <p>가지치기 비율을 5%에서 10%로 늘리자 추론 시간은 0.5ms 줄고 mAP50-95는 0.446에서 0.315로 떨어졌습니다.</p>
-        <p class="result">논문 표에서 제가 실험한 INT8 양자화와 10% 가지치기 조합이 62.6ms로 가장 빨랐습니다. 다만 기본 모델의 정밀도를 유지하면서 추론 시간을 줄이려면 5% 가지치기만 적용한 쪽이 나았습니다(66.7ms, <span class="measure">mAP50-95</span> 0.446).</p>
+        <p>양자화 없이 10% 가지치기만 적용해도 <span class="measure">mAP50-95</span>는 0.315로 INT8을 함께 적용했을 때와 같았습니다. 5%만 가지치기했을 때는 기본 모델과 같은 0.446이었습니다.</p>
+        <p class="result">논문에서 추론 시간이 가장 짧은 건 제가 실험한 INT8과 10% 가지치기 조합이었습니다(62.6ms). 팀원이 5%만 가지치기한 모델은 4.1ms 더 걸렸지만 기본 모델의 정밀도를 유지했습니다(66.7ms).</p>
+        <p class="caption">두 표는 논문 879쪽 표 1의 coco128 평가 결과입니다. 제가 맡은 INT8 두 조건은 Tesla T4에서 각각 5회 측정했습니다. 팀원 실험의 장비와 측정 횟수는 확인하지 못해 추론 시간은 논문에 실린 값으로만 비교했습니다.</p>
       </section>
       <section id="paper">
         <h2><span class="section-no">04</span>논문</h2>

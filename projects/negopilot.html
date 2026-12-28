@@ -66,7 +66,7 @@
       <section id="contract">
         <h2><span class="section-no">01</span>협력사 검색과 후속 질문</h2>
         <p>거래할 업체를 정하기 전에도 구매 담당자가 지역이나 공정만으로 협력사를 찾을 수 있게 했습니다.</p>
-        <p>“부산 협력사 3곳 찾아줘”에 이어 “첫 번째 기업의 재무 상태도 알려줘”라고 물을 수 있습니다. 회사 이름을 다시 입력하지 않아도 되도록 앞선 답변의 번호와 업체 정보를 다음 질문에 함께 넘겼습니다.</p>
+        <p>“부산 협력사 3곳 찾아줘”에 이어 “첫 번째 기업의 재무 상태도 알려줘”라고 물어봤습니다. 두 번째 질문에는 업체 이름이 없어 앞서 보여 준 목록에서 첫 번째 업체를 찾아야 했습니다.</p>
         <h3>같은 대화에서 두 번 질문한 결과</h3>
         <div class="table"><table aria-label="협력사 검색과 후속 질문"><thead><tr><th scope="col">질문</th><th scope="col">호출한 MCP 도구</th><th scope="col">조회 결과</th></tr></thead>
         <tbody><tr><th scope="row">부산 협력사 3곳 찾아줘</th><td><code>search_suppliers</code></td><td>서로 다른 기업 3곳</td></tr>
@@ -74,10 +74,11 @@
         <p class="caption">로컬에서 Ollama와 MCP를 연결해 같은 대화에서 실행했습니다. 테스트 DB에는 공개 자료에서 가져온 기업 30곳과 가상 기업 120곳이 있습니다.</p>
         <h3>한 업체가 여러 공정을 맡는 경우</h3>
         <p>처음에는 공정별로 조회 결과가 한 줄씩 나왔습니다. 한 업체가 세 공정을 맡으면 세 곳을 요청해도 같은 업체만 세 번 나올 수 있었습니다.</p>
-        <ul class="points"><li>기업 수를 지정한 질문은 업체별로 대표 행을 하나씩 조회</li>
-        <li>후속 질문에 답할 수 있도록 최근 메시지 20개와 선택지 번호, 내용을 함께 전달</li>
-        <li>재무 수치를 조 단위로 잘못 환산한 경우 원화 금액과 단위를 대조해 재작성 요청</li></ul>
-        <p class="result">다시 질문했을 때 서로 다른 업체 세 곳이 나왔고, 후속 질문에서는 첫 번째 업체의 재무 정보를 원 단위로 확인했습니다.</p>
+        <p>업체 수를 지정하면 공정이 여러 개여도 업체별로 한 행만 가져오도록 조회 방식을 바꿨습니다. 그러자 서로 다른 세 곳이 나왔습니다. 다음 질문에는 최근 메시지 20개와 함께 앞서 보여 준 업체 목록과 번호를 넘겼습니다.</p>
+        <h3>업체는 맞게 찾았는데 금액이 달랐습니다</h3>
+        <p>첫 번째 업체의 재무 정보는 제대로 조회됐습니다. 그런데 모델이 답변을 쓰면서 금액을 조 단위로 잘못 환산했습니다.</p>
+        <p>답변에 적힌 숫자와 단위를 원래 조회한 원화 금액과 대조했습니다. 금액이 다르면 모델에 답변을 다시 쓰도록 요청하고 그래도 틀린 금액은 가렸습니다.</p>
+        <p class="result">같은 대화에서 다시 물었을 때 첫 번째 업체의 재무 정보를 원 단위로 확인할 수 있었습니다.</p>
         <div class="refs"><a href="https://github.com/NegoPilot/NegoPilot/pull/47" target="_blank" rel="noopener noreferrer">협력사 검색과 후속 질문 테스트 #47 <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/NegoPilot/NegoPilot/pull/256" target="_blank" rel="noopener noreferrer">협력사 조회와 필터 #256 <span aria-hidden="true">↗</span></a></div>
       </section>
@@ -105,17 +106,19 @@
       </section>
       <section id="confirm">
         <h2><span class="section-no">04</span>협상안 작성과 이력 관리</h2>
-        <p>법규 검토를 마친 뒤 구매 담당자가 지급 기한을 바꾸면 이전 검토가 어느 조건에 대한 결과인지 구분해야 했습니다.</p>
-        <ul class="points"><li>검토 결과와 협상안을 버전별로 저장하고 발송용 문서에서는 내부 협상 정보 제외</li>
-        <li>수정하는 사이에 새 버전이 저장되면 <code>base_revision</code>을 대조해 덮어쓰기 차단 (409)</li>
-        <li>생성, 수정, 재검사, 내보내기 요청에 <code>Idempotency-Key</code>를 적용해 재시도 시 중복 저장 방지</li></ul>
+        <p>발표 전에 협상안을 확인하다가 화면과 발송용 PDF의 인사말이 다른 걸 발견했습니다. 담당자가 확정 버튼을 누르면 에이전트가 인사말을 다시 썼고 새 문장은 발송본에만 들어갔습니다.</p>
+        <p>인사말을 고치는 시점을 법규 재검사 단계로 옮겼습니다. 문장이 달라지면 새 버전으로 저장해 화면에 보여 주고 담당자가 다시 확정한 뒤에만 파일을 만들었습니다.</p>
         <h3>지급 기한을 60일에서 45일로 바꾼 경우</h3>
-        <p>발표 전에 협상안을 확인하다가 화면과 발송용 PDF의 인사말이 다른 걸 발견했습니다. 확정 시점에 에이전트가 인사말을 다시 작성해 파일에만 반영하고 있었습니다.</p>
         <div class="table"><table aria-label="지급 기한을 변경한 로컬 테스트"><thead><tr><th scope="col">버전</th><th scope="col">변경 내용</th><th scope="col">처리</th></tr></thead>
         <tbody><tr><th scope="row">v1</th><td>최초 제안 60일</td><td>협상안 생성</td></tr>
         <tr><th scope="row">v2</th><td>구매 담당자가 45일로 수정</td><td>변경한 조건 재검사</td></tr>
         <tr><th scope="row">v3</th><td>인사말에도 45일 반영</td><td>새 문장을 화면에 표시한 뒤 다시 확정</td></tr></tbody></table></div>
-        <p>재검사에서 문장이 바뀔 때만 새 버전을 저장했습니다. 확정할 때는 문장을 고치지 않고 검토한 내용과 다르면 파일 생성을 중단했습니다. 다시 확정한 뒤 화면과 Mailpit에 도착한 PDF를 대조하니 두 곳 모두 지급 기한이 45일로 표시됐습니다.</p>
+        <p class="result">수정한 협상안을 다시 확정해 메일로 보냈습니다. 화면과 Mailpit에 도착한 PDF 모두 인사말에 지급 기한이 45일로 적혀 있었습니다.</p>
+        <h3>같은 협상안을 여러 번 수정하는 경우</h3>
+        <p>지급 기한이 60일일 때 받은 검토 결과를 45일로 바꾼 협상안에 그대로 쓸 수는 없었습니다. 어떤 조건으로 검토했는지 알 수 있도록 협상안과 검토 결과를 함께 저장했습니다.</p>
+        <ul class="points"><li>마지막으로 검토한 버전과 다르면 파일 생성을 중단하고 발송 문서에서는 내부 협상 정보 제외</li>
+        <li>수정하는 사이에 새 버전이 저장되면 <code>base_revision</code>을 대조해 덮어쓰기 차단 (409)</li>
+        <li>생성, 수정, 재검사, 내보내기 요청에 <code>Idempotency-Key</code>를 적용해 재시도 시 중복 저장 방지</li></ul>
         <div class="refs"><a href="https://github.com/NegoPilot/NegoPilot/pull/280" target="_blank" rel="noopener noreferrer">협상 작업 저장 API #280 <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/NegoPilot/NegoPilot/pull/308" target="_blank" rel="noopener noreferrer">지급 기한 변경 테스트 #308 <span aria-hidden="true">↗</span></a></div>
       </section>
@@ -140,6 +143,9 @@
         <p>공통 예외 처리기가 Spring의 HTTP 상태 코드를 덮어쓰고 있었습니다. Spring이 정한 상태 코드와 헤더를 유지하고 응답 본문만 서비스 형식에 맞췄습니다.</p>
         <ul class="points"><li>없는 API 요청은 500 → 404</li>
         <li>허용하지 않은 메서드는 500 → 405, 허용하는 메서드는 Allow 헤더에 표시</li></ul>
+        <h3>엑셀 검토 중 서버가 재시작된 경우</h3>
+        <p>엑셀로 올린 거래 조건을 검토하던 서버가 재시작되면 검토 중인 행을 모두 실패로 처리했습니다. 그러면 다른 서버가 처리 중인 행까지 실패로 바뀔 수 있었습니다.</p>
+        <p>그래서 서버가 한 행을 맡아 처리할 수 있는 시간(임대 시간)이 지났는지 확인했습니다. 시간이 지난 행만 <code>STALE_REVIEW</code>로 바꿔 다시 검토할 수 있게 했습니다.</p>
         <div class="refs"><a href="https://github.com/NegoPilot/NegoPilot/pull/81" target="_blank" rel="noopener noreferrer">회원 승인과 대화 이력 #81 <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/NegoPilot/NegoPilot/pull/93" target="_blank" rel="noopener noreferrer">로컬 DB 설정 #93 <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/NegoPilot/NegoPilot/pull/172" target="_blank" rel="noopener noreferrer">HTTP 회귀 테스트 #172 <span aria-hidden="true">↗</span></a>

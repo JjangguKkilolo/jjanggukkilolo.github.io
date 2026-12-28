@@ -50,34 +50,39 @@
       <div class="wrap reader">
         <aside>
           <div class="contents">
-            <b>Contents</b><a href="#part1">Baseline</a><a href="#part2">Tuning</a><a href="#part3">Feature importance</a
+            <b>Contents</b><a href="#part1">Baseline</a><a href="#part2">Weather match</a><a href="#part3">LSTM tuning</a
             ><a href="#part4">Follow-up</a><a class="external" href="../portfolio.html#cases">← All cases</a>
           </div>
         </aside>
         <article>
           <section id="part1">
             <h2><span>01</span> Baseline</h2>
-            <h3>Learning from a simpler model</h3>
-            <p>
-              A teammate used historical production from days with similar weather. It beat my initial model. We used
-              that result as our baseline for choosing which models to tune.
-            </p>
+            <h3>A teammate’s forecast beat my first model</h3>
+            <p>While I was deciding which model to try, the teammate who prepared the data used the actual power output from a past observation with similar weather. That forecast beat my first model.</p>
+            <p>My teammate suggested using this method as our baseline. We focused our tuning efforts on models that made smaller errors.</p>
           </section>
           <section id="part2">
-            <h2><span>02</span> Tuning</h2>
-            <h3>Controlling overfitting</h3>
-            <p>
-              Forecast error sometimes rose as training went on. I used dropout and early stopping and compared
-              configurations with random search and Bayesian optimization. Team LSTM NMAE fell from 22% to 18%.
-            </p>
-            <ol class="flow">
-              <li><strong>Weather</strong></li>
-              <li><strong>Baseline</strong></li>
-              <li><strong>LSTM tuning</strong></li>
-              <li><strong>NMAE</strong></li>
-            </ol>
+            <h2><span>02</span> Weather match</h2>
+            <h3>Finding a past observation for the same turbine</h3>
+            <p>For each turbine, the baseline scaled eight weather variables to a range of 0 to 1. It then multiplied wind speed by 100 so that differences in wind speed would count more heavily.</p>
+            <p>The prediction was the recorded power output for the past observation with the shortest Euclidean distance to the forecast.</p>
+            <details class="wind-data">
+              <summary>Random forest results for Yeonggwang</summary>
+              <p>Wind speed also ranked first in a separate random forest trained on data from Yeonggwang. Its importance was about 0.48, compared with 0.10 for temperature and 0.09 for pressure. These scores were computed after training the 100 trees. The baseline used a separate multiplier of 100 for wind speed.</p>
+              <figure>
+              <a class="photo" href="../../../assets/wind-importance.png"
+                ><img src="../../../assets/wind-importance.png" alt="Random forest feature importance for Yeonggwang"
+              /></a>
+              <figcaption>Random forest feature importance for Yeonggwang</figcaption>
+            </figure>
+            </details>
           </section>
-          <div class="compare">
+          <section id="part3">
+            <h2><span>03</span> LSTM tuning</h2>
+            <h3>When longer training increased the error</h3>
+            <p>Training a larger LSTM for longer sometimes made forecasts worse. I suspected overfitting, so I added dropout and stopped training when validation error stopped falling.</p>
+            <p>I used random search and Bayesian optimization to compare training settings. Our LSTM’s normalized mean absolute error (NMAE) fell from 22% to 18%.</p>
+            <div class="compare">
             <strong>Team LSTM error (NMAE)</strong>
             <div>
               Before
@@ -88,33 +93,12 @@
               <div class="bar"><i style="width: 74.45%"></i><span>18%</span></div>
             </div>
           </div>
-          <section id="part3">
-            <h2><span>03</span> Feature importance</h2>
-            <h3>Which weather variable mattered most?</h3>
-            <p>
-              The baseline gave wind speed extra weight. In a separate random forest trained on data from Yeonggwang, wind speed also ranked first in feature importance across 100 trees.
-            </p>
-            <figure>
-              <a class="photo" href="../../../assets/wind-importance.png"
-                ><img src="../../../assets/wind-importance.png" alt="Random forest feature importance for Yeonggwang"
-              /></a>
-              <figcaption>Random forest feature importance for Yeonggwang</figcaption>
-            </figure>
           </section>
           <section id="part4">
             <h2><span>04</span> Follow-up</h2>
-            <h3>After the competition</h3>
-            <p>
-              I repeated the analysis on my own using the same evaluation period and formula. My NMAE was 14%. That code
-              is private. The public repository contains the team baseline and RandomForest notebooks.
-            </p>
-            <a
-              class="external"
-              href="https://github.com/JjangguKkilolo/Windwise"
-              target="_blank"
-              rel="noopener noreferrer"
-              >GitHub ↗</a
-            >
+            <h3>Revisiting the competition data</h3>
+            <p>While studying for the Big Data Analysis Engineer exam, I learned about principal component analysis (PCA). I wanted to see if I could reduce the error further, so I applied PCA to the weather data on my own.</p>
+            <p>Using the same evaluation period and formula as in the competition, I measured an NMAE of 14%.</p>
           </section>
         </article>
       </div>

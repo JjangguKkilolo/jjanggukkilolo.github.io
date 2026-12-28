@@ -42,7 +42,7 @@
               <h1>WindWise</h1>
               <h3>풍력발전량 예측</h3>
               <p>팀원이 날씨가 가장 비슷했던 때의 발전량을 그대로 썼는데 제가 처음 고른 모델보다 정확했습니다. 이 방법을 기준으로 모델을 추렸습니다.</p>
-              <a class="btn" href="https://github.com/JjangguKkilolo/Windwise">GitHub 저장소 ↗</a>
+
             </div>
             <figure>
               <a class="photo" href="../../../assets/windwise.svg"
@@ -73,8 +73,8 @@
       </section>
       <nav class="rail" aria-label="프로젝트 목차">
         <div class="wrap">
-          <a href="#part1">배경</a><a href="#part2">예측 기준</a><a href="#part3">구조</a><a href="#part4">튜닝</a
-          ><a href="#part5">실험 결과</a><a href="#part6">재분석</a><a href="#part7">회고</a>
+          <a href="#part1">배경</a><a href="#part2">예측 기준</a><a href="#part3">기상 조건 비교</a><a href="#part4">튜닝</a
+          ><a href="#part5">실험 결과</a><a href="#part6">개인 실험</a><a href="#part7">회고</a>
         </div>
       </nav>
       <section id="part1" class="story light">
@@ -82,48 +82,45 @@
           <p class="kicker">01 배경</p>
           <h2>제가 고른 첫 모델보다 정확했던 방법</h2>
           <div class="copyarea">
-            <p>
-              처음에는 어떤 모델을 써야 예측이 가장 정확할지부터 고민했습니다. 그사이 데이터 전처리를 맡은 팀원은 간단한
-              방법으로 기준 모델을 만들었습니다.
-            </p>
-            <p>
-              팀원은 먼저 과거 기록에서 예측 시점과 기상 조건이 가장 비슷한 때를 찾았습니다. 풍속과 날씨가 비슷하다면
-              발전량도 비슷할 것으로 보고 당시 발전량을 그대로 예측값으로 썼습니다. 제가 고른 첫 모델보다 이 방법이 더
-              정확했습니다. 팀원의 제안대로 이 모델을 비교 기준으로 삼고 오차가 더 작은 모델에 집중했습니다.
-            </p>
+            <p>처음에는 어떤 모델을 써볼지 고민하는 데 시간을 많이 썼습니다. 그사이 전처리를 맡은 팀원이 과거에 날씨가 가장 비슷했던 때의 발전량을 그대로 예측값으로 써 봤습니다. 제가 처음 고른 모델보다 오차가 작았습니다.</p>
           </div>
         </div>
       </section>
       <section id="part2" class="story">
         <div class="wrap">
           <p class="kicker">02 예측 기준</p>
-          <h2>모델을 고를 때 필요한 기준</h2>
+          <h2>모델을 고르는 기준</h2>
           <div class="copyarea">
-            <div class="halves">
-              <div>
-                <h3>문제</h3>
-                <p>팀원이 과거 날씨를 비교해 만든 기준 모델이 제가 처음 고른 모델보다 정확했습니다.</p>
-              </div>
-              <div>
-                <h3>접근 방법</h3>
-                <p>기준 모델과 오차를 비교하며 LSTM의 학습 조건을 조정했습니다.</p>
-              </div>
-            </div>
+            <p>팀원은 자신이 만든 방법보다 예측 오차가 작은 모델부터 튜닝하자고 제안했습니다.</p>
+            <p>새 모델을 시험할 때마다 기준 모델과 오차를 비교했습니다. 그중 LSTM은 학습 조건을 바꿔 가며 얼마나 오차를 줄일 수 있는지 확인했습니다.</p>
           </div>
         </div>
       </section>
       <section id="part3" class="story light">
         <div class="wrap">
-          <p class="kicker">03 구조</p>
-          <h2>기상 자료에서 예측값까지</h2>
+          <p class="kicker">03 기상 조건 비교</p>
+          <h2>풍속 차이를 크게 반영한 이유</h2>
           <div class="copyarea">
-            <ol class="flow">
-              <li><strong>기상 관측값</strong></li>
-              <li><strong>기준 모델</strong></li>
-              <li><strong>LSTM 튜닝</strong></li>
-              <li><strong>NMAE 비교</strong></li>
-            </ol>
-            <p>팀원이 날씨가 가장 비슷했던 때의 발전량을 그대로 썼는데 제가 처음 고른 모델보다 정확했습니다. 이 방법을 기준으로 모델을 추렸습니다.</p>
+            <p>기온이나 습도가 비슷해도 바람이 다르게 불면 발전량은 달라집니다. 팀원이 만든 기준 모델은 기상 변수 8개를 0에서 1 사이로 정규화한 뒤 풍속에만 100을 곱했습니다.</p>
+            <p>같은 발전기의 과거 기록 중 예보와 유클리드 거리가 가장 짧은 시점을 찾아 당시 발전량을 예측값으로 썼습니다.</p>
+            <details class="wind-data">
+              <summary>영광 지역의 RandomForest 실험 결과</summary>
+              <p>영광 지역 데이터로 학습한 RandomForest에서도 풍속의 중요도가 약 0.48로 가장 높았습니다. 기온은 약 0.10, 기압은 약 0.09였습니다. 이 값은 트리 100개를 학습한 뒤 계산한 중요도입니다. 기준 모델에서는 거리를 계산하기 전에 풍속에 가중치를 줬습니다.</p>
+              <figure>
+              <a
+                aria-label="영광 기상 데이터 RandomForest 변수 중요도 그래프 확대"
+                class="photo"
+                href="../../../assets/wind-importance.png"
+                ><img
+                  alt="영광 기상 데이터 RandomForest 변수 중요도 그래프"
+                  height="545"
+                  loading="lazy"
+                  src="../../../assets/wind-importance.png"
+                  width="969"
+              /></a>
+              <figcaption>영광 지역 데이터로 학습한 RandomForest의 변수 중요도 (트리 100개)</figcaption>
+            </figure>
+            </details>
           </div>
         </div>
       </section>
@@ -132,12 +129,16 @@
           <p class="kicker">04 튜닝</p>
           <h2>과적합을 의심한 이유</h2>
           <div class="copyarea">
-            <p>
-              모델이 복잡해지고 학습 시간이 길어지면서 오히려 예측 오차가 커지기도 했습니다. 저는 과적합을 의심했습니다.
-              학습 중에 일부 뉴런을 무작위로 끄는 드롭아웃을 적용했습니다. 성능이 더 이상 좋아지지 않으면 학습을
-              멈추도록 EarlyStopping도 설정했습니다.
-            </p>
-            <p>랜덤 서치와 베이지안 최적화로 여러 학습 조건을 비교한 결과 팀의 LSTM 예측 오차는 4%p 줄었습니다.</p>
+            <p>LSTM의 구조를 복잡하게 만들고 학습 횟수를 늘렸는데 오히려 예측 오차가 커지기도 했습니다. 과적합을 의심해 학습 중 일부 뉴런을 무작위로 꺼 두는 드롭아웃을 적용했습니다. 검증 오차가 더 줄지 않으면 학습을 일찍 끝냈습니다.</p>
+          </div>
+        </div>
+      </section>
+      <section id="part5" class="story light">
+        <div class="wrap">
+          <p class="kicker">05 실험 결과</p>
+          <h2>LSTM 학습 조건을 바꾼 결과</h2>
+          <div class="copyarea">
+            <p>랜덤 서치와 베이지안 최적화로 학습 조건을 바꿔 가며 비교했습니다. 팀에서 실험한 LSTM의 예측 오차(NMAE)는 22%에서 18%로 줄었습니다.</p>
             <div class="table">
               <table aria-label="공모전 당시 팀의 LSTM 예측 오차">
                 <thead>
@@ -156,55 +157,17 @@
                 </tbody>
               </table>
             </div>
-            <p class="caption">
-              NMAE는 예측 오차를 나타내며 낮을수록 좋습니다. 표의 두 값은 팀에서 같은 LSTM 모델의 학습 조건을 바꾸기
-              전과 후에 측정한 결과입니다.
-            </p>
-          </div>
-        </div>
-      </section>
-      <section id="part5" class="story light">
-        <div class="wrap">
-          <p class="kicker">05 실험 결과</p>
-          <h2>RandomForest에서 가장 중요했던 변수</h2>
-          <div class="copyarea">
-            <p>팀원이 만든 기준 모델은 기상 변수 8개를 정규화한 뒤 풍속에만 100을 곱했습니다. 같은 발전기의 과거 기록 중 기상 조건이 가장 비슷한 시점을 찾을 때 풍속에 더 큰 비중을 둔 겁니다.</p>
-            <p>영광 지역 데이터로 따로 학습한 RandomForest에서도 풍속의 중요도가 가장 높았고 기온과 기압이 뒤를 이었습니다.</p>
-            <figure>
-              <a
-                aria-label="영광 기상 데이터 RandomForest 변수 중요도 그래프 확대"
-                class="photo"
-                href="../../../assets/wind-importance.png"
-                ><img
-                  alt="영광 기상 데이터 RandomForest 변수 중요도 그래프"
-                  height="545"
-                  loading="lazy"
-                  src="../../../assets/wind-importance.png"
-                  width="969"
-              /></a>
-              <figcaption>영광 지역 데이터로 학습한 RandomForest의 변수 중요도 (트리 100개)</figcaption>
-            </figure>
+            <p class="caption">두 값 모두 팀에서 실험한 LSTM의 예측 오차입니다. NMAE는 낮을수록 좋습니다.</p>
           </div>
         </div>
       </section>
       <section id="part6" class="story">
         <div class="wrap">
-          <p class="kicker">06 재분석</p>
-          <h2>같은 데이터로 다시 예측해 보니</h2>
+          <p class="kicker">06 개인 실험</p>
+          <h2>공모전 이후 다시 시도한 이유</h2>
           <div class="copyarea">
-            <p>
-              빅데이터분석기사 실기를 준비하면서 공모전 데이터를 혼자 다시 분석했습니다. 대회 때 쓴 평가 구간과 계산식을
-              그대로 적용한 결과 NMAE는 14%였습니다. 이 수치는 공모전 이후의 개인 평가 결과입니다. 해당 코드는 공개
-              저장소에 없습니다.
-            </p>
-            <p>공개 저장소에는 팀의 기준 모델과 RandomForest 실험 노트북이 있습니다.</p>
-            <a
-              class="outside source"
-              href="https://github.com/JjangguKkilolo/Windwise"
-              rel="noopener noreferrer"
-              target="_blank"
-              >WindWise 실험 노트북</a
-            >
+            <p>빅데이터분석기사 실기를 준비하면서 주성분 분석(PCA)을 배웠습니다. 공모전 때 오차를 더 줄이지 못한 게 아쉬워 당시 기상 데이터에 적용해 봤습니다.</p>
+            <p>공모전 때와 같은 평가 구간과 계산식으로 다시 구한 NMAE는 14%였습니다.</p>
           </div>
         </div>
       </section>

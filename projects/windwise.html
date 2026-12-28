@@ -55,40 +55,43 @@
   <div class="wrap reading">
     <nav class="toc" aria-label="이 글의 목차">
       <p>목차</p>
-      <a href="#baseline"><span>01</span>기준 모델 선정</a>
-      <a href="#search"><span>02</span>LSTM 과적합과 학습 조건</a>
-      <a href="#charts"><span>03</span>RandomForest의 변수 중요도</a>
+      <a href="#baseline"><span>01</span>기준 모델을 정한 계기</a>
+      <a href="#charts"><span>02</span>날씨가 비슷한 시점 찾기</a>
+      <a href="#search"><span>03</span>LSTM 과적합과 학습 조건</a>
       <a href="#recheck"><span>04</span>공모전 이후 개인 실험</a>
     </nav>
     <article class="article" aria-label="WindWise 개발 과정">
       <section id="baseline">
-        <h2><span class="section-no">01</span>기준 모델 선정</h2>
-        <p>한국동서발전 공모전에서 기상 예보를 바탕으로 풍력발전량을 예측했습니다. 팀장을 맡아 모델을 비교하고 학습 조건을 조정했습니다.</p>
-        <p>처음에는 어떤 모델을 써볼지 고민하는 데 시간을 많이 썼습니다. 그사이 전처리를 맡은 팀원이 과거에 날씨가 가장 비슷했던 때의 발전량을 그대로 예측값으로 써봤습니다. 제가 처음 고른 모델보다 오차가 작았습니다.</p>
-        <h3>팀원이 만든 기준 모델의 계산 방식</h3>
-        <ul class="points"><li>기온, 습도, 기압, 풍속 등 기상 변수 8개를 최솟값과 최댓값으로 정규화</li>
-        <li>풍속의 영향을 크게 반영하기 위해 정규화한 풍속에 100을 곱함</li>
-        <li>같은 발전기의 과거 기록 중 기상 변수의 유클리드 거리가 가장 짧은 시점의 발전량을 사용</li></ul>
-        <p>팀원의 제안대로 이 방법을 기준으로 삼고 오차가 더 작은 모델을 추려 튜닝했습니다.</p>
-        <div class="refs"><a href="https://github.com/JjangguKkilolo/Windwise/blob/0b723887e98fca438821bd6a5960a92510961793/WindWise_model_CODE.ipynb" target="_blank" rel="noopener noreferrer">기준 모델 코드 <span aria-hidden="true">↗</span></a></div>
-      </section>
-      <section id="search">
-        <h2><span class="section-no">02</span>LSTM 과적합과 학습 조건</h2>
-        <p>모델을 복잡하게 만들고 오래 학습시켰을 때 오히려 오차가 커지는 경우가 있었습니다. 과적합을 의심해 드롭아웃을 적용하고 검증 성능이 더 좋아지지 않으면 학습을 일찍 끝내도록 했습니다.</p>
-        <p>랜덤 서치와 베이지안 최적화로 학습 조건을 바꿔가며 비교했습니다.</p>
-        <figure class="evidence-chart"><strong>LSTM 예측 오차 (NMAE)</strong><div><span>튜닝 전</span><span class="track" aria-hidden="true"><i style="width:88%"></i></span><b>22%</b></div><div><span>튜닝 후</span><span class="track" aria-hidden="true"><i style="width:72%"></i></span><b>18%</b></div><figcaption>두 값 모두 팀에서 실험한 LSTM의 예측 오차입니다. 막대의 범위는 0~25%입니다.</figcaption></figure>
+        <h2><span class="section-no">01</span>기준 모델을 정한 계기</h2>
+        <p>한국동서발전 공모전에서 기상 예보로 풍력발전량을 예측했습니다. 저는 팀장을 맡아 모델별로 예측 오차를 비교하고 학습 조건을 조정했습니다.</p>
+        <p>처음에는 어떤 모델을 써볼지 고민하는 데 시간을 많이 썼습니다. 그사이 전처리를 맡은 팀원이 과거에 날씨가 가장 비슷했던 때의 발전량을 그대로 예측값으로 써 봤습니다. 제가 처음 고른 모델보다 오차가 작았습니다.</p>
+        <p>팀원은 이 방법을 기준으로 삼자고 제안했습니다. 그 뒤로는 새 모델을 시험할 때 기준 모델과 오차부터 비교했습니다. 오차가 더 작은 모델만 추려 학습 조건을 조정했습니다.</p>
       </section>
       <section id="charts">
-        <h2><span class="section-no">03</span>RandomForest의 변수 중요도</h2>
-        <p>팀원이 만든 기준 모델은 풍속에 가장 큰 가중치를 뒀습니다. 영광 지역 데이터로 따로 학습한 RandomForest에서도 풍속의 중요도가 가장 높았습니다.</p>
-        <p>트리 100개에서 계산한 변수 중요도는 풍속이 약 0.48, 기온이 약 0.10, 기압이 약 0.09였습니다.</p>
-        <figure><a class="photo" href="../assets/wind-importance.png" aria-label="영광 기상 데이터 RandomForest 변수 중요도 그래프 확대"><img src="../assets/wind-importance.png" width="969" height="545" loading="lazy" alt="영광 기상 데이터 RandomForest 변수 중요도 그래프"><span><svg class="ic i-expand" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a><figcaption>영광 지역 풍력발전량을 예측한 RandomForest의 변수 중요도 (feature_importances_)</figcaption></figure>
-        <div class="refs"><a href="https://github.com/JjangguKkilolo/Windwise/blob/0b723887e98fca438821bd6a5960a92510961793/model_1_Forest.ipynb" target="_blank" rel="noopener noreferrer">RandomForest 실험 코드 <span aria-hidden="true">↗</span></a></div>
+        <h2><span class="section-no">02</span>날씨가 비슷한 시점 찾기</h2>
+        <p>같은 발전기에서 기온과 습도가 비슷해도 바람이 다르게 불면 발전량은 달라집니다. 팀원이 만든 기준 모델은 과거 기록을 찾을 때 풍속 차이를 가장 크게 반영했습니다.</p>
+        <ul class="points"><li>기온, 습도, 기압, 풍속 등 기상 변수 8개를 각각 최솟값과 최댓값을 기준으로 0에서 1 사이로 변환</li>
+        <li>풍속에만 100을 곱한 뒤 예보와 같은 발전기의 과거 기상 기록 사이의 유클리드 거리 계산</li>
+        <li>거리가 가장 짧은 시점의 실제 발전량을 예측값으로 사용</li></ul>
+        <details class="supplement">
+          <summary>영광 지역의 RandomForest 실험 결과</summary>
+          <p>영광 지역 데이터로 학습한 RandomForest에서도 풍속의 중요도가 약 0.48로 가장 높았습니다. 기온은 약 0.10, 기압은 약 0.09였습니다.</p>
+          <p>기준 모델에서 풍속에 곱한 100은 거리를 계산할 때 정한 가중치입니다. 아래 그래프는 RandomForest를 학습한 뒤 각 변수가 예측에 얼마나 기여했는지 나타낸 값입니다.</p>
+          <figure><a class="photo" href="../assets/wind-importance.png" aria-label="영광 기상 데이터 RandomForest 변수 중요도 그래프 확대"><img src="../assets/wind-importance.png" width="969" height="545" loading="lazy" alt="영광 기상 데이터 RandomForest 변수 중요도 그래프"><span><svg class="ic i-expand" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a><figcaption>영광 지역 기상 데이터로 학습한 RandomForest의 변수 중요도 (트리 100개)</figcaption></figure>
+        </details>
+      </section>
+      <section id="search">
+        <h2><span class="section-no">03</span>LSTM 과적합과 학습 조건</h2>
+        <p>LSTM을 더 복잡하게 만들고 학습 횟수를 늘렸는데 오히려 예측 오차가 커지는 경우가 있었습니다. 과적합을 의심해 학습 방법을 두 가지 바꿨습니다.</p>
+        <ul class="points"><li>학습할 때 일부 뉴런을 무작위로 꺼 두는 드롭아웃 적용</li>
+        <li>학습 횟수를 다 채우지 않아도 검증 오차가 더 줄지 않으면 학습 종료</li></ul>
+        <p>랜덤 서치와 베이지안 최적화로 학습 조건을 바꿔 가며 비교했습니다. 팀에서 처음 실험한 LSTM의 오차는 22%였고 튜닝을 마쳤을 때는 18%였습니다.</p>
+        <figure class="evidence-chart"><strong>LSTM 예측 오차 (NMAE)</strong><div><span>튜닝 전</span><span class="track" aria-hidden="true"><i style="width:88%"></i></span><b>22%</b></div><div><span>튜닝 후</span><span class="track" aria-hidden="true"><i style="width:72%"></i></span><b>18%</b></div><figcaption>팀에서 LSTM의 학습 조건을 바꾸기 전과 후의 오차입니다. NMAE는 낮을수록 좋습니다. 그래프 범위는 0~25%입니다.</figcaption></figure>
       </section>
       <section id="recheck">
         <h2><span class="section-no">04</span>공모전 이후 개인 실험</h2>
-        <p>빅데이터분석기사 실기를 준비하면서 공모전 데이터를 다시 분석했습니다. 당시 평가 구간과 계산식을 그대로 적용했을 때 NMAE는 14%였습니다.</p>
-        <p class="caption">14%는 공모전이 끝난 뒤 개인적으로 측정한 값입니다. 공개 저장소에는 팀의 기준 모델과 RandomForest 실험 코드가 있습니다.</p>
+        <p>빅데이터분석기사 실기를 준비하면서 주성분 분석(PCA)을 배웠습니다. 공모전 때 오차를 더 줄이지 못한 게 아쉬워 당시 기상 데이터에 적용해 봤습니다.</p>
+        <p>평가 구간과 계산식은 공모전 때와 같게 두고 다시 구한 NMAE는 14%였습니다.</p>
       </section>
     </article>
   </div>

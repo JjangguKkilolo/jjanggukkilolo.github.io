@@ -64,6 +64,7 @@
             </p>
             <h3>Finding distinct suppliers</h3>
             <p>One supplier could handle several processes. Counting each process as a company produced duplicates. I selected one row per company and kept the numbered results in the conversation history. A local test returned three different suppliers in Busan and retrieved financial data for the first one.</p>
+            <p>The model found the right supplier but converted a financial figure to trillions of won incorrectly. I checked the amount and unit against the original value in won. If they disagreed, I asked the model to rewrite the answer and hid any figure that was still wrong.</p>
             <a class="external" href="https://github.com/NegoPilot/NegoPilot/pull/47" target="_blank" rel="noopener noreferrer">Chat test #47 ↗</a>
           </section>
           <section id="part2">
