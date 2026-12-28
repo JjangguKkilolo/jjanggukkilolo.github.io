@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>학자금 납입증명서에서 학기별 수업료 구분하기 | 조승진</title>
+    <meta
+      name="description"
+      content="조승진의 AI 에이전트 개발 포트폴리오. 증빙 OCR과 구매 협상 서비스 및 예측 모델 실험을 소개합니다."
+    />
+    <link rel="canonical" href="https://jjanggukkilolo.github.io/sky/portfolio/gyubee.html" />
+    <meta property="og:title" content="학자금 납입증명서에서 학기별 수업료 구분하기 | 조승진" />
+    <meta
+      property="og:description"
+      content="조승진의 AI 에이전트 개발 포트폴리오. 증빙 OCR과 구매 협상 서비스 및 예측 모델 실험을 소개합니다."
+    />
+    <meta property="og:url" content="https://jjanggukkilolo.github.io/sky/portfolio/gyubee.html" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="../../assets/mark.svg" />
+    <link rel="stylesheet" href="../../sky/style.css" />
+    <script defer src="../../sky/ui.js"></script>
+  </head>
+  <body id="top" class="sky">
+    <a class="skip" href="#main">본문으로 건너뛰기</a>
+    <main id="main">
+      <div class="sky-bg">
+        <header class="wrap">
+          <a href="../" class="signature" aria-label="Seungjin Jo">Seungjin Jo</a>
+          <nav class="other-nav">
+            <a href="../#top">홈</a><a href="../#about">소개</a><a href="../#skills">기술</a
+            ><a href="../#projects">프로젝트</a><a href="../#activities">활동</a>
+          </nav>
+          <a class="lang" href="../en/portfolio/gyubee.html" hreflang="en">EN</a>
+        </header>
+        <div class="wrap case-head">
+          <div class="brief"><span>CASE 01</span>　규비 / 복리후생 증빙 검수</div>
+          <h1>학자금 납입증명서에서 학기별 수업료 구분하기</h1>
+          <p class="lead">
+            수업료가 같으면 금액만 보고 학기를 구분할 수 없었습니다.<br />표에서 금액과 같은 행에 있는 학기와 같은 열의
+            항목명을 찾았습니다.
+          </p>
+          <div class="stats">
+            <div><strong>100건</strong><small>가상 납입증명서</small></div>
+            <div><strong>82.0%</strong><small>항목명과 금액 일치</small></div>
+            <div><strong>67.6%</strong><small>학기까지 일치</small></div>
+          </div>
+          <p class="brief">2026.11 ~ 2026.12　SKALA 4기 최종 팀 프로젝트</p>
+          <p class="brief">증빙 OCR 개발과 규정 검사 연동 / Python / PaddleOCR-VL / PP-OCRv5</p>
+        </div>
+      </div>
+      <div class="wrap reader">
+        <aside>
+          <div class="contents">
+            <b>목차</b><a href="#part1">학기와 항목 구분</a><a href="#part2">표 인식과 마스킹</a
+            ><a href="#part3">두 가지 평가 기준</a><a href="#part4">같은 수업료 구분하기</a
+            ><a class="external" href="../portfolio.html#cases">← 전체 사례 보기</a>
+          </div>
+        </aside>
+        <article>
+          <section id="part1">
+            <h2><span>01</span> 학기와 항목 구분</h2>
+            <h3>금액만 읽으면 담당자가 표를 다시 봐야 합니다</h3>
+            <p>
+              규비는 직원이 제출한 증빙을 사내 복리후생 규정과 대조하는 서비스입니다. 인사 담당자는 증빙 원본과 검수
+              근거를 보고 지원 여부를 결정합니다.
+            </p>
+            <p>
+              제가 맡은 일은 납입증명서를 읽고 그 결과를 규정 검사에 넘기는 것이었습니다. 금액만 넘기면 담당자가 원본을
+              열어 수업료인지 장학금인지 다시 확인해야 합니다. 그래서 각 금액이 표의 어느 행과 열에 있었는지도 함께
+              전달했습니다.
+            </p>
+            <figure>
+              <a
+                aria-label="규비의 HR 검수 상세와 학자금 신청 및 지원 기준 관리 화면 확대"
+                class="photo"
+                href="./../../assets/gyubee.webp"
+                ><img
+                  alt="규비의 HR 검수 상세와 학자금 신청 및 지원 기준 관리 화면"
+                  height="1020"
+                  loading="lazy"
+                  src="./../../assets/gyubee.webp"
+                  width="1600"
+              /></a>
+              <figcaption>
+                가상 데이터로 시연한 규비 화면입니다. 왼쪽의 검수 상세 화면에 검수 결과와 증빙 원본이 나란히 보입니다.
+              </figcaption>
+            </figure>
+          </section>
+          <section id="part2">
+            <h2><span>02</span> 표 인식과 마스킹</h2>
+            <h3>빠진 금액을 채우는 기준</h3>
+            <ol aria-label="학자금 증빙 처리 과정" class="flow">
+              <li><strong>표 인식</strong><span>PaddleOCR-VL</span></li>
+              <li><strong>누락 금액 탐색</strong><span>PP-OCRv5</span></li>
+              <li><strong>행과 열 대조</strong><span>학기와 항목 연결</span></li>
+              <li><strong>규정 검사</strong><span>합산 또는 보류</span></li>
+            </ol>
+            <p>
+              먼저 PaddleOCR-VL로 표를 읽었습니다. 빠진 금액은 PP-OCRv5로 다시 찾은 뒤 PDF의 표 구분선과 글자 좌표를
+              대조했습니다. 행과 열의 머리글을 보고 어느 칸에 들어갈지 확실할 때만 금액을 채웠습니다.
+            </p>
+            <p>머리글을 읽지 못한 금액은 다른 학기나 항목에 잘못 더할 수 있어 합산을 보류했습니다.</p>
+            <h3>외부 API에 보내기 전에 가린 정보</h3>
+            <p>
+              외부 API에 증빙을 보내기 전에 전화번호와 학번의 표기를 통일해 가렸습니다. OCR이 전화번호를 끊어 읽은
+              경우에는 숫자를 다시 이어 붙인 뒤 가렸습니다. 납입일은 인사 담당자가 검수할 때 필요해 그대로 뒀습니다.
+            </p>
+            <p>
+              이름은 신청 정보와 일치할 때만 가립니다. OCR이 이름을 한 글자라도 잘못 읽으면 이름이 그대로 남을 수
+              있습니다.
+            </p>
+          </section>
+          <section id="part3">
+            <h2><span>03</span> 두 가지 평가 기준</h2>
+            <h3>학기까지 대조하자 OCR 표의 일치율이 더 높았습니다</h3>
+            <p>
+              가상 납입증명서 100건을 대상으로 OCR이 읽은 표와 규정 검수 결과를 같은 정답표로 채점했습니다. 항목명과
+              금액만 보면 규정 검수 결과가 더 정확했습니다. 학기까지 비교했을 때는 OCR 표에서 정답과 일치한 항목이 29개
+              더 많았습니다.
+            </p>
+            <p class="caption scoring">0원과 합계를 제외한 239개 항목 중 학기가 적힌 항목은 219개였습니다.</p>
+            <div class="table">
+              <table aria-label="가상 증빙의 개별 항목 일치율">
+                <thead>
+                  <tr>
+                    <th scope="col">일치 조건</th>
+                    <th scope="col">OCR 표 대조</th>
+                    <th scope="col">규정 검수</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">항목명과 금액</th>
+                    <td><b>78.2%</b><small>187 / 239</small></td>
+                    <td><b>82.0%</b><small>196 / 239</small></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">학기까지 포함</th>
+                    <td><b>80.8%</b><small>177 / 219</small></td>
+                    <td><b>67.6%</b><small>148 / 219</small></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              OCR 표에서는 금액이 적힌 행과 열을 따라가면 학기를 확인할 수 있습니다. 규정 검수 결과에는 항목명과 금액만
+              한 쌍으로 남고 학기는 별도 목록에 저장됩니다. 그래서 채점할 때는 검수 근거로 인용된 문장과 표에서 각
+              금액이 어느 학기에 해당하는지 확인했습니다.
+            </p>
+          </section>
+          <div class="compare">
+            <strong>규정 검수 일치율</strong>
+            <div>
+              항목명과 금액
+              <div class="bar"><i style="width: 82%"></i><span>82.0%</span></div>
+            </div>
+            <div>
+              학기까지 포함
+              <div class="bar"><i style="width: 67.6%"></i><span>67.6%</span></div>
+            </div>
+          </div>
+          <section id="part4">
+            <h2><span>04</span> 같은 수업료 구분하기</h2>
+            <h3>두 번 적힌 372만 원을 구분하는 방법</h3>
+            <p>
+              개발 중에 테스트한 가상 납입증명서 한 장에서 세 항목을 옮겼습니다. 두 학기 모두 수업료는 372만 원이지만
+              2학기에는 장학금이 20만 원 줄어 그만큼 더 내야 했습니다.
+            </p>
+            <div class="table">
+              <table aria-label="가상 납입증명서의 학기별 수업료와 장학금 및 실납부액">
+                <thead>
+                  <tr>
+                    <th scope="col">학기</th>
+                    <th scope="col">수업료</th>
+                    <th scope="col">장학금</th>
+                    <th scope="col">실납부액</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">1학기</th>
+                    <td>372만 원</td>
+                    <td>120만 원</td>
+                    <td>252만 원</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2학기</th>
+                    <td>372만 원</td>
+                    <td>100만 원</td>
+                    <td>272만 원</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              두 번째 372만 원에서 왼쪽을 보면 ‘2학기’가 보입니다. 위로는 1학기 금액을 한 칸 지나야 ‘수업료’가 나옵니다.
+              OCR은 같은 행의 ‘2학기’와 같은 열의 ‘수업료’를 찾아 이 금액에 연결했습니다.
+            </p>
+            <p>
+              두 번째 금액을 1학기 수업료로 연결하면 행이 다르고 2학기 장학금으로 연결하면 열이 다릅니다. 이 표로 검증
+              코드를 실행했을 때 두 경우 모두 걸러졌습니다.
+            </p>
+            <aside class="note">
+              <strong>이 증명서 한 장에서 확인한 결과</strong>
+              <p>
+                저장된 OCR 결과에서 학기별 다섯 항목과 실납부액 합계 524만 원까지 총 11칸이 정답표와 일치했습니다.
+                이때는 100건 평가에서 제외한 0원 항목과 합계도 채점했습니다.
+              </p>
+            </aside>
+          </section>
+        </article>
+      </div>
+      <div class="wrap pager">
+        <a href="yolov8.html">← 이전 사례<b>YOLOv8</b></a
+        ><a href="negopilot.html">다음 사례 →<b>NegoPilot</b></a>
+      </div>
+    </main>
+    <footer class="wrap">
+      <span>© 2026 조승진</span><a href="mailto:seungjin001115@gmail.com">Email ↗</a
+      ><a href="https://github.com/JjangguKkilolo">GitHub ↗</a
+      ><a href="https://solved.ac/profile/jsj0015">solved.ac ↗</a><a href="#top">맨 위로 ↑</a>
+    </footer>
+    <dialog aria-label="이미지 확대"><button aria-label="닫기" type="button">×</button><img alt="" /></dialog>
+  </body>
+</html>

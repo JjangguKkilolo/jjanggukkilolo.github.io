@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Keeping an approved offer in sync with its PDF | Seungjin Jo</title>
+    <meta
+      name="description"
+      content="Seungjin Jo develops OCR pipelines and connects AI agents to applications. Project notes, experiments and resume."
+    />
+    <link rel="canonical" href="https://jjanggukkilolo.github.io/sky/en/portfolio/negopilot.html" />
+    <meta property="og:title" content="Keeping an approved offer in sync with its PDF | Seungjin Jo" />
+    <meta
+      property="og:description"
+      content="Seungjin Jo develops OCR pipelines and connects AI agents to applications. Project notes, experiments and resume."
+    />
+    <meta property="og:url" content="https://jjanggukkilolo.github.io/sky/en/portfolio/negopilot.html" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="../../../assets/mark.svg" />
+    <link rel="stylesheet" href="../../../sky/style.css" />
+    <script defer src="../../../sky/ui.js"></script>
+  </head>
+  <body id="top" class="sky">
+    <a class="skip" href="#main">Skip to content</a>
+    <main id="main">
+      <div class="sky-bg">
+        <header class="wrap">
+          <a href="../" class="signature" aria-label="Seungjin Jo">Seungjin Jo</a>
+          <nav class="other-nav">
+            <a href="../#top">Home</a><a href="../#about">About</a><a href="../#skills">Skills</a
+            ><a href="../#projects">Projects</a><a href="../#activities">Activities</a>
+          </nav>
+          <a class="lang" href="../../portfolio/negopilot.html" hreflang="ko">KO</a>
+        </header>
+        <div class="wrap case-head">
+          <div class="brief"><span>CASE 02</span>　NegoPilot / Purchasing negotiation agent</div>
+          <h1>Keeping an approved offer in sync with its PDF</h1>
+          <p class="lead">
+            The agent rewrote the greeting as the buyer approved the offer.<br />I stored changes as new versions and
+            stopped approvals on mismatches.
+          </p>
+          <div class="stats">
+            <div><strong>6</strong><small>Team members</small></div>
+            <div><strong>21</strong><small>My merged pull requests</small></div>
+            <div><strong>404 / 405</strong><small>Responses previously mapped to 500</small></div>
+          </div>
+          <p class="brief">2026.10.19 ~ 10.26　SKALA 4 team project</p>
+          <p class="brief">Spring backend and agent integration / Spring / OpenAPI / MCP / FastAPI</p>
+        </div>
+      </div>
+      <div class="wrap reader">
+        <aside>
+          <div class="contents">
+            <b>Contents</b><a href="#part1">Contract</a><a href="#part2">Error handling</a
+            ><a href="#part3">HTTP status</a><a href="#part4">Versioning</a
+            ><a class="external" href="../portfolio.html#cases">← All cases</a>
+          </div>
+        </aside>
+        <article>
+          <section id="part1">
+            <h2><span>01</span> Contract</h2>
+            <h3>Working across two servers</h3>
+            <p>
+              I integrated the Spring backend with an AI agent developed by teammates. We defined requests, responses
+              and errors in OpenAPI before implementation. The agent uses MCP to retrieve supplier and regulatory
+              information.
+            </p>
+          </section>
+          <section id="part2">
+            <h2><span>02</span> Error handling</h2>
+            <h3>A missing quote looked like a server error</h3>
+            <p>
+              Spring had no place to store RFQ_NOT_FOUND. I updated the shared Python model and the Spring chat history
+              to preserve four public error codes. Older messages still load without the new field.
+            </p>
+            <ol class="flow">
+              <li><strong>Buyer</strong></li>
+              <li><strong>Spring API</strong></li>
+              <li><strong>AI agent</strong></li>
+              <li><strong>MCP server</strong></li>
+            </ol>
+          </section>
+          <section id="part3">
+            <h2><span>03</span> HTTP status</h2>
+            <h3>Preserving the original status</h3>
+            <p>
+              A general handler converted unknown routes and unsupported methods to 500 errors. I retained the 404 or
+              405 response and the Allow header, then verified them with regression tests.
+            </p>
+          </section>
+          <div class="compare">
+            <strong>HTTP</strong>
+            <p>500 → 404</p>
+            <p>500 → 405 + Allow</p>
+          </div>
+          <section id="part4">
+            <h2><span>04</span> Versioning</h2>
+            <h3>The preview must match the final PDF</h3>
+            <p>
+              I saved a new offer version whenever the greeting changed during review. Confirmation no longer rewrites
+              text. A mismatch returns 422 and stops approval. My team merged 21 of my pull requests.
+            </p>
+            <a class="external" href="https://github.com/NegoPilot/NegoPilot" target="_blank" rel="noopener noreferrer"
+              >GitHub ↗</a
+            >
+          </section>
+        </article>
+      </div>
+      <div class="wrap pager">
+        <a href="gyubee.html">← Previous<b>Gyubee</b></a
+        ><a href="windwise.html">Next →<b>WindWise</b></a>
+      </div>
+    </main>
+    <footer class="wrap">
+      <span>© 2026 Seungjin Jo</span><a href="mailto:seungjin001115@gmail.com">Email ↗</a
+      ><a href="https://github.com/JjangguKkilolo">GitHub ↗</a
+      ><a href="https://solved.ac/profile/jsj0015">solved.ac ↗</a><a href="#top">Top ↑</a>
+    </footer>
+    <dialog aria-label="Image preview"><button aria-label="Close" type="button">×</button><img alt="" /></dialog>
+  </body>
+</html>

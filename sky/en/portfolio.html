@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio | Seungjin Jo</title>
+    <meta
+      name="description"
+      content="Seungjin Jo develops OCR pipelines and connects AI agents to applications. Project notes, experiments and resume."
+    />
+    <link rel="canonical" href="https://jjanggukkilolo.github.io/sky/en/portfolio.html" />
+    <meta property="og:title" content="Portfolio | Seungjin Jo" />
+    <meta
+      property="og:description"
+      content="Seungjin Jo develops OCR pipelines and connects AI agents to applications. Project notes, experiments and resume."
+    />
+    <meta property="og:url" content="https://jjanggukkilolo.github.io/sky/en/portfolio.html" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="../../assets/mark.svg" />
+    <link rel="stylesheet" href="../../sky/style.css" />
+    <script defer src="../../sky/ui.js"></script>
+  </head>
+  <body id="top" class="sky">
+    <a class="skip" href="#main">Skip to content</a>
+    <main id="main" class="catalog">
+      <div class="sky-bg">
+        <header class="wrap">
+          <a href="./" class="signature" aria-label="Seungjin Jo">Seungjin Jo</a>
+          <nav class="other-nav">
+            <a href="./#top">Home</a><a href="./#about">About</a><a href="./#skills">Skills</a
+            ><a href="./#projects">Projects</a><a href="./#activities">Activities</a>
+          </nav>
+          <a class="lang" href="../portfolio.html" hreflang="ko">KO</a>
+        </header>
+        <div class="wrap overview">
+          <div>
+            <p class="cap">Software Development</p>
+            <h1>From document recognition<br />to sending an approved offer.</h1>
+            <p class="lead">These case studies cover my contributions and how I tested them.</p>
+            <p class="cap">Highlights</p>
+            <a class="result" href="portfolio/gyubee.html">→　Matching tuition to the right semester</a>
+            <ul>
+              <li>Problem / Identical amounts appeared in different semesters.</li>
+              <li>Approach / I matched the row and column of each value to its semester and item.</li>
+              <li>Result / All 11 amounts matched on one test document</li>
+            </ul>
+            <a class="result" href="portfolio/negopilot.html">→　Keeping an approved offer in sync with its PDF</a>
+            <ul>
+              <li>Problem / The agent rewrote the greeting as the buyer approved the offer.</li>
+              <li>Approach / I stored changes as new versions and stopped approvals on mismatches.</li>
+              <li>Result / Offer versioning and error handling</li>
+            </ul>
+            <a class="result" href="portfolio/windwise.html">→　Reducing wind power forecast error from 22% to 18%</a>
+            <ul>
+              <li>Problem / Our historical baseline beat my first model.</li>
+              <li>Approach / I used it to select models and tune LSTM training.</li>
+              <li>Result / Team LSTM error dropped from 22% to 18%</li>
+            </ul>
+          </div>
+          <aside>
+            <p class="cap">Engineering Profile</p>
+            <h2>Seungjin Jo</h2>
+            <p>AI Agent Developer</p>
+            <a href="mailto:seungjin001115@gmail.com">seungjin001115@gmail.com</a>
+            <a class="btn primary" href="resume.pdf">↓　Resume PDF</a><a class="btn" href="#cases">Case studies</a
+            ><a class="btn" href="portfolio/gyubee.html">Read first case</a>
+          </aside>
+        </div>
+      </div>
+      <section class="wrap listings" id="cases">
+        <p class="cap">Portfolio</p>
+        <h2>Projects</h2>
+        <div>
+          <a class="case-card" href="portfolio/gyubee.html"
+            ><div class="brief"><span>CASE 01</span>　Gyubee / Employee benefits review</div>
+            <h3>Matching tuition to the right semester</h3>
+            <p>
+              Identical amounts appeared in different semesters.<br />I matched the row and column of each value to its
+              semester and item.
+            </p>
+            <div class="stats">
+              <div><strong>100</strong><small>Synthetic certificates</small></div>
+              <div><strong>82.0%</strong><small>Item and amount match</small></div>
+            </div>
+            <b>Read case →</b></a
+          ><a class="case-card" href="portfolio/negopilot.html"
+            ><div class="brief"><span>CASE 02</span>　NegoPilot / Purchasing negotiation agent</div>
+            <h3>Keeping an approved offer in sync with its PDF</h3>
+            <p>
+              The agent rewrote the greeting as the buyer approved the offer.<br />I stored changes as new versions and
+              stopped approvals on mismatches.
+            </p>
+            <div class="stats">
+              <div><strong>6</strong><small>Team members</small></div>
+              <div><strong>21</strong><small>My merged pull requests</small></div>
+            </div>
+            <b>Read case →</b></a
+          ><a class="case-card" href="portfolio/windwise.html"
+            ><div class="brief"><span>CASE 03</span>　WindWise / Wind power forecasting</div>
+            <h3>Reducing wind power forecast error from 22% to 18%</h3>
+            <p>Our historical baseline beat my first model.<br />I used it to select models and tune LSTM training.</p>
+            <div class="stats">
+              <div><strong>22%</strong><small>Initial LSTM NMAE</small></div>
+              <div><strong>18%</strong><small>Tuned LSTM NMAE</small></div>
+            </div>
+            <b>Read case →</b></a
+          ><a class="case-card" href="portfolio/yolov8.html"
+            ><div class="brief"><span>CASE 04</span>　YOLOv8 / People counting</div>
+            <h3>Measuring the trade-off between latency and precision</h3>
+            <p>
+              Faster inference could lead to missed detections.<br />I compared INT8 alone with INT8 plus 10% pruning.
+            </p>
+            <div class="stats">
+              <div><strong>151.7 ms</strong><small>INT8 quantization</small></div>
+              <div><strong>62.6 ms</strong><small>With 10% pruning</small></div>
+            </div>
+            <b>Read case →</b></a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>© 2026 Seungjin Jo</span><a href="mailto:seungjin001115@gmail.com">Email ↗</a
+      ><a href="https://github.com/JjangguKkilolo">GitHub ↗</a
+      ><a href="https://solved.ac/profile/jsj0015">solved.ac ↗</a><a href="#top">Top ↑</a>
+    </footer>
+    <dialog aria-label="Image preview"><button aria-label="Close" type="button">×</button><img alt="" /></dialog>
+  </body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Seungjin Jo | Terminal Portfolio</title>
+    <meta name="description" content="조승진의 터미널 포트폴리오. 프로젝트와 개발 경험을 명령어로 찾아보세요." />
+    <link rel="canonical" href="https://jjanggukkilolo.github.io/terminal/" />
+    <link rel="icon" href="../assets/mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="shell.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="./"><b>✳</b> seungjin<span>.terminal</span></a>
+      <div>
+        <small><i></i> READY</small><button id="theme">☼ &nbsp; Light mode</button>
+      </div>
+    </header>
+    <main>
+      <div class="title">
+        <span><i></i><i></i><i></i></span><span>seungjin — portfolio — <span id="size">100×32</span></span
+        ><span>v1.0.0</span>
+      </div>
+      <div class="screen" id="screen">
+        <section class="welcome">
+          <h1>✳ Seungjin Code <small>v1.0.0</small></h1>
+          <div class="intro">
+            <h2>Welcome to Seungjin’s Portfolio!</h2>
+            <div class="buddy" aria-hidden="true">
+              <svg viewBox="0 0 160 88" shape-rendering="crispEdges" fill="currentColor">
+                <path opacity=".32" d="M9 23h6v-5h10v5h5v4H9ZM121 59h6v-5h9v5h5v5h-20Z" />
+                <path d="M119 15h3v4h4v3h-4v4h-3v-4h-4v-3h4ZM37 58h3v3h-3Z" />
+                <g class="pet">
+                  <path
+                    d="M52 28h57v8h8v21h-8v7H52v-7h-8V36h8ZM59 64h6v10h-6Zm13 0h6v7h-6Zm13 0h6v7h-6Zm13 0h6v10h-6Z"
+                  />
+                  <g class="eyes" fill="var(--bg)"><path d="M62 37h6v10h-6Zm31 0h6v10h-6ZM77 52h8v3h-8Z" /></g>
+                  <path fill="#ffbc99" d="M54 49h7v3h-7Zm46 0h7v3h-7Z" />
+                </g>
+              </svg>
+            </div>
+            <div class="faces">
+              <button data-key="about" aria-label="자기소개">⌁</button
+              ><button data-key="projects" aria-label="프로젝트">♡</button
+              ><button data-key="help" aria-label="도움말">✳</button>
+            </div>
+            <h3>AI Agent Developer</h3>
+            <p>Python · Spring · OCR</p>
+            <p>조승진 / Seungjin Jo</p>
+          </div>
+          <div class="tips">
+            <h3>Tips for getting started</h3>
+            <p>메뉴를 누르거나 아래에 <button data-key="gyubee">규비</button>처럼 프로젝트 이름을 입력하세요.</p>
+            <h3>Available topics</h3>
+            <nav aria-label="자기소개 메뉴">
+              <button data-key="about">자기소개 <span>/about</span></button
+              ><button data-key="education">학력과 교육 <span>/education</span></button
+              ><button data-key="skills">기술 <span>/skills</span></button
+              ><button data-key="projects">프로젝트 <span>/projects</span></button
+              ><button data-key="experience">활동과 자격 <span>/experience</span></button
+              ><button data-key="contact">연락처 <span>/contact</span></button
+              ><button data-key="resume">이력서 <span>/resume</span></button>
+            </nav>
+          </div>
+        </section>
+        <p class="hello"><b>✳</b> 안녕하세요! 조승진입니다. 어떤 경험이 궁금하세요?</p>
+        <section id="history" aria-label="대화 기록" role="log" aria-live="polite"></section>
+        <noscript>명령어 사용에는 JavaScript가 필요합니다. <a href="../">일반 포트폴리오 열기</a></noscript>
+      </div>
+      <div class="controls">
+        <div id="options" hidden></div>
+        <form autocomplete="off">
+          <label for="cmd">❯</label
+          ><input
+            id="cmd"
+            aria-label="명령어 입력"
+            maxlength="160"
+            spellcheck="false"
+            enterkeyhint="send"
+            placeholder="프로젝트 이름 또는 /help 입력"
+          /><button aria-label="실행" type="submit">↵</button>
+        </form>
+        <div class="help">
+          <span><button data-key="help">? 도움말</button><span> ↑ ↓ 기록 &nbsp; Tab 자동완성</span></span
+          ><button data-key="clear">기록 지우기</button>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <span><i></i> Local mode</span><span>준비된 답변만 표시합니다</span><a href="../">일반 포트폴리오 ↗</a>
+    </footer>
+  </body>
+</html>

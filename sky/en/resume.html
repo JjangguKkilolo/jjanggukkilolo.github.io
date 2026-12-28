@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Resume | Seungjin Jo</title>
+    <meta
+      name="description"
+      content="Seungjin Jo develops OCR pipelines and connects AI agents to applications. Project notes, experiments and resume."
+    />
+    <link rel="canonical" href="https://jjanggukkilolo.github.io/sky/en/resume.html" />
+    <meta property="og:title" content="Resume | Seungjin Jo" />
+    <meta
+      property="og:description"
+      content="Seungjin Jo develops OCR pipelines and connects AI agents to applications. Project notes, experiments and resume."
+    />
+    <meta property="og:url" content="https://jjanggukkilolo.github.io/sky/en/resume.html" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="../../assets/mark.svg" />
+    <link rel="stylesheet" href="../../sky/style.css" />
+    <script defer src="../../sky/ui.js"></script>
+  </head>
+  <body id="top" class="sky">
+    <a class="skip" href="#main">Skip to content</a>
+    <main id="main">
+      <header class="wrap">
+        <a href="./" class="signature" aria-label="Seungjin Jo">Seungjin Jo</a>
+        <nav class="other-nav">
+          <a href="./#top">Home</a><a href="./#about">About</a><a href="./#skills">Skills</a
+          ><a href="./#projects">Projects</a><a href="./#activities">Activities</a>
+        </nav>
+        <a class="lang" href="../resume.html" hreflang="ko">KO</a>
+      </header>
+      <div class="cv">
+        <div class="heading">
+          <div>
+            <h1>Seungjin Jo</h1>
+            AI Agent Developer
+          </div>
+          <div>
+            <a href="mailto:seungjin001115@gmail.com">seungjin001115@gmail.com</a>　<a href="portfolio.html"
+              >Portfolio</a
+            >　<a href="https://github.com/JjangguKkilolo">GitHub</a>
+          </div>
+        </div>
+        <div class="download">
+          <a class="btn" href="resume.pdf" download="Seungjin-Jo.pdf">Download PDF ↓</a
+          ><a class="btn" href="resume.docx" download="Seungjin-Jo.docx">Download Word ↓</a>
+        </div>
+        <ul>
+          <li>I built an OCR pipeline to match tuition and scholarships to the right semester.</li>
+          <li>I fixed a mismatch between a reviewed offer and its outgoing PDF.</li>
+          <li>We benchmarked models against production on days with similar weather.</li>
+        </ul>
+        <h2>Projects</h2>
+        <article>
+          <time>2026.11 ~ 2026.12</time>
+          <h3>Gyubee / Employee benefits review</h3>
+          <div class="brief">SKALA 4 final team project / OCR, masking and rules integration</div>
+          <div class="cvcase">
+            <div>
+              <h4>Matching tuition to the right semester <a href="portfolio/gyubee.html">Details ↗</a></h4>
+              <p>
+                Identical amounts appeared in different semesters. I matched the row and column of each value to its
+                semester and item.
+              </p>
+              <p>All 11 amounts matched on one test document</p>
+            </div>
+            <div class="compare">
+              <strong>Rule review matches</strong>
+              <div>
+                Item and amount
+                <div class="bar"><i style="width: 82%"></i><span>82.0%</span></div>
+              </div>
+              <div>
+                With semester
+                <div class="bar"><i style="width: 67.6%"></i><span>67.6%</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article>
+          <time>2026.10.19 ~ 10.26</time>
+          <h3>NegoPilot / Purchasing negotiation agent</h3>
+          <div class="brief">SKALA 4 team project / Spring backend and agent integration</div>
+          <div class="cvcase">
+            <div>
+              <h4>Keeping an approved offer in sync with its PDF <a href="portfolio/negopilot.html">Details ↗</a></h4>
+              <p>
+                The agent rewrote the greeting as the buyer approved the offer. I stored changes as new versions and
+                stopped approvals on mismatches.
+              </p>
+              <p>Offer versioning and error handling</p>
+            </div>
+            <div class="compare">
+              <strong>HTTP</strong>
+              <p>500 → 404</p>
+              <p>500 → 405 + Allow</p>
+            </div>
+          </div>
+        </article>
+        <article>
+          <time>2024.09.20 ~ 11.02</time>
+          <h3>WindWise / Wind power forecasting</h3>
+          <div class="brief">BDA and Korea East-West Power competition / Team lead and LSTM tuning</div>
+          <div class="cvcase">
+            <div>
+              <h4>
+                Reducing wind power forecast error from 22% to 18% <a href="portfolio/windwise.html">Details ↗</a>
+              </h4>
+              <p>Our historical baseline beat my first model. I used it to select models and tune LSTM training.</p>
+              <p>Team LSTM error dropped from 22% to 18%</p>
+            </div>
+            <div class="compare">
+              <strong>Team forecast error</strong>
+              <div>
+                Before
+                <div class="bar"><i style="width: 91%"></i><span>22%</span></div>
+              </div>
+              <div>
+                After
+                <div class="bar"><i style="width: 74.45%"></i><span>18%</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article>
+          <time>Spring 2024</time>
+          <h3>YOLOv8 / People counting</h3>
+          <div class="brief">Kyonggi University capstone / Compression experiments and paper draft</div>
+          <div class="cvcase">
+            <div>
+              <h4>
+                Measuring the trade-off between latency and precision <a href="portfolio/yolov8.html">Details ↗</a>
+              </h4>
+              <p>Faster inference could lead to missed detections. I compared INT8 alone with INT8 plus 10% pruning.</p>
+              <p>Co-author of a KIIT conference paper</p>
+            </div>
+            <div class="compare">
+              <strong>Mean inference time</strong>
+              <div>
+                INT8
+                <div class="bar"><i style="width: 91%"></i><span>151.7 ms</span></div>
+              </div>
+              <div>
+                With 10% pruning
+                <div class="bar"><i style="width: 37.55%"></i><span>62.6 ms</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <h2>Education and activities</h2>
+        <div>
+          <time>2026.07 ~ 12</time><b>SKALA 4</b>
+          <p>SK AX AI service development program</p>
+        </div>
+        <div>
+          <time>2024.09 ~ 11</time><b>BDA and Korea East-West Power</b>
+          <p>Wind power forecasting team lead</p>
+        </div>
+        <div>
+          <time>2024.05</time><b>KIIT Summer Conference</b>
+          <p>Co-author of a paper on YOLOv8 compression</p>
+        </div>
+        <div>
+          <time>2022.12 ~ 2023.11</time><b>Kyonggi University SW Bootcamp</b>
+          <p>Product defect detection with J Automation</p>
+        </div>
+        <div>
+          <time>2019.03 ~ 2027.02</time><b>Kyonggi University</b>
+          <p>Computer Science, graduation expected February 2027</p>
+        </div>
+        <h2>Certifications</h2>
+        <div><time>2026.10</time><b>Korean History Test Level 2</b></div>
+        <div><time>2025.12</time><b>Engineer Big Data Analysis</b></div>
+        <div><time>2025.06</time><b>SQLD</b></div>
+        <div><time>2025.06</time><b>ADsP</b></div>
+        <div><time>2024.09</time><b>Engineer Information Processing</b></div>
+        <div><time>2023.03</time><b>CSTS Foundation Level</b></div>
+      </div>
+    </main>
+    <footer class="wrap">
+      <span>© 2026 Seungjin Jo</span><a href="mailto:seungjin001115@gmail.com">Email ↗</a
+      ><a href="https://github.com/JjangguKkilolo">GitHub ↗</a
+      ><a href="https://solved.ac/profile/jsj0015">solved.ac ↗</a><a href="#top">Top ↑</a>
+    </footer>
+    <dialog aria-label="Image preview"><button aria-label="Close" type="button">×</button><img alt="" /></dialog>
+  </body>
+</html>

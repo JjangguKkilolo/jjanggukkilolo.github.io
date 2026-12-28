@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YOLOv8 / 인원 계수 모델 경량화 | 조승진</title>
+    <meta
+      name="description"
+      content="조승진의 AI 에이전트 개발 포트폴리오. 증빙 OCR과 구매 협상 서비스 및 예측 모델 실험을 소개합니다."
+    />
+    <link rel="canonical" href="https://jjanggukkilolo.github.io/navy/projects/yolov8/" />
+    <meta property="og:title" content="YOLOv8 / 인원 계수 모델 경량화 | 조승진" />
+    <meta
+      property="og:description"
+      content="조승진의 AI 에이전트 개발 포트폴리오. 증빙 OCR과 구매 협상 서비스 및 예측 모델 실험을 소개합니다."
+    />
+    <meta property="og:url" content="https://jjanggukkilolo.github.io/navy/projects/yolov8/" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="../../../assets/mark.svg" />
+    <link rel="stylesheet" href="../../../navy/style.css" />
+    <script defer src="../../../navy/ui.js"></script>
+  </head>
+  <body id="top" class="navy">
+    <a class="skip" href="#main">본문으로 건너뛰기</a>
+    <header>
+      <div class="wrap">
+        <a href="../../" class="brand"><b>SJ</b><span>Seungjin Jo</span></a
+        ><button aria-label="메뉴 열기" aria-controls="nav" aria-expanded="false" id="menu">☰</button>
+        <nav id="nav">
+          <a href="../../#about">소개</a><a href="../../#career">경험</a><a href="../../#projects">프로젝트</a
+          ><a href="../../#skills">기술</a><a href="../../#resume">이력</a><a href="../../#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero project-top">
+        <div class="wrap">
+          <nav class="crumb"><a href="../../">홈</a> / <a href="../../#projects">프로젝트</a> / YOLOv8</nav>
+          <div class="mast">
+            <div>
+              <p class="eyebrow">프로젝트 04</p>
+              <h1>YOLOv8</h1>
+              <h3>인원 계수 모델 경량화</h3>
+              <p>INT8 양자화에 가지치기를 더한 뒤 추론 시간과 탐지 정밀도를 함께 측정했습니다.</p>
+              <a class="btn" href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11825688">논문 보기 ↗</a>
+            </div>
+            <figure>
+              <a class="photo" href="../../../assets/yolov8.svg"
+                ><img src="../../../assets/yolov8.svg" alt="객체 탐지와 인원 계수 개념도"
+              /></a>
+              <figcaption>객체 탐지와 인원 계수 개념도</figcaption>
+            </figure>
+            <dl>
+              <dt>기간</dt>
+              <dd>2024년 1학기</dd>
+              <dt>역할</dt>
+              <dd>경량화 실험과 논문 초안 작성</dd>
+              <dt>소속</dt>
+              <dd>경기대학교 캡스톤디자인</dd>
+              <dt>결과</dt>
+              <dd>한국정보기술학회 학술대회 논문 공동저자</dd>
+              <dt>기술</dt>
+              <dd>
+                <ul class="tags">
+                  <li>YOLOv8n</li>
+                  <li>INT8</li>
+                  <li>Pruning</li>
+                </ul>
+              </dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+      <nav class="rail" aria-label="프로젝트 목차">
+        <div class="wrap">
+          <a href="#part1">배경</a><a href="#part2">연구 질문</a><a href="#part3">구조</a><a href="#part4">비교 실험</a
+          ><a href="#part5">팀 실험</a><a href="#part6">발표 논문</a><a href="#part7">회고</a>
+        </div>
+      </nav>
+      <section id="part1" class="story light">
+        <div class="wrap">
+          <p class="kicker">01 배경</p>
+          <h2>사람을 놓치지 않으면서 추론 시간을 줄일 수 있을까?</h2>
+          <div class="copyarea">
+            <p>
+              영상을 빨리 처리해도 화면 속 사람을 놓치면 인원수를 제대로 셀 수 없습니다. 그래서 팀은 모델을 가볍게 만들
+              때마다 추론 시간과 탐지 정밀도를 함께 측정했습니다.
+            </p>
+            <p>
+              양자화는 계산에 쓰는 값을 더 적은 비트로 표현하는 방법입니다. 가지치기는 모델에서 일부 가중치를
+              제거합니다.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="part2" class="story">
+        <div class="wrap">
+          <p class="kicker">02 연구 질문</p>
+          <h2>추론 속도와 탐지 정밀도</h2>
+          <div class="copyarea">
+            <div class="halves">
+              <div>
+                <h3>문제</h3>
+                <p>사람을 놓치지 않으면서 추론 시간을 줄일 수 있는지 확인했습니다.</p>
+              </div>
+              <div>
+                <h3>접근 방법</h3>
+                <p>INT8 양자화에 10% 가지치기를 더해 두 조건을 비교했습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="part3" class="story light">
+        <div class="wrap">
+          <p class="kicker">03 구조</p>
+          <h2>경량화 실험 순서</h2>
+          <div class="copyarea">
+            <ol class="flow">
+              <li><strong>YOLOv8n</strong></li>
+              <li><strong>INT8 양자화</strong></li>
+              <li><strong>10% 가지치기</strong></li>
+              <li><strong>시간과 정밀도 비교</strong></li>
+            </ol>
+            <p>INT8 양자화에 가지치기를 더한 뒤 추론 시간과 탐지 정밀도를 함께 측정했습니다.</p>
+          </div>
+        </div>
+      </section>
+      <section id="part4" class="story">
+        <div class="wrap">
+          <p class="kicker">04 비교 실험</p>
+          <h2>10% 가지치기를 더했을 때의 변화</h2>
+          <div class="copyarea">
+            <p>
+              INT8 양자화만 적용했을 때는 한 번 추론하는 데 평균 151.7ms가 걸렸습니다. 여기에 10% 가지치기를 더하니
+              62.6ms로 줄었습니다. 다만 탐지 정밀도 지표인 mAP50-95도 0.448에서 0.315로 떨어졌습니다.
+            </p>
+            <div class="table model-table">
+              <table aria-label="직접 수행한 양자화 실험">
+                <thead>
+                  <tr>
+                    <th scope="col">실험 조건</th>
+                    <th scope="col">mAP50-95</th>
+                    <th scope="col">추론 시간</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">INT8 양자화</th>
+                    <td>0.448</td>
+                    <td>151.7 ms</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">INT8 + 10% 가지치기</th>
+                    <td><b class="warn">0.315</b></td>
+                    <td>62.6 ms</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="caption">
+              Google Colab의 NVIDIA Tesla T4에서 각 조건의 추론 시간을 5회씩 측정해 평균을 냈습니다.
+            </p>
+            <p class="caption">
+              모델이 표시한 영역과 실제 정답 영역이 얼마나 겹쳐야 탐지에 성공했다고 볼지에 따라 정밀도가 달라집니다.
+              mAP50-95는 이 기준을 50%부터 95%까지 바꿔 가며 구한 평균 정밀도입니다.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="part5" class="story light">
+        <div class="wrap">
+          <p class="kicker">05 팀 실험</p>
+          <h2>팀 실험에서 정밀도를 유지한 조건</h2>
+          <div class="copyarea">
+            <p>
+              팀에서 5% 가지치기만 적용한 모델은 기본 모델과 정밀도가 같았습니다. coco128로 평가한 두 모델의 mAP50-95는
+              모두 0.446이었습니다. 추론 시간은 303.0ms에서 66.7ms로 줄었습니다.
+            </p>
+            <div class="table model-table">
+              <table aria-label="팀 논문 표 1에 실린 기본 모델과 가지치기 모델">
+                <thead>
+                  <tr>
+                    <th scope="col">실험 조건</th>
+                    <th scope="col">mAP50-95</th>
+                    <th scope="col">추론 시간</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">기본 YOLOv8n</th>
+                    <td>0.446</td>
+                    <td>303.0 ms</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">5% 가지치기</th>
+                    <td><b>0.446</b></td>
+                    <td><b>66.7 ms</b></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <aside class="note">
+              <strong>측정 환경에 관해</strong>
+              <p>
+                두 표의 수치는 팀 논문 표 1에서 가져왔습니다. 논문에는 측정 장비와 반복 횟수가 적혀 있지 않습니다.
+                위에서 설명한 T4 환경과 5회 측정은 제가 맡은 두 실험에만 해당합니다.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section id="part6" class="story">
+        <div class="wrap">
+          <p class="kicker">06 발표 논문</p>
+          <h2>People Counting을 위한 YOLOv8 모델 경량화</h2>
+          <div class="copyarea">
+            <p>
+              경량화 실험과 논문 초안 작성을 맡아 공동저자로 참여했습니다. 논문은 한국정보기술학회 2024년도
+              하계종합학술대회 및 대학생논문경진대회 논문집에 실렸습니다.
+            </p>
+            <p class="caption">2024년 5월 발행 / 878~880쪽</p>
+            <a
+              class="outside source"
+              href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11825688"
+              rel="noopener noreferrer"
+              target="_blank"
+              >DBpia에서 논문 보기</a
+            >
+          </div>
+        </div>
+      </section>
+      <section id="part7" class="story light">
+        <div class="wrap">
+          <p class="kicker">07 회고</p>
+          <h2>프로젝트를 돌아보며</h2>
+          <div class="copyarea">
+            <p>
+              10% 가지치기를 더하자 처리 시간과 정밀도가 모두 낮아졌습니다. 인원 계수에 쓸 조건을 고를 때는 속도와 함께
+              사람이 얼마나 정확히 탐지되는지도 봐야 했습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+      <div class="wrap pager">
+        <a href="../windwise/">← 이전 프로젝트<b>WindWise</b></a
+        ><a href="../gyubee/">다음 프로젝트 →<b>규비</b></a>
+      </div>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <div class="halves">
+          <div>
+            <p class="kicker">Contact</p>
+            <h2>프로젝트에 대해<br />더 이야기해요.</h2>
+          </div>
+          <dl>
+            <dt>Email</dt>
+            <dd>
+              <button class="btn copy" data-copy="seungjin001115@gmail.com">seungjin001115@gmail.com 복사</button
+              ><span role="status"></span>
+            </dd>
+            <dt>GitHub</dt>
+            <dd><a href="https://github.com/JjangguKkilolo">github.com/JjangguKkilolo</a></dd>
+            <dt>solved.ac</dt>
+            <dd><a href="https://solved.ac/profile/jsj0015">jsj0015</a></dd>
+            <dt>포트폴리오</dt>
+            <dd><a href="../../../">기존 포트폴리오 보기 ↗</a></dd>
+            <dt>Resume</dt>
+            <dd><a href="../../../sky/resume.pdf">이력서 보기 ↗</a></dd>
+          </dl>
+        </div>
+        <div class="foot">© 2026 Seungjin Jo<a href="#top">맨 위로 ↑</a></div>
+      </div>
+    </footer>
+    <dialog aria-label="이미지 확대"><button aria-label="닫기" type="button">×</button><img alt="" /></dialog>
+  </body>
+</html>

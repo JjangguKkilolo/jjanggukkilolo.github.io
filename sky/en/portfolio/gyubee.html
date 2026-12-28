@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Matching tuition to the right semester | Seungjin Jo</title>
+    <meta
+      name="description"
+      content="Seungjin Jo develops OCR pipelines and connects AI agents to applications. Project notes, experiments and resume."
+    />
+    <link rel="canonical" href="https://jjanggukkilolo.github.io/sky/en/portfolio/gyubee.html" />
+    <meta property="og:title" content="Matching tuition to the right semester | Seungjin Jo" />
+    <meta
+      property="og:description"
+      content="Seungjin Jo develops OCR pipelines and connects AI agents to applications. Project notes, experiments and resume."
+    />
+    <meta property="og:url" content="https://jjanggukkilolo.github.io/sky/en/portfolio/gyubee.html" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="../../../assets/mark.svg" />
+    <link rel="stylesheet" href="../../../sky/style.css" />
+    <script defer src="../../../sky/ui.js"></script>
+  </head>
+  <body id="top" class="sky">
+    <a class="skip" href="#main">Skip to content</a>
+    <main id="main">
+      <div class="sky-bg">
+        <header class="wrap">
+          <a href="../" class="signature" aria-label="Seungjin Jo">Seungjin Jo</a>
+          <nav class="other-nav">
+            <a href="../#top">Home</a><a href="../#about">About</a><a href="../#skills">Skills</a
+            ><a href="../#projects">Projects</a><a href="../#activities">Activities</a>
+          </nav>
+          <a class="lang" href="../../portfolio/gyubee.html" hreflang="ko">KO</a>
+        </header>
+        <div class="wrap case-head">
+          <div class="brief"><span>CASE 01</span>　Gyubee / Employee benefits review</div>
+          <h1>Matching tuition to the right semester</h1>
+          <p class="lead">
+            Identical amounts appeared in different semesters.<br />I matched the row and column of each value to its
+            semester and item.
+          </p>
+          <div class="stats">
+            <div><strong>100</strong><small>Synthetic certificates</small></div>
+            <div><strong>82.0%</strong><small>Item and amount match</small></div>
+            <div><strong>67.6%</strong><small>Including semester</small></div>
+          </div>
+          <p class="brief">2026.11 ~ 2026.12　SKALA 4 final team project</p>
+          <p class="brief">OCR, masking and rules integration / Python / PaddleOCR-VL / PP-OCRv5</p>
+        </div>
+      </div>
+      <div class="wrap reader">
+        <aside>
+          <div class="contents">
+            <b>Contents</b><a href="#part1">Context</a><a href="#part2">Table extraction</a
+            ><a href="#part3">Evaluation</a><a href="#part4">Example</a
+            ><a class="external" href="../portfolio.html#cases">← All cases</a>
+          </div>
+        </aside>
+        <article>
+          <section id="part1">
+            <h2><span>01</span> Context</h2>
+            <h3>What the reviewer needs</h3>
+            <p>
+              The service checks employee benefit claims against company rules. HR reviews the evidence and makes the
+              final decision. My OCR output preserves table positions so reviewers can trace a value to its semester and
+              category.
+            </p>
+            <figure>
+              <a class="photo" href="../../../assets/gyubee.webp"
+                ><img src="../../../assets/gyubee.webp" alt="Review and policy screens using test data"
+              /></a>
+              <figcaption>Review and policy screens using test data</figcaption>
+            </figure>
+          </section>
+          <section id="part2">
+            <h2><span>02</span> Table extraction</h2>
+            <h3>Filling missing amounts</h3>
+            <p>
+              I read the table with PaddleOCR-VL, then used PP-OCRv5 to recover missing values. I compared PDF dividers
+              and text coordinates and only filled a value if it belonged to a single cell. I masked phone numbers and
+              student IDs before external requests. A name can still be missed if OCR misreads it.
+            </p>
+            <ol class="flow">
+              <li><strong>Document</strong></li>
+              <li><strong>OCR</strong></li>
+              <li><strong>Match cells</strong></li>
+              <li><strong>Rule review</strong></li>
+            </ol>
+          </section>
+          <section id="part3">
+            <h2><span>03</span> Evaluation</h2>
+            <h3>Two ways to score the same documents</h3>
+            <p>
+              On 100 synthetic documents, the OCR table matched 187 of 239 item and amount pairs. Rule review matched
+              196. When semester was also required, the table matched 177 of 219 items and rule review matched 148. We
+              excluded zeros and totals. The second comparison also excluded items without a semester.
+            </p>
+          </section>
+          <div class="compare">
+            <strong>Rule review matches</strong>
+            <div>
+              Item and amount
+              <div class="bar"><i style="width: 82%"></i><span>82.0%</span></div>
+            </div>
+            <div>
+              With semester
+              <div class="bar"><i style="width: 67.6%"></i><span>67.6%</span></div>
+            </div>
+          </div>
+          <section id="part4">
+            <h2><span>04</span> Example</h2>
+            <h3>The same tuition in two rows</h3>
+            <p>
+              Both terms showed KRW 3,720,000 in tuition. The second term had a smaller scholarship, so the net payment
+              was KRW 2,720,000 instead of KRW 2,520,000. The stored OCR output matched all 11 expected amounts on this
+              one separate fixture, including zeros and the net total.
+            </p>
+          </section>
+        </article>
+      </div>
+      <div class="wrap pager">
+        <a href="yolov8.html">← Previous<b>YOLOv8</b></a
+        ><a href="negopilot.html">Next →<b>NegoPilot</b></a>
+      </div>
+    </main>
+    <footer class="wrap">
+      <span>© 2026 Seungjin Jo</span><a href="mailto:seungjin001115@gmail.com">Email ↗</a
+      ><a href="https://github.com/JjangguKkilolo">GitHub ↗</a
+      ><a href="https://solved.ac/profile/jsj0015">solved.ac ↗</a><a href="#top">Top ↑</a>
+    </footer>
+    <dialog aria-label="Image preview"><button aria-label="Close" type="button">×</button><img alt="" /></dialog>
+  </body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>포트폴리오 | 조승진</title>
+    <meta
+      name="description"
+      content="조승진의 AI 에이전트 개발 포트폴리오. 증빙 OCR과 구매 협상 서비스 및 예측 모델 실험을 소개합니다."
+    />
+    <link rel="canonical" href="https://jjanggukkilolo.github.io/sky/portfolio.html" />
+    <meta property="og:title" content="포트폴리오 | 조승진" />
+    <meta
+      property="og:description"
+      content="조승진의 AI 에이전트 개발 포트폴리오. 증빙 OCR과 구매 협상 서비스 및 예측 모델 실험을 소개합니다."
+    />
+    <meta property="og:url" content="https://jjanggukkilolo.github.io/sky/portfolio.html" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="../assets/mark.svg" />
+    <link rel="stylesheet" href="../sky/style.css" />
+    <script defer src="../sky/ui.js"></script>
+  </head>
+  <body id="top" class="sky">
+    <a class="skip" href="#main">본문으로 건너뛰기</a>
+    <main id="main" class="catalog">
+      <div class="sky-bg">
+        <header class="wrap">
+          <a href="./" class="signature" aria-label="Seungjin Jo">Seungjin Jo</a>
+          <nav class="other-nav">
+            <a href="./#top">홈</a><a href="./#about">소개</a><a href="./#skills">기술</a
+            ><a href="./#projects">프로젝트</a><a href="./#activities">활동</a>
+          </nav>
+          <a class="lang" href="en/portfolio.html" hreflang="en">EN</a>
+        </header>
+        <div class="wrap overview">
+          <div>
+            <p class="cap">Software Development</p>
+            <h1>서류를 읽는 OCR부터<br />협상안을 발송하는 백엔드까지<br />개발했습니다.</h1>
+            <p class="lead">팀 프로젝트에서 맡은 일과 그 결과를 확인한 방법을 정리했습니다.</p>
+            <p class="cap">주요 경험</p>
+            <a class="result" href="portfolio/gyubee.html">→　학자금 납입증명서에서 학기별 수업료 구분하기</a>
+            <ul>
+              <li>문제 / 수업료가 같으면 금액만 보고 학기를 구분할 수 없었습니다.</li>
+              <li>해결 / 표에서 금액과 같은 행에 있는 학기와 같은 열의 항목명을 찾았습니다.</li>
+              <li>결과 / 가상 증명서 한 장에서 11칸 일치</li>
+            </ul>
+            <a class="result" href="portfolio/negopilot.html">→　검토한 협상안과 발송할 PDF가 달랐던 이유</a>
+            <ul>
+              <li>문제 / 협상안을 확정할 때 에이전트가 인사말을 다시 썼습니다.</li>
+              <li>해결 / 내용이 달라지면 새 버전으로 저장하고 확정을 멈췄습니다.</li>
+              <li>결과 / 협상안 버전 관리와 오류 응답 개선</li>
+            </ul>
+            <a class="result" href="portfolio/windwise.html">→　풍력발전량 예측 오차를 22%에서 18%로</a>
+            <ul>
+              <li>문제 / 처음 고른 모델보다 과거 날씨를 비교한 기준 모델이 정확했습니다.</li>
+              <li>해결 / 기준 모델과 오차를 비교하며 LSTM의 학습 조건을 조정했습니다.</li>
+              <li>결과 / 팀 LSTM 예측 오차 22% → 18%</li>
+            </ul>
+          </div>
+          <aside>
+            <p class="cap">Engineering Profile</p>
+            <h2>조승진</h2>
+            <p>AI Agent Developer</p>
+            <a href="mailto:seungjin001115@gmail.com">seungjin001115@gmail.com</a>
+            <a class="btn primary" href="resume.pdf">↓　이력서 PDF</a><a class="btn" href="#cases">포트폴리오 요약</a
+            ><a class="btn" href="portfolio/gyubee.html">포트폴리오 상세</a>
+          </aside>
+        </div>
+      </div>
+      <section class="wrap listings" id="cases">
+        <p class="cap">Portfolio</p>
+        <h2>프로젝트별 사례</h2>
+        <div>
+          <a class="case-card" href="portfolio/gyubee.html"
+            ><div class="brief"><span>CASE 01</span>　규비 / 복리후생 증빙 검수</div>
+            <h3>학자금 납입증명서에서 학기별 수업료 구분하기</h3>
+            <p>
+              수업료가 같으면 금액만 보고 학기를 구분할 수 없었습니다.<br />표에서 금액과 같은 행에 있는 학기와 같은
+              열의 항목명을 찾았습니다.
+            </p>
+            <div class="stats">
+              <div><strong>100건</strong><small>가상 납입증명서</small></div>
+              <div><strong>82.0%</strong><small>항목명과 금액 일치</small></div>
+            </div>
+            <b>사례 읽기 →</b></a
+          ><a class="case-card" href="portfolio/negopilot.html"
+            ><div class="brief"><span>CASE 02</span>　NegoPilot / 구매팀 단가 협상 에이전트</div>
+            <h3>검토한 협상안과 발송할 PDF가 달랐던 이유</h3>
+            <p>
+              협상안을 확정할 때 에이전트가 인사말을 다시 썼습니다.<br />내용이 달라지면 새 버전으로 저장하고 확정을
+              멈췄습니다.
+            </p>
+            <div class="stats">
+              <div><strong>6명</strong><small>팀 구성</small></div>
+              <div><strong>21건</strong><small>제가 올린 PR 중 병합된 건수</small></div>
+            </div>
+            <b>사례 읽기 →</b></a
+          ><a class="case-card" href="portfolio/windwise.html"
+            ><div class="brief"><span>CASE 03</span>　WindWise / 풍력발전량 예측</div>
+            <h3>풍력발전량 예측 오차를 22%에서 18%로</h3>
+            <p>
+              처음 고른 모델보다 과거 날씨를 비교한 기준 모델이 정확했습니다.<br />기준 모델과 오차를 비교하며 LSTM의
+              학습 조건을 조정했습니다.
+            </p>
+            <div class="stats">
+              <div><strong>22%</strong><small>LSTM 튜닝 전 NMAE</small></div>
+              <div><strong>18%</strong><small>튜닝 후 NMAE</small></div>
+            </div>
+            <b>사례 읽기 →</b></a
+          ><a class="case-card" href="portfolio/yolov8.html"
+            ><div class="brief"><span>CASE 04</span>　YOLOv8 / 인원 계수 모델 경량화</div>
+            <h3>인원 계수용 YOLOv8n의 속도와 정밀도 비교</h3>
+            <p>
+              사람을 놓치지 않으면서 추론 시간을 줄일 수 있는지 확인했습니다.<br />INT8 양자화에 10% 가지치기를 더해 두
+              조건을 비교했습니다.
+            </p>
+            <div class="stats">
+              <div><strong>151.7 ms</strong><small>INT8 양자화</small></div>
+              <div><strong>62.6 ms</strong><small>10% 가지치기 추가</small></div>
+            </div>
+            <b>사례 읽기 →</b></a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>© 2026 조승진</span><a href="mailto:seungjin001115@gmail.com">Email ↗</a
+      ><a href="https://github.com/JjangguKkilolo">GitHub ↗</a
+      ><a href="https://solved.ac/profile/jsj0015">solved.ac ↗</a><a href="#top">맨 위로 ↑</a>
+    </footer>
+    <dialog aria-label="이미지 확대"><button aria-label="닫기" type="button">×</button><img alt="" /></dialog>
+  </body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reducing wind power forecast error from 22% to 18% | Seungjin Jo</title>
+    <meta
+      name="description"
+      content="Seungjin Jo develops OCR pipelines and connects AI agents to applications. Project notes, experiments and resume."
+    />
+    <link rel="canonical" href="https://jjanggukkilolo.github.io/sky/en/portfolio/windwise.html" />
+    <meta property="og:title" content="Reducing wind power forecast error from 22% to 18% | Seungjin Jo" />
+    <meta
+      property="og:description"
+      content="Seungjin Jo develops OCR pipelines and connects AI agents to applications. Project notes, experiments and resume."
+    />
+    <meta property="og:url" content="https://jjanggukkilolo.github.io/sky/en/portfolio/windwise.html" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="../../../assets/mark.svg" />
+    <link rel="stylesheet" href="../../../sky/style.css" />
+    <script defer src="../../../sky/ui.js"></script>
+  </head>
+  <body id="top" class="sky">
+    <a class="skip" href="#main">Skip to content</a>
+    <main id="main">
+      <div class="sky-bg">
+        <header class="wrap">
+          <a href="../" class="signature" aria-label="Seungjin Jo">Seungjin Jo</a>
+          <nav class="other-nav">
+            <a href="../#top">Home</a><a href="../#about">About</a><a href="../#skills">Skills</a
+            ><a href="../#projects">Projects</a><a href="../#activities">Activities</a>
+          </nav>
+          <a class="lang" href="../../portfolio/windwise.html" hreflang="ko">KO</a>
+        </header>
+        <div class="wrap case-head">
+          <div class="brief"><span>CASE 03</span>　WindWise / Wind power forecasting</div>
+          <h1>Reducing wind power forecast error from 22% to 18%</h1>
+          <p class="lead">
+            Our historical baseline beat my first model.<br />I used it to select models and tune LSTM training.
+          </p>
+          <div class="stats">
+            <div><strong>22%</strong><small>Initial LSTM NMAE</small></div>
+            <div><strong>18%</strong><small>Tuned LSTM NMAE</small></div>
+            <div><strong>4 pp</strong><small>Team error reduction</small></div>
+          </div>
+          <p class="brief">2024.09.20 ~ 11.02　BDA and Korea East-West Power competition</p>
+          <p class="brief">Team lead and LSTM tuning / Python / LSTM / Bayesian Optimization</p>
+        </div>
+      </div>
+      <div class="wrap reader">
+        <aside>
+          <div class="contents">
+            <b>Contents</b><a href="#part1">Baseline</a><a href="#part2">Tuning</a><a href="#part3">Plots</a
+            ><a href="#part4">Follow-up</a><a class="external" href="../portfolio.html#cases">← All cases</a>
+          </div>
+        </aside>
+        <article>
+          <section id="part1">
+            <h2><span>01</span> Baseline</h2>
+            <h3>Learning from a simpler model</h3>
+            <p>
+              A teammate used historical production from days with similar weather. It beat my initial model. We used
+              that result as our baseline for choosing which models to tune.
+            </p>
+          </section>
+          <section id="part2">
+            <h2><span>02</span> Tuning</h2>
+            <h3>Controlling overfitting</h3>
+            <p>
+              Forecast error sometimes rose as training went on. I used dropout and early stopping and compared
+              configurations with random search and Bayesian optimization. Team LSTM NMAE fell from 22% to 18%.
+            </p>
+            <ol class="flow">
+              <li><strong>Weather</strong></li>
+              <li><strong>Baseline</strong></li>
+              <li><strong>LSTM tuning</strong></li>
+              <li><strong>NMAE</strong></li>
+            </ol>
+          </section>
+          <section id="part3">
+            <h2><span>03</span> Plots</h2>
+            <h3>Similar winds, different output</h3>
+            <p>
+              Turbine WTG35-YG showed large differences in production at comparable speeds. In a separate RandomForest
+              experiment for Yeonggwang, wind speed was the most important variable.
+            </p>
+            <figure>
+              <a class="photo" href="../../../assets/wind-speed.png"
+                ><img src="../../../assets/wind-speed.png" alt="Measured and predicted wind power by wind speed"
+              /></a>
+              <figcaption>Measured and predicted wind power by wind speed</figcaption>
+            </figure>
+          </section>
+          <div class="compare">
+            <strong>Team forecast error</strong>
+            <div>
+              Before
+              <div class="bar"><i style="width: 91%"></i><span>22%</span></div>
+            </div>
+            <div>
+              After
+              <div class="bar"><i style="width: 74.45%"></i><span>18%</span></div>
+            </div>
+          </div>
+          <section id="part4">
+            <h2><span>04</span> Follow-up</h2>
+            <h3>After the competition</h3>
+            <p>
+              I repeated the analysis on my own using the same evaluation period and formula. My NMAE was 14%. That code
+              is private. The public repository contains the team baseline and RandomForest notebooks.
+            </p>
+            <a
+              class="external"
+              href="https://github.com/JjangguKkilolo/Windwise"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub ↗</a
+            >
+          </section>
+        </article>
+      </div>
+      <div class="wrap pager">
+        <a href="negopilot.html">← Previous<b>NegoPilot</b></a
+        ><a href="yolov8.html">Next →<b>YOLOv8</b></a>
+      </div>
+    </main>
+    <footer class="wrap">
+      <span>© 2026 Seungjin Jo</span><a href="mailto:seungjin001115@gmail.com">Email ↗</a
+      ><a href="https://github.com/JjangguKkilolo">GitHub ↗</a
+      ><a href="https://solved.ac/profile/jsj0015">solved.ac ↗</a><a href="#top">Top ↑</a>
+    </footer>
+    <dialog aria-label="Image preview"><button aria-label="Close" type="button">×</button><img alt="" /></dialog>
+  </body>
+</html>

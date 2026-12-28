@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WindWise / 풍력발전량 예측 | 조승진</title>
+    <meta
+      name="description"
+      content="조승진의 AI 에이전트 개발 포트폴리오. 증빙 OCR과 구매 협상 서비스 및 예측 모델 실험을 소개합니다."
+    />
+    <link rel="canonical" href="https://jjanggukkilolo.github.io/navy/projects/windwise/" />
+    <meta property="og:title" content="WindWise / 풍력발전량 예측 | 조승진" />
+    <meta
+      property="og:description"
+      content="조승진의 AI 에이전트 개발 포트폴리오. 증빙 OCR과 구매 협상 서비스 및 예측 모델 실험을 소개합니다."
+    />
+    <meta property="og:url" content="https://jjanggukkilolo.github.io/navy/projects/windwise/" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="../../../assets/mark.svg" />
+    <link rel="stylesheet" href="../../../navy/style.css" />
+    <script defer src="../../../navy/ui.js"></script>
+  </head>
+  <body id="top" class="navy">
+    <a class="skip" href="#main">본문으로 건너뛰기</a>
+    <header>
+      <div class="wrap">
+        <a href="../../" class="brand"><b>SJ</b><span>Seungjin Jo</span></a
+        ><button aria-label="메뉴 열기" aria-controls="nav" aria-expanded="false" id="menu">☰</button>
+        <nav id="nav">
+          <a href="../../#about">소개</a><a href="../../#career">경험</a><a href="../../#projects">프로젝트</a
+          ><a href="../../#skills">기술</a><a href="../../#resume">이력</a><a href="../../#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero project-top">
+        <div class="wrap">
+          <nav class="crumb"><a href="../../">홈</a> / <a href="../../#projects">프로젝트</a> / WindWise</nav>
+          <div class="mast">
+            <div>
+              <p class="eyebrow">프로젝트 03</p>
+              <h1>WindWise</h1>
+              <h3>풍력발전량 예측</h3>
+              <p>기상 조건이 비슷한 날의 발전량을 기준으로 삼아 여러 모델을 비교했습니다.</p>
+              <a class="btn" href="https://github.com/JjangguKkilolo/Windwise">GitHub 저장소 ↗</a>
+            </div>
+            <figure>
+              <a class="photo" href="../../../assets/wind-speed.png"
+                ><img src="../../../assets/wind-speed.png" alt="풍속에 따른 실제 발전량과 예측값"
+              /></a>
+              <figcaption>풍속에 따른 실제 발전량과 예측값</figcaption>
+            </figure>
+            <dl>
+              <dt>기간</dt>
+              <dd>2024.09.20 ~ 11.02</dd>
+              <dt>역할</dt>
+              <dd>팀장 / 모델 선정과 LSTM 튜닝</dd>
+              <dt>소속</dt>
+              <dd>BDA 한국동서발전 공모전</dd>
+              <dt>결과</dt>
+              <dd>팀 LSTM 예측 오차 22% → 18%</dd>
+              <dt>기술</dt>
+              <dd>
+                <ul class="tags">
+                  <li>Python</li>
+                  <li>LSTM</li>
+                  <li>Bayesian Optimization</li>
+                </ul>
+              </dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+      <nav class="rail" aria-label="프로젝트 목차">
+        <div class="wrap">
+          <a href="#part1">배경</a><a href="#part2">예측 기준</a><a href="#part3">구조</a><a href="#part4">튜닝</a
+          ><a href="#part5">실험 결과</a><a href="#part6">재분석</a><a href="#part7">회고</a>
+        </div>
+      </nav>
+      <section id="part1" class="story light">
+        <div class="wrap">
+          <p class="kicker">01 배경</p>
+          <h2>제가 고른 첫 모델보다 정확했던 방법</h2>
+          <div class="copyarea">
+            <p>
+              처음에는 어떤 모델을 써야 예측이 가장 정확할지부터 고민했습니다. 그사이 데이터 전처리를 맡은 팀원은 간단한
+              방법으로 기준 모델을 만들었습니다.
+            </p>
+            <p>
+              팀원은 먼저 과거 기록에서 예측 시점과 기상 조건이 가장 비슷한 때를 찾았습니다. 풍속과 날씨가 비슷하다면
+              발전량도 비슷할 것으로 보고 당시 발전량을 그대로 예측값으로 썼습니다. 제가 고른 첫 모델보다 이 방법이 더
+              정확했습니다. 팀원의 제안대로 이 모델을 비교 기준으로 삼고 오차가 더 작은 모델에 집중했습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="part2" class="story">
+        <div class="wrap">
+          <p class="kicker">02 예측 기준</p>
+          <h2>모델을 고를 때 필요한 기준</h2>
+          <div class="copyarea">
+            <div class="halves">
+              <div>
+                <h3>문제</h3>
+                <p>처음 고른 모델보다 과거 날씨를 비교한 기준 모델이 정확했습니다.</p>
+              </div>
+              <div>
+                <h3>접근 방법</h3>
+                <p>기준 모델과 오차를 비교하며 LSTM의 학습 조건을 조정했습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="part3" class="story light">
+        <div class="wrap">
+          <p class="kicker">03 구조</p>
+          <h2>기상 자료에서 예측값까지</h2>
+          <div class="copyarea">
+            <ol class="flow">
+              <li><strong>기상 관측값</strong></li>
+              <li><strong>기준 모델</strong></li>
+              <li><strong>LSTM 튜닝</strong></li>
+              <li><strong>NMAE 비교</strong></li>
+            </ol>
+            <p>기상 조건이 비슷한 날의 발전량을 기준으로 삼아 여러 모델을 비교했습니다.</p>
+          </div>
+        </div>
+      </section>
+      <section id="part4" class="story">
+        <div class="wrap">
+          <p class="kicker">04 튜닝</p>
+          <h2>과적합을 의심한 이유</h2>
+          <div class="copyarea">
+            <p>
+              모델이 복잡해지고 학습 시간이 길어지면서 오히려 예측 오차가 커지기도 했습니다. 저는 과적합을 의심했습니다.
+              학습 중에 일부 뉴런을 무작위로 끄는 드롭아웃을 적용했습니다. 성능이 더 이상 좋아지지 않으면 학습을
+              멈추도록 EarlyStopping도 설정했습니다.
+            </p>
+            <p>랜덤 서치와 베이지안 최적화로 여러 학습 조건을 비교한 결과 팀의 LSTM 예측 오차는 4%p 줄었습니다.</p>
+            <div class="table">
+              <table aria-label="공모전 당시 팀의 LSTM 예측 오차">
+                <thead>
+                  <tr>
+                    <th scope="col">팀 LSTM</th>
+                    <th scope="col">초기</th>
+                    <th scope="col">튜닝 후</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">NMAE</th>
+                    <td>22%</td>
+                    <td><b>18%</b></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="caption">
+              NMAE는 예측 오차를 나타내며 낮을수록 좋습니다. 표의 두 값은 팀에서 같은 LSTM 모델의 학습 조건을 바꾸기
+              전과 후에 측정한 결과입니다.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="part5" class="story light">
+        <div class="wrap">
+          <p class="kicker">05 실험 결과</p>
+          <h2>풍속이 비슷해도 달라지는 발전량</h2>
+          <div class="copyarea">
+            <p>
+              WTG35-YG의 풍속별 발전량을 그래프로 그려 보니 풍속이 비슷해도 발전량 차이가 큰 구간이 보였습니다. 아래는
+              프로젝트에서 따로 진행한 두 실험의 그래프입니다.
+            </p>
+            <figure>
+              <a
+                aria-label="WTG35-YG의 풍속별 실제 발전량과 예측 발전량 산점도 확대"
+                class="photo"
+                href="../../../assets/wind-speed.png"
+                ><img
+                  alt="WTG35-YG의 풍속별 실제 발전량과 예측 발전량 산점도"
+                  height="547"
+                  loading="lazy"
+                  src="../../../assets/wind-speed.png"
+                  width="859"
+              /></a>
+              <figcaption>
+                가로축은 풍속이고 세로축은 발전량입니다. 파란 점은 실제 발전량이고 빨간 점은 예측값입니다.
+              </figcaption>
+            </figure>
+            <figure>
+              <a
+                aria-label="영광 기상 데이터 RandomForest 변수 중요도 그래프 확대"
+                class="photo"
+                href="../../../assets/wind-importance.png"
+                ><img
+                  alt="영광 기상 데이터 RandomForest 변수 중요도 그래프"
+                  height="545"
+                  loading="lazy"
+                  src="../../../assets/wind-importance.png"
+                  width="969"
+              /></a>
+              <figcaption>영광 지역 데이터로 학습한 RandomForest에서 가장 중요한 변수는 풍속이었습니다.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section id="part6" class="story">
+        <div class="wrap">
+          <p class="kicker">06 재분석</p>
+          <h2>같은 데이터로 다시 예측해 보니</h2>
+          <div class="copyarea">
+            <p>
+              빅데이터분석기사 실기를 준비하면서 공모전 데이터를 혼자 다시 분석했습니다. 대회 때 쓴 평가 구간과 계산식을
+              그대로 적용한 결과 NMAE는 14%였습니다. 이 수치는 공모전 이후의 개인 평가 결과입니다. 해당 코드는 공개
+              저장소에 없습니다.
+            </p>
+            <p>공개 저장소에는 팀의 기준 모델과 RandomForest 실험 노트북이 있습니다.</p>
+            <a
+              class="outside source"
+              href="https://github.com/JjangguKkilolo/Windwise"
+              rel="noopener noreferrer"
+              target="_blank"
+              >WindWise 실험 노트북</a
+            >
+          </div>
+        </div>
+      </section>
+      <section id="part7" class="story light">
+        <div class="wrap">
+          <p class="kicker">07 회고</p>
+          <h2>프로젝트를 돌아보며</h2>
+          <div class="copyarea">
+            <p>
+              처음 고른 모델보다 팀원의 간단한 방법이 더 정확했습니다. 이후에는 모델을 바꾸기 전에 같은 데이터에서 기준
+              모델의 오차부터 확인했습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+      <div class="wrap pager">
+        <a href="../negopilot/">← 이전 프로젝트<b>NegoPilot</b></a
+        ><a href="../yolov8/">다음 프로젝트 →<b>YOLOv8</b></a>
+      </div>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <div class="halves">
+          <div>
+            <p class="kicker">Contact</p>
+            <h2>프로젝트에 대해<br />더 이야기해요.</h2>
+          </div>
+          <dl>
+            <dt>Email</dt>
+            <dd>
+              <button class="btn copy" data-copy="seungjin001115@gmail.com">seungjin001115@gmail.com 복사</button
+              ><span role="status"></span>
+            </dd>
+            <dt>GitHub</dt>
+            <dd><a href="https://github.com/JjangguKkilolo">github.com/JjangguKkilolo</a></dd>
+            <dt>solved.ac</dt>
+            <dd><a href="https://solved.ac/profile/jsj0015">jsj0015</a></dd>
+            <dt>포트폴리오</dt>
+            <dd><a href="../../../">기존 포트폴리오 보기 ↗</a></dd>
+            <dt>Resume</dt>
+            <dd><a href="../../../sky/resume.pdf">이력서 보기 ↗</a></dd>
+          </dl>
+        </div>
+        <div class="foot">© 2026 Seungjin Jo<a href="#top">맨 위로 ↑</a></div>
+      </div>
+    </footer>
+    <dialog aria-label="이미지 확대"><button aria-label="닫기" type="button">×</button><img alt="" /></dialog>
+  </body>
+</html>

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>검토한 협상안과 발송할 PDF가 달랐던 이유 | 조승진</title>
+    <meta
+      name="description"
+      content="조승진의 AI 에이전트 개발 포트폴리오. 증빙 OCR과 구매 협상 서비스 및 예측 모델 실험을 소개합니다."
+    />
+    <link rel="canonical" href="https://jjanggukkilolo.github.io/sky/portfolio/negopilot.html" />
+    <meta property="og:title" content="검토한 협상안과 발송할 PDF가 달랐던 이유 | 조승진" />
+    <meta
+      property="og:description"
+      content="조승진의 AI 에이전트 개발 포트폴리오. 증빙 OCR과 구매 협상 서비스 및 예측 모델 실험을 소개합니다."
+    />
+    <meta property="og:url" content="https://jjanggukkilolo.github.io/sky/portfolio/negopilot.html" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="../../assets/mark.svg" />
+    <link rel="stylesheet" href="../../sky/style.css" />
+    <script defer src="../../sky/ui.js"></script>
+  </head>
+  <body id="top" class="sky">
+    <a class="skip" href="#main">본문으로 건너뛰기</a>
+    <main id="main">
+      <div class="sky-bg">
+        <header class="wrap">
+          <a href="../" class="signature" aria-label="Seungjin Jo">Seungjin Jo</a>
+          <nav class="other-nav">
+            <a href="../#top">홈</a><a href="../#about">소개</a><a href="../#skills">기술</a
+            ><a href="../#projects">프로젝트</a><a href="../#activities">활동</a>
+          </nav>
+          <a class="lang" href="../en/portfolio/negopilot.html" hreflang="en">EN</a>
+        </header>
+        <div class="wrap case-head">
+          <div class="brief"><span>CASE 02</span>　NegoPilot / 구매팀 단가 협상 에이전트</div>
+          <h1>검토한 협상안과 발송할 PDF가 달랐던 이유</h1>
+          <p class="lead">
+            협상안을 확정할 때 에이전트가 인사말을 다시 썼습니다.<br />내용이 달라지면 새 버전으로 저장하고 확정을
+            멈췄습니다.
+          </p>
+          <div class="stats">
+            <div><strong>6명</strong><small>팀 구성</small></div>
+            <div><strong>21건</strong><small>제가 올린 PR 중 병합된 건수</small></div>
+            <div><strong>404 / 405</strong><small>500으로 처리하던 응답</small></div>
+          </div>
+          <p class="brief">2026.10.19 ~ 10.26　SKALA 4기 팀 프로젝트</p>
+          <p class="brief">Spring 백엔드와 AI 에이전트 연동 / Spring / OpenAPI / MCP / FastAPI</p>
+        </div>
+      </div>
+      <div class="wrap reader">
+        <aside>
+          <div class="contents">
+            <b>목차</b><a href="#part1">서버 간 API 설계</a><a href="#part2">오류 코드 전달</a
+            ><a href="#part3">HTTP 오류 처리</a><a href="#part4">협상안 버전 관리</a
+            ><a class="external" href="../portfolio.html#cases">← 전체 사례 보기</a>
+          </div>
+        </aside>
+        <article>
+          <section id="part1">
+            <h2><span>01</span> 서버 간 API 설계</h2>
+            <h3>개발 전에 합의한 API 형식</h3>
+            <p>
+              구매 담당자가 견적 요청서(RFQ)에 관해 질문하면 에이전트가 MCP 서버에서 협력사 정보와 법령을 찾아 근거와
+              함께 답합니다. 협상안을 보내기 전에는 하도급법과 납품대금 연동제에 어긋나는 조건이 있는지도 검사합니다.
+            </p>
+            <ol aria-label="구매팀 질문 전달 경로" class="flow">
+              <li><strong>구매 담당자</strong><span>질문과 협상안</span></li>
+              <li><strong>Spring</strong><span>요청과 기록 저장</span></li>
+              <li><strong>AI 에이전트</strong><span>FastAPI / LangGraph</span></li>
+              <li><strong>MCP 서버</strong><span>협력사와 법령 조회</span></li>
+            </ol>
+            <p>
+              저는 Spring 연동을 맡고 AI 담당 팀원들은 에이전트를 개발했습니다. 서로 기다리지 않고 작업할 수 있도록 어떤
+              형식으로 요청을 보내고 응답을 받을지 먼저 정했습니다. 오류가 났을 때 돌려줄 정보도 OpenAPI에 명시하고 실제
+              응답과 대조했습니다.
+            </p>
+          </section>
+          <section id="part2">
+            <h2><span>02</span> 오류 코드 전달</h2>
+            <h3>잘못된 견적 번호와 서버 오류를 구분하려면</h3>
+            <p>
+              등록되지 않은 견적 번호를 물으면 “자료를 가져오지 못했습니다”라는 답만 돌아왔습니다. 사용자는 번호가
+              틀렸는지 서버에 문제가 생겼는지 알 수 없었습니다.
+            </p>
+            <p>
+              MCP 서버는 <code>RFQ_NOT_FOUND</code>를 보냈지만 당시 Spring에는 이 코드를 받을 필드가 없었습니다. Python
+              공통 모델은 이 필드가 없는 Spring에 맞춰 오류 코드를 빼고 응답을 보냈습니다.
+            </p>
+            <p>
+              사용자에게 보여도 되는 오류 코드 4개를 AI 담당 팀원들과 함께 골랐습니다. 그 외의 오류에는 내부 정보가
+              드러나지 않도록 정해 둔 문구만 보여 주기로 했습니다.
+            </p>
+            <div class="table">
+              <table aria-label="오류 처리 역할 분담">
+                <thead>
+                  <tr>
+                    <th scope="col">구간</th>
+                    <th scope="col">처리 방식</th>
+                    <th scope="col">담당</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">에이전트</th>
+                    <td>오류 코드에 맞춰 안내 문구 선택</td>
+                    <td>AI 담당 팀원</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Python 공통 모델</th>
+                    <td>허용한 코드 4개만 응답에 포함</td>
+                    <td>조승진</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Spring</th>
+                    <td>허용한 코드만 대화 기록에 저장</td>
+                    <td>조승진</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              오류 코드가 없던 과거 대화도 그대로 열리게 했습니다. 수정 후에는 등록되지 않은 번호로 다시 질문해 안내
+              문구와 대화 기록을 확인했습니다. 이 사례는 팀 테스트 TC-04를 통과했습니다.
+            </p>
+            <a
+              class="outside source"
+              href="https://github.com/NegoPilot/NegoPilot/pull/147"
+              rel="noopener noreferrer"
+              target="_blank"
+              >PR #147　공개 오류 코드 전달</a
+            >
+          </section>
+          <section id="part3">
+            <h2><span>03</span> HTTP 오류 처리</h2>
+            <h3>잘못된 요청에도 돌아오던 500 응답</h3>
+            <p>
+              존재하지 않는 API를 호출하거나 허용되지 않은 메서드로 요청해도 공통 예외 처리기가 500을 반환했습니다.
+              요청을 잘못 보낸 경우까지 서버 장애처럼 보였습니다.
+            </p>
+            <div class="table">
+              <table aria-label="Spring 예외 처리 변경">
+                <thead>
+                  <tr>
+                    <th scope="col">요청</th>
+                    <th scope="col">기존 응답</th>
+                    <th scope="col">수정한 응답</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">존재하지 않는 API</th>
+                    <td>500</td>
+                    <td><b>404</b></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">허용되지 않은 메서드</th>
+                    <td>500</td>
+                    <td><b>405</b> + <code>Allow</code> 헤더</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Spring이 반환한 상태 코드와 헤더는 유지하고 응답 본문만 서비스 형식에 맞췄습니다. 내부 메시지나 호출
+              기록은 본문에 담지 않았습니다. 실제 보안 설정에서도 404와 405가 구분되는지 회귀 테스트로 확인했습니다.
+            </p>
+            <a
+              class="outside source"
+              href="https://github.com/NegoPilot/NegoPilot/pull/172"
+              rel="noopener noreferrer"
+              target="_blank"
+              >PR #172　상태 코드와 헤더 보존 테스트</a
+            >
+          </section>
+          <div class="compare">
+            <strong>HTTP</strong>
+            <p>500 → 404</p>
+            <p>500 → 405 + Allow</p>
+          </div>
+          <section id="part4">
+            <h2><span>04</span> 협상안 버전 관리</h2>
+            <h3>화면과 PDF의 인사말이 달라진 이유</h3>
+            <p>
+              구매 담당자가 협상안을 확정하는 순간 에이전트가 인사말을 다시 썼습니다. 바뀐 문장은 확정본에만 저장돼
+              담당자가 보지 못한 인사말이 PDF와 메일에 들어갔습니다.
+            </p>
+            <ol aria-label="인사말 변경 후 확정 절차" class="flow">
+              <li><strong>재검사</strong><span>문장 변경 감지</span></li>
+              <li><strong>새 버전 저장</strong><span>변경된 문장 표시</span></li>
+              <li><strong>확정 요청</strong><span>검토한 내용 대조</span></li>
+              <li><strong>불일치</strong><span>422 응답으로 중단</span></li>
+            </ol>
+            <p>
+              재검사 중 인사말이 바뀌면 협상안을 새 버전으로 저장해 담당자가 먼저 확인하도록 했습니다. 확정 단계에서는
+              문장을 다시 쓰지 않도록 했습니다. 검토한 내용과 다르면 422를 반환하고 확정을 중단합니다. 이 변경은 발표
+              당일 병합됐습니다.
+            </p>
+            <a
+              class="outside source"
+              href="https://github.com/NegoPilot/NegoPilot/pull/308"
+              rel="noopener noreferrer"
+              target="_blank"
+              >PR #308　협상안 재검사와 확정 처리</a
+            >
+            <aside class="note">
+              <strong>작업 기록과 시연</strong>
+              <p>
+                10월 21일부터 26일까지 제가 올린 PR 21건이 병합됐습니다. 시연에서는 제가 맡은 Spring API로 챗봇의 질문과
+                답변을 저장했습니다. 협상안을 확정한 뒤 PDF로 저장하고 메일을 보내는 과정도 확인했습니다.
+              </p>
+            </aside>
+            <a
+              class="outside source"
+              href="https://github.com/NegoPilot/NegoPilot"
+              rel="noopener noreferrer"
+              target="_blank"
+              >NegoPilot 저장소</a
+            >
+          </section>
+        </article>
+      </div>
+      <div class="wrap pager">
+        <a href="gyubee.html">← 이전 사례<b>규비</b></a
+        ><a href="windwise.html">다음 사례 →<b>WindWise</b></a>
+      </div>
+    </main>
+    <footer class="wrap">
+      <span>© 2026 조승진</span><a href="mailto:seungjin001115@gmail.com">Email ↗</a
+      ><a href="https://github.com/JjangguKkilolo">GitHub ↗</a
+      ><a href="https://solved.ac/profile/jsj0015">solved.ac ↗</a><a href="#top">맨 위로 ↑</a>
+    </footer>
+    <dialog aria-label="이미지 확대"><button aria-label="닫기" type="button">×</button><img alt="" /></dialog>
+  </body>
+</html>
