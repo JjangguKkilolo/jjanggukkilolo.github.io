@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NegoPilot | 구매팀 단가 협상 에이전트 | 조승진</title>
+<meta name="description" content="자동차 부품 구매팀의 단가 협상을 돕는 AI 에이전트입니다. 저는 Spring과 에이전트 사이의 API를 설계하고 협상안을 저장한 뒤 미리보기와 발송으로 이어지는 기능을 연결했습니다.">
+<meta name="theme-color" content="#f3fafa">
+<link rel="canonical" href="https://jjanggukkilolo.github.io/projects/negopilot.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NegoPilot | 구매팀 단가 협상 에이전트 | 조승진">
+<meta property="og:url" content="https://jjanggukkilolo.github.io/projects/negopilot.html">
+<meta property="og:description" content="자동차 부품 구매팀의 단가 협상을 돕는 AI 에이전트입니다. 저는 Spring과 에이전트 사이의 API를 설계하고 협상안을 저장한 뒤 미리보기와 발송으로 이어지는 기능을 연결했습니다.">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/sj-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script defer src="../assets/site.js"></script>
+</head>
+<body id="top" class="case-page">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="header">
+  <div class="wrap header-in">
+    <a class="brand" href="../index.html#about" aria-label="조승진 포트폴리오 홈"><img src="../assets/mark.svg" width="35" height="35" alt="">Seungjin Jo</a>
+    <nav id="menu" class="main-nav" aria-label="주 메뉴">
+      <a href="../index.html#about">소개</a>
+      <a href="../index.html#projects" aria-current="location">프로젝트</a>
+      <a href="../index.html#skills">기술</a>
+      <a href="../index.html#resume">이력</a>
+      <a href="../index.html#links">연락처</a>
+    </nav>
+    <a class="outside github" href="https://github.com/JjangguKkilolo" target="_blank" rel="noopener noreferrer"><svg class="ic i-github" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20c-4 1.5-4-2-6-2.5M15 22v-3.7a3.1 3.1 0 0 0-.9-2.4c3-.3 6.3-1.5 6.3-6.6a5 5 0 0 0-1.4-3.5 4.7 4.7 0 0 0-.2-3.5S17.7 2 15 3.6a12 12 0 0 0-6 0C6.3 2 5.2 2.3 5.2 2.3A4.7 4.7 0 0 0 5 5.8a5 5 0 0 0-1.4 3.5c0 5.1 3.3 6.3 6.3 6.6A3.1 3.1 0 0 0 9 18.3V22"/></svg>GitHub<svg class="ic i-out" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <button class="hamburger" type="button" aria-label="메뉴 열기" aria-controls="menu" aria-expanded="false"><svg class="ic i-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg><svg class="ic i-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<main id="main">
+  <div class="case-start">
+    <canvas class="wave" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <a class="return" href="../index.html#projects"><svg class="ic i-back" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg> 프로젝트 목록</a>
+      <div class="case-label">CASE 02 <span>NegoPilot <i>/</i> 구매팀 단가 협상 에이전트</span></div>
+      <h1>협상안 검토부터 메일 발송까지 연결하기</h1>
+      <p class="standfirst">자동차 부품 구매팀의 단가 협상을 돕는 AI 에이전트입니다. 저는 Spring과 에이전트 사이의 API를 설계하고 협상안을 저장한 뒤 미리보기와 발송으로 이어지는 기능을 연결했습니다.</p>
+      <dl class="stats">
+        <div><dt>팀 구성원</dt><dd>6명</dd></div>
+        <div><dt>10월 21일부터 26일까지 병합한 제 PR</dt><dd>21건</dd></div>
+        <div><dt>화면에 전달할 수 있는 MCP 오류 코드</dt><dd>4개</dd></div>
+      </dl>
+      <div class="meta"><span>2026.10.19 – 10.26</span><span>SKALA 4기 6인 팀 프로젝트</span></div>
+      <div class="role"><b>담당</b> Spring 백엔드와 에이전트 및 MCP 연동</div>
+      <ul class="tags"><li>Spring</li><li>OpenAPI</li><li>MCP</li><li>FastAPI</li></ul>
+    </div>
+  </div>
+  <div class="wrap reading">
+    <nav class="toc" aria-label="이 글의 목차">
+      <p>목차</p>
+      <a href="#contract"><span>01</span>서버 간 API 설계</a>
+      <a href="#error"><span>02</span>오류 코드 전달</a>
+      <a href="#http"><span>03</span>HTTP 상태 보존</a>
+      <a href="#confirm"><span>04</span>협상안 버전 관리</a>
+    </nav>
+    <article class="article" aria-label="NegoPilot 개발 과정">
+      <section id="contract">
+        <div class="number">01 <span>서버 간 API 설계</span></div>
+        <h2>두 팀이 함께 개발하려면 응답 형식부터 맞춰야 했습니다</h2>
+        <p>구매 담당자가 협력사나 견적 요청서(RFQ)에 관해 물으면 에이전트가 MCP 서버에서 데이터와 법령을 조회하고 근거를 인용해 답합니다. 발송 전에는 협상안에 관련 법령을 어기는 조건이 있는지도 확인합니다.</p>
+<ol class="flow" aria-label="구매팀 질문 전달 경로"><li><strong>구매 담당자</strong><span>질문과 협상안</span></li><li><strong>Spring</strong><span>요청과 기록 저장</span></li><li><strong>AI 에이전트</strong><span>FastAPI / LangGraph</span></li><li><strong>MCP 서버</strong><span>협력사와 법령 조회</span></li></ol>
+<p>저와 AI 팀은 Spring 백엔드와 에이전트를 동시에 개발했습니다. 서로의 완성을 기다리지 않도록 요청과 응답 및 오류 형식을 먼저 정해 OpenAPI에 기록했습니다. 실제 응답이 약속한 형식과 일치하는지 테스트했습니다.</p>
+      </section>
+      <section id="error">
+        <div class="number">02 <span>오류 코드 전달</span></div>
+        <h2>없는 견적 번호를 물어도 이유를 알 수 없었습니다</h2>
+        <p>없는 RFQ 번호를 물으면 “자료를 가져오지 못했습니다”라는 대답만 돌아왔습니다. MCP 서버는 <code>RFQ_NOT_FOUND</code>를 보냈지만 Spring이 받을 필드가 없어 Python 공통 모델에서 코드가 빠졌습니다.</p>
+<p>AI 팀과 사용자에게 공개할 수 있는 오류 코드 4개를 골랐습니다. 나머지는 내부 오류가 드러나지 않도록 고정 문구를 쓰기로 했습니다.</p>
+<div class="table"><table aria-label="오류 처리 역할 분담"><thead><tr><th scope="col">구간</th><th scope="col">처리 방식</th><th scope="col">담당</th></tr></thead>
+<tbody><tr><th scope="row">에이전트</th><td>오류 코드에 맞춰 안내 문구 선택</td><td>AI 팀원</td></tr>
+<tr><th scope="row">Python 공통 모델</th><td>허용한 코드 4개만 응답에 포함</td><td>조승진</td></tr>
+<tr><th scope="row">Spring</th><td>허용한 코드만 대화 기록에 저장</td><td>조승진</td></tr></tbody></table></div>
+<p>저장된 응답에 코드가 없어도 과거 대화를 읽을 수 있게 했습니다. 없는 번호로 다시 질문해 화면 안내와 대화 기록을 확인했고 팀 검증 항목 TC-04를 통과했습니다.</p>
+<a class="outside source" href="https://github.com/NegoPilot/NegoPilot/pull/147" target="_blank" rel="noopener noreferrer">PR #147　오류 코드 전달 변경 내역<svg class="ic i-out" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </section>
+      <section id="http">
+        <div class="number">03 <span>HTTP 상태 보존</span></div>
+        <h2>잘못된 요청이 서버 장애처럼 보였습니다</h2>
+        <p>없는 API를 부르거나 잘못된 메서드를 보내면 공통 예외 처리기가 모두 500으로 응답했습니다. Spring이 정한 상태와 헤더를 보존하고 본문만 서비스 형식에 맞춰 다시 만들었습니다.</p>
+<div class="table"><table aria-label="Spring 예외 처리 변경"><thead><tr><th scope="col">요청</th><th scope="col">기존 응답</th><th scope="col">수정한 응답</th></tr></thead>
+<tbody><tr><th scope="row">없는 API</th><td>500</td><td><b>404</b></td></tr>
+<tr><th scope="row">허용되지 않은 메서드</th><td>500</td><td><b>405</b> + <code>Allow</code> 헤더</td></tr></tbody></table></div>
+<p>본문에 스택이나 내부 메시지는 노출하지 않았습니다. 실제 보안 설정을 적용한 상태에서도 이 응답이 유지되도록 회귀 테스트를 추가했습니다.</p>
+<a class="outside source" href="https://github.com/NegoPilot/NegoPilot/pull/172" target="_blank" rel="noopener noreferrer">PR #172　상태 코드와 헤더 보존 테스트<svg class="ic i-out" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </section>
+      <section id="confirm">
+        <div class="number">04 <span>협상안 버전 관리</span></div>
+        <h2>검토 화면과 발송 문서의 인사말이 달랐습니다</h2>
+        <p>확정할 때 에이전트가 인사말을 다시 썼습니다. 새 문장이 확정본에만 저장돼 구매 담당자는 화면에서 보지 못한 문장을 PDF와 메일로 발송하게 됐습니다.</p>
+<ol class="flow" aria-label="인사말 변경 후 확정 절차"><li><strong>재검사</strong><span>문장 변경 감지</span></li><li><strong>새 버전 저장</strong><span>변경된 문장 표시</span></li><li><strong>확정 요청</strong><span>검토한 내용 대조</span></li><li><strong>불일치</strong><span>422 응답으로 중단</span></li></ol>
+<p>인사말이 바뀌면 재검사 단계에서 새 버전으로 저장했습니다. 확정 단계에서는 문장을 고치지 않고 검토한 내용과 다르면 422로 막았습니다. 이 수정은 발표 당일 병합했습니다.</p>
+<a class="outside source" href="https://github.com/NegoPilot/NegoPilot/pull/308" target="_blank" rel="noopener noreferrer">PR #308　협상안 재검사와 확정 처리<svg class="ic i-out" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<aside class="note"><strong>시연에서 확인한 범위</strong><p>챗봇 질문과 답변은 제가 맡은 Spring API를 거쳐 저장됐습니다. 협상안 확정과 PDF 저장 및 메일 발송도 백엔드 API를 통해 동작했습니다.</p></aside>
+<a class="outside source" href="https://github.com/NegoPilot/NegoPilot" target="_blank" rel="noopener noreferrer">NegoPilot 저장소<svg class="ic i-out" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </section>
+    </article>
+  </div>
+  <nav class="next" aria-label="다른 프로젝트"><div class="wrap">
+    <a class="return" href="../index.html#projects"><svg class="ic i-back" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>프로젝트 목록</a>
+    <a class="next-link" href="windwise.html"><div><small>다음 프로젝트</small><strong>WindWise</strong></div><svg class="ic i-arrow" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+  </div></nav>
+</main>
+<dialog aria-label="이미지 확대 보기"><button type="button" aria-label="닫기"><svg class="ic i-close" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button><img alt=""></dialog>
+<footer><div class="wrap bottom"><span>© 2026 Seungjin Jo</span><a href="#top">맨 위로 <svg class="ic i-up" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a></div></footer>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 230" width="560" height="230" fill="none">
+<defs>
+<radialGradient id="bg" cx=".53" cy=".48" r=".65"><stop stop-color="#146362"/><stop offset="1" stop-color="#10333b"/></radialGradient>
+<linearGradient id="object" x2=".65" y2="1"><stop stop-color="#c0ffdf"/><stop offset="1" stop-color="#63e4c5"/></linearGradient>
+<linearGradient id="paper" x2=".8" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#c0ffdf"/></linearGradient>
+<pattern id="lines" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#63e4c5" opacity=".17"/><circle r="1" fill="#c0ffdf" opacity=".37"/></pattern>
+<filter id="shadow" x="-50%" y="-50%" width="200%" height="215%"><feDropShadow dx="3" dy="9" stdDeviation="10" flood-color="#030818" flood-opacity=".29"/></filter>
+<filter id="glow"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<rect width="560" height="230" fill="url(#bg)"/><rect width="560" height="230" fill="url(#lines)"/>
+<g stroke="#63e4c5" opacity=".23"><circle cx="280" cy="115" r="137" stroke-dasharray="2 7"/><circle cx="280" cy="115" r="170" opacity=".43"/></g>
+<g stroke="#80ffd9" fill="none" opacity=".3"><path d="M0 149 Q127 197 249 155T580 154"/><path d="M0 158 Q127 202 249 162T580 162"/><path d="M0 167 Q127 207 249 169T580 170"/><path d="M0 176 Q127 212 249 176T580 178"/><path d="M0 185 Q127 217 249 183T580 186"/><path d="M0 194 Q127 222 249 190T580 194"/><path d="M0 203 Q127 227 249 197T580 202"/><path d="M0 212 Q127 232 249 204T580 210"/><path d="M0 221 Q127 237 249 211T580 218"/></g>
+<defs><g id="turbine"><path d="M-2-1H2L6 115H-6Z" fill="url(#paper)"/>
+<g fill="url(#object)"><path d="M-2 0-7-22Q-4-61 0-80Q3-72 4-16L2 1Z" transform="rotate(0)"/><path d="M-2 0-7-22Q-4-61 0-80Q3-72 4-16L2 1Z" transform="rotate(120)"/><path d="M-2 0-7-22Q-4-61 0-80Q3-72 4-16L2 1Z" transform="rotate(240)"/></g>
+<circle r="8" fill="#e7fff8"/><circle r="4.5" fill="#319c8a"/></g></defs>
+<g opacity=".65"><use href="#turbine" transform="translate(167 116) scale(.68)"/><use href="#turbine" transform="translate(379 119) scale(.53)"/></g>
+<g filter="url(#shadow)"><use href="#turbine" transform="translate(264 92)"/></g>
+<path d="M83 179Q119 177 147 164T216 133 291 117 367 84 459 57" fill="none" stroke="#abffbd" stroke-width="2.4" stroke-dasharray="5 4"/>
+<circle cx="147" cy="164" r="4.5" fill="#beffcc"/><circle cx="216" cy="133" r="4.5" fill="#beffcc"/><circle cx="291" cy="117" r="4.5" fill="#beffcc"/><circle cx="367" cy="84" r="4.5" fill="#beffcc"/><circle cx="459" cy="57" r="4.5" fill="#beffcc"/></svg>

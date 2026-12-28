@@ -1,0 +1,18 @@
+# Keep local files outside the publishing set.
+*
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/index.html
+!/assets/
+!/assets/*.svg
+!/assets/gyubee.webp
+!/assets/portrait.png
+!/assets/wind-speed.png
+!/assets/wind-importance.png
+!/assets/font-license.txt
+!/assets/sj-sans.woff2
+!/assets/site.css
+!/assets/site.js
+!/projects/
+!/projects/*.html
