@@ -3,16 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>검토한 협상안과 발송할 PDF가 달랐던 이유 | 조승진</title>
+    <title>협력사 검색과 단가 협상 서비스 개발 | 조승진</title>
     <meta
       name="description"
-      content="조승진의 AI 에이전트 개발 포트폴리오. 증빙 OCR과 구매 협상 서비스 및 예측 모델 실험을 소개합니다."
+      content="AI 개발자 조승진의 포트폴리오입니다. 문서 인식, 풍력발전량 예측, 객체 탐지 모델 경량화와 구매 협상 서비스 개발 경험을 소개합니다."
     />
     <link rel="canonical" href="https://jjanggukkilolo.github.io/sky/portfolio/negopilot.html" />
-    <meta property="og:title" content="검토한 협상안과 발송할 PDF가 달랐던 이유 | 조승진" />
+    <meta property="og:title" content="협력사 검색과 단가 협상 서비스 개발 | 조승진" />
     <meta
       property="og:description"
-      content="조승진의 AI 에이전트 개발 포트폴리오. 증빙 OCR과 구매 협상 서비스 및 예측 모델 실험을 소개합니다."
+      content="AI 개발자 조승진의 포트폴리오입니다. 문서 인식, 풍력발전량 예측, 객체 탐지 모델 경량화와 구매 협상 서비스 개발 경험을 소개합니다."
     />
     <meta property="og:url" content="https://jjanggukkilolo.github.io/sky/portfolio/negopilot.html" />
     <meta property="og:type" content="website" />
@@ -34,15 +34,12 @@
         </header>
         <div class="wrap case-head">
           <div class="brief"><span>CASE 02</span>　NegoPilot / 구매팀 단가 협상 에이전트</div>
-          <h1>검토한 협상안과 발송할 PDF가 달랐던 이유</h1>
-          <p class="lead">
-            협상안을 확정할 때 에이전트가 인사말을 다시 썼습니다.<br />내용이 달라지면 새 버전으로 저장하고 확정을
-            멈췄습니다.
-          </p>
+          <h1>협력사 검색과 단가 협상 서비스 개발</h1>
+          <p class="lead">협력사 검색과 후속 질문을 위한 Spring과 MCP 연동<br />협상안 변경 이력 관리와 제안서 메일 발송</p>
           <div class="stats">
             <div><strong>6명</strong><small>팀 구성</small></div>
-            <div><strong>21건</strong><small>제가 올린 PR 중 병합된 건수</small></div>
-            <div><strong>404 / 405</strong><small>500으로 처리하던 응답</small></div>
+            <div><strong>21건</strong><small>병합된 개인 PR</small></div>
+            <div><strong>13 / 13</strong><small>직접 채팅 HTTP 테스트 통과</small></div>
           </div>
           <p class="brief">2026.10.19 ~ 10.26　SKALA 4기 팀 프로젝트</p>
           <p class="brief">Spring 백엔드와 AI 에이전트 연동 / Spring / OpenAPI / MCP / FastAPI</p>
@@ -75,6 +72,10 @@
               형식으로 요청을 보내고 응답을 받을지 먼저 정했습니다. 오류가 났을 때 돌려줄 정보도 OpenAPI에 명시하고 실제
               응답과 대조했습니다.
             </p>
+            <h3>지역으로 협력사를 찾은 뒤 재무 정보를 물어본 경우</h3>
+            <p>공정별로 한 줄씩 조회하면 한 업체가 여러 번 나왔습니다. 업체별로 대표 행을 하나씩 조회하고 답변의 선택지 번호와 내용을 다음 요청에 전달했습니다.</p>
+            <p>로컬에서 부산 협력사 세 곳을 검색한 뒤 첫 번째 기업의 재무 상태를 물었습니다. 서로 다른 세 곳이 나왔고 두 번째 질문은 첫 번째 업체의 ID로 조회했습니다.</p>
+            <a class="external" href="https://github.com/NegoPilot/NegoPilot/pull/47" target="_blank" rel="noopener noreferrer">협력사 검색과 후속 질문 #47 ↗</a>
           </section>
           <section id="part2">
             <h2><span>02</span> 오류 코드 전달</h2>
@@ -180,6 +181,9 @@
           </div>
           <section id="part4">
             <h2><span>04</span> 협상안 버전 관리</h2>
+            <h3>협상안 저장과 메일 중복 발송 방지</h3>
+            <p>협상안은 수정할 때마다 새 버전으로 저장하고 이전 버전으로 덮어쓰는 요청은 409로 거절했습니다. 메일을 보낸 직후 응답이 끊기면 메일 ID로 발송 여부를 먼저 확인하도록 했습니다.</p>
+            <a class="external" href="https://github.com/NegoPilot/NegoPilot/pull/280" target="_blank" rel="noopener noreferrer">버전 관리 #280 ↗</a>　<a class="external" href="https://github.com/NegoPilot/NegoPilot/pull/283" target="_blank" rel="noopener noreferrer">메일 발송 #283 ↗</a>
             <h3>화면과 PDF의 인사말이 달라진 이유</h3>
             <p>
               구매 담당자가 협상안을 확정하는 순간 에이전트가 인사말을 다시 썼습니다. 바뀐 문장은 확정본에만 저장돼

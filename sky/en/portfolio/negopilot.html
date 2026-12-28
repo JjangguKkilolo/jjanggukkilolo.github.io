@@ -3,16 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Keeping an approved offer in sync with its PDF | Seungjin Jo</title>
+    <title>Supplier search and negotiation workflows | Seungjin Jo</title>
     <meta
       name="description"
-      content="Seungjin Jo develops OCR pipelines and connects AI agents to applications. Project notes, experiments and resume."
+      content="Seungjin Jo, AI Developer. Projects in document recognition, time series forecasting, computer vision and procurement software."
     />
     <link rel="canonical" href="https://jjanggukkilolo.github.io/sky/en/portfolio/negopilot.html" />
-    <meta property="og:title" content="Keeping an approved offer in sync with its PDF | Seungjin Jo" />
+    <meta property="og:title" content="Supplier search and negotiation workflows | Seungjin Jo" />
     <meta
       property="og:description"
-      content="Seungjin Jo develops OCR pipelines and connects AI agents to applications. Project notes, experiments and resume."
+      content="Seungjin Jo, AI Developer. Projects in document recognition, time series forecasting, computer vision and procurement software."
     />
     <meta property="og:url" content="https://jjanggukkilolo.github.io/sky/en/portfolio/negopilot.html" />
     <meta property="og:type" content="website" />
@@ -34,15 +34,12 @@
         </header>
         <div class="wrap case-head">
           <div class="brief"><span>CASE 02</span>　NegoPilot / Purchasing negotiation agent</div>
-          <h1>Keeping an approved offer in sync with its PDF</h1>
-          <p class="lead">
-            The agent rewrote the greeting as the buyer approved the offer.<br />I stored changes as new versions and
-            stopped approvals on mismatches.
-          </p>
+          <h1>Supplier search and negotiation workflows</h1>
+          <p class="lead">Supplier search with follow-up questions<br />Versioned proposals and email delivery</p>
           <div class="stats">
             <div><strong>6</strong><small>Team members</small></div>
             <div><strong>21</strong><small>My merged pull requests</small></div>
-            <div><strong>404 / 405</strong><small>Responses previously mapped to 500</small></div>
+            <div><strong>13 / 13</strong><small>Direct chat test suites passed</small></div>
           </div>
           <p class="brief">2026.10.19 ~ 10.26　SKALA 4 team project</p>
           <p class="brief">Spring backend and agent integration / Spring / OpenAPI / MCP / FastAPI</p>
@@ -65,6 +62,9 @@
               and errors in OpenAPI before implementation. The agent uses MCP to retrieve supplier and regulatory
               information.
             </p>
+            <h3>Finding distinct suppliers</h3>
+            <p>One supplier could handle several processes. Counting each process as a company produced duplicates. I selected one row per company and kept the numbered results in the conversation history. A local test returned three different suppliers in Busan and retrieved financial data for the first one.</p>
+            <a class="external" href="https://github.com/NegoPilot/NegoPilot/pull/47" target="_blank" rel="noopener noreferrer">Chat test #47 ↗</a>
           </section>
           <section id="part2">
             <h2><span>02</span> Error handling</h2>
@@ -95,6 +95,9 @@
           </div>
           <section id="part4">
             <h2><span>04</span> Versioning</h2>
+            <h3>Saving a proposal and sending it once</h3>
+            <p>I stored revisions and rejected edits based on an outdated version. If a send request timed out, the service checked the mail log by ID before attempting another delivery.</p>
+            <a class="external" href="https://github.com/NegoPilot/NegoPilot/pull/280" target="_blank" rel="noopener noreferrer">Version history #280 ↗</a>　<a class="external" href="https://github.com/NegoPilot/NegoPilot/pull/283" target="_blank" rel="noopener noreferrer">Mail delivery #283 ↗</a>
             <h3>The preview must match the final PDF</h3>
             <p>
               I saved a new offer version whenever the greeting changed during review. Confirmation no longer rewrites

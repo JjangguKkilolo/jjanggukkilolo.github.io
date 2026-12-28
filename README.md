@@ -1,11 +1,11 @@
-# 조승진 | AI 서비스 개발자
+# 조승진 | AI Developer
 
-[포트폴리오 열기](https://jjanggukkilolo.github.io/)
+[포트폴리오 열기](https://jjanggukkilolo.github.io/)　[이력서 PDF](https://jjanggukkilolo.github.io/resume.pdf)
 
 ## 대표 프로젝트
 
 - [규비](https://jjanggukkilolo.github.io/projects/gyubee.html)에서 학기별 납입 금액을 검증한 과정
-- [NegoPilot](https://jjanggukkilolo.github.io/projects/negopilot.html)에서 오류 코드를 전달하고 협상안 버전을 관리한 과정
+- [NegoPilot](https://jjanggukkilolo.github.io/projects/negopilot.html)의 협력사 검색과 후속 질문, 협상안 이력 관리, 메일 중복 발송 방지
 - [WindWise](https://jjanggukkilolo.github.io/projects/windwise.html)에서 풍력발전량 예측 모델을 조정한 과정
 - [YOLOv8](https://jjanggukkilolo.github.io/projects/yolov8.html) 경량화 실험과 학술대회 논문
 

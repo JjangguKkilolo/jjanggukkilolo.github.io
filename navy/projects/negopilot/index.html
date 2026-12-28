@@ -6,13 +6,13 @@
     <title>NegoPilot / 구매팀 단가 협상 에이전트 | 조승진</title>
     <meta
       name="description"
-      content="조승진의 AI 에이전트 개발 포트폴리오. 증빙 OCR과 구매 협상 서비스 및 예측 모델 실험을 소개합니다."
+      content="AI 개발자 조승진의 포트폴리오입니다. 문서 인식, 풍력발전량 예측, 객체 탐지 모델 경량화와 구매 협상 서비스 개발 경험을 소개합니다."
     />
     <link rel="canonical" href="https://jjanggukkilolo.github.io/navy/projects/negopilot/" />
     <meta property="og:title" content="NegoPilot / 구매팀 단가 협상 에이전트 | 조승진" />
     <meta
       property="og:description"
-      content="조승진의 AI 에이전트 개발 포트폴리오. 증빙 OCR과 구매 협상 서비스 및 예측 모델 실험을 소개합니다."
+      content="AI 개발자 조승진의 포트폴리오입니다. 문서 인식, 풍력발전량 예측, 객체 탐지 모델 경량화와 구매 협상 서비스 개발 경험을 소개합니다."
     />
     <meta property="og:url" content="https://jjanggukkilolo.github.io/navy/projects/negopilot/" />
     <meta property="og:type" content="website" />
@@ -41,7 +41,7 @@
               <p class="eyebrow">프로젝트 02</p>
               <h1>NegoPilot</h1>
               <h3>구매팀 단가 협상 에이전트</h3>
-              <p>구매 담당자가 검토한 문장과 발송할 PDF의 문장이 달라지는 문제를 고쳤습니다.</p>
+              <p>구매 담당자가 협력사를 검색하고 협상안을 작성해 메일로 보내는 기능을 맡았습니다.</p>
               <a class="btn" href="https://github.com/NegoPilot/NegoPilot">GitHub 저장소 ↗</a>
             </div>
             <figure>
@@ -58,7 +58,7 @@
               <dt>소속</dt>
               <dd>SKALA 4기 팀 프로젝트</dd>
               <dt>결과</dt>
-              <dd>협상안 버전 관리와 오류 응답 개선</dd>
+              <dd>대화에서 서로 다른 업체 세 곳과 첫 번째 업체의 재무 정보 조회</dd>
               <dt>기술</dt>
               <dd>
                 <ul class="tags">
@@ -104,16 +104,16 @@
       <section id="part2" class="story">
         <div class="wrap">
           <p class="kicker">02 설계 목표</p>
-          <h2>검토한 문장을 그대로 보내려면</h2>
+          <h2>협력사 검색 결과의 중복 제거</h2>
           <div class="copyarea">
             <div class="halves">
               <div>
                 <h3>문제</h3>
-                <p>협상안을 확정할 때 에이전트가 인사말을 다시 썼습니다.</p>
+                <p>한 업체가 여러 공정을 맡으면 공정 수만큼 집계됐습니다.</p>
               </div>
               <div>
                 <h3>접근 방법</h3>
-                <p>내용이 달라지면 새 버전으로 저장하고 확정을 멈췄습니다.</p>
+                <p>업체별로 대표 행을 하나씩 조회했습니다. 대화에 선택지 번호를 남겨 후속 질문에서 첫 번째 업체의 재무 상태를 물어볼 수 있게 했습니다.</p>
               </div>
             </div>
           </div>
@@ -130,7 +130,7 @@
               <li><strong>AI 에이전트</strong></li>
               <li><strong>MCP 서버</strong></li>
             </ol>
-            <p>구매 담당자가 검토한 문장과 발송할 PDF의 문장이 달라지는 문제를 고쳤습니다.</p>
+            <p>구매 담당자가 협력사를 검색하고 협상안을 작성해 메일로 보내는 기능을 맡았습니다.</p>
           </div>
         </div>
       </section>
@@ -242,10 +242,13 @@
       <section id="part6" class="story">
         <div class="wrap">
           <p class="kicker">06 버전 관리</p>
-          <h2>화면과 PDF의 인사말이 달라진 이유</h2>
+          <h2>협상안 저장과 메일 발송</h2>
           <div class="copyarea">
             <p>
-              구매 담당자가 협상안을 확정하는 순간 에이전트가 인사말을 다시 썼습니다. 바뀐 문장은 확정본에만 저장돼
+              협상안의 기준 버전이 다르면 수정을 막고 메일 발송 결과가 불확실하면 발송 기록을 먼저 조회했습니다.
+            </p>
+            <p><a class="external" href="https://github.com/NegoPilot/NegoPilot/pull/47" target="_blank" rel="noopener noreferrer">협력사 검색 #47 ↗</a>　<a class="external" href="https://github.com/NegoPilot/NegoPilot/pull/280" target="_blank" rel="noopener noreferrer">협상안 저장 #280 ↗</a>　<a class="external" href="https://github.com/NegoPilot/NegoPilot/pull/283" target="_blank" rel="noopener noreferrer">메일 발송 #283 ↗</a></p>
+            <h3>확정 직전에 바뀐 인사말</h3><p>구매 담당자가 협상안을 확정하는 순간 에이전트가 인사말을 다시 썼습니다. 바뀐 문장은 확정본에만 저장돼
               담당자가 보지 못한 인사말이 PDF와 메일에 들어갔습니다.
             </p>
             <ol aria-label="인사말 변경 후 확정 절차" class="flow">
