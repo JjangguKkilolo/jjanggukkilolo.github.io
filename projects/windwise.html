@@ -76,7 +76,7 @@
         <details class="supplement">
           <summary>영광 지역의 RandomForest 실험 결과</summary>
           <p>영광 지역 데이터로 학습한 RandomForest에서도 풍속의 중요도가 약 0.48로 가장 높았습니다. 기온은 약 0.10, 기압은 약 0.09였습니다.</p>
-          <p>기준 모델에서 풍속에 곱한 100은 거리를 계산할 때 정한 가중치입니다. 아래 그래프는 RandomForest를 학습한 뒤 각 변수가 예측에 얼마나 기여했는지 나타낸 값입니다.</p>
+          <p>기준 모델은 거리를 계산하기 전에 풍속에 100을 곱했습니다. 아래 그래프는 RandomForest를 학습한 뒤 계산한 변수별 중요도를 보여 줍니다.</p>
           <figure><a class="photo" href="../assets/wind-importance.png" aria-label="영광 기상 데이터 RandomForest 변수 중요도 그래프 확대"><img src="../assets/wind-importance.png" width="969" height="545" loading="lazy" alt="영광 기상 데이터 RandomForest 변수 중요도 그래프"><span><svg class="ic i-expand" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a><figcaption>영광 지역 기상 데이터로 학습한 RandomForest의 변수 중요도 (트리 100개)</figcaption></figure>
         </details>
       </section>
@@ -90,8 +90,8 @@
       </section>
       <section id="recheck">
         <h2><span class="section-no">04</span>공모전 이후 개인 실험</h2>
-        <p>빅데이터분석기사 실기를 준비하면서 주성분 분석(PCA)을 배웠습니다. 공모전 때 오차를 더 줄이지 못한 게 아쉬워 당시 기상 데이터에 적용해 봤습니다.</p>
-        <p>평가 구간과 계산식은 공모전 때와 같게 두고 다시 구한 NMAE는 14%였습니다.</p>
+        <p>빅데이터분석기사 실기를 준비하면서 주성분 분석(PCA)을 공부했습니다. 공모전 때 오차를 더 줄이지 못한 게 아쉬워 당시 기상 데이터에 적용해 봤습니다.</p>
+        <p>기상 변수에서 추출한 주성분으로 LSTM을 다시 학습시켰습니다. 공모전과 같은 구간에서 같은 계산식으로 평가해 보니 예측 오차(NMAE)는 14%였습니다.</p>
       </section>
     </article>
   </div>
