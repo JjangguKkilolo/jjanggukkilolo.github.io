@@ -355,11 +355,6 @@ html:has(dialog[open]){overflow:hidden}
   summary .ic{grid-area:1/2/3}
 }
 .intro .lead{max-width:31em}
-.gyubee .card-art{aspect-ratio:560 / 230;background:#e9f0f5;flex:none}
-.gyubee .card-art img{height:100%;object-fit:cover;object-position:center 55%}
-.gyubee .card-art>span,.gyubee .card-art>b{background:#0b1d32ef}
-.gyubee .card-art>span{padding:4px 10px;border-radius:6px}
-.gyubee:hover .card-art>b{background:white}
 .contribution{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;color:#cddbee;margin:0 0 13px;font-size:14.5px;line-height:1.55;font-weight:560}
 .contribution span+span{padding-left:12px;border-left:1px solid #53657b}
 .contribution strong{color:var(--aqua);font-weight:660}

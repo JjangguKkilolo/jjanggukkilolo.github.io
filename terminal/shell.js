@@ -99,6 +99,7 @@ const topics = {
       "2026년　SKALA 4기에서 규비와 NegoPilot 개발",
       "2024년　BDA 한국동서발전 공모전 팀장 / 한국정보기술학회 하계종합학술대회 논문 공동저자",
       "자격증　빅데이터분석기사 / 정보처리기사 / SQLD / ADsP / CSTS Foundation Level / 한국사능력검정시험 2급",
+      "지게차운전기능사 / 굴착기운전기능사 / 초경량비행장치 조종자 (드론 1종)",
     ],
     ["education", "projects", "resume"],
   ],
@@ -117,7 +118,6 @@ const topics = {
     [
       ["메일 보내기", "mailto:seungjin001115@gmail.com"],
       ["GitHub", base],
-      ["solved.ac", "https://solved.ac/profile/jsj0015"],
     ],
   ],
   help: [

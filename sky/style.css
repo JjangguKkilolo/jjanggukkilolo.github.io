@@ -407,9 +407,6 @@ header nav a[aria-current] {
   padding: 5px 8px;
 }
 .buttons .btn {
-  grid-column: span 2;
-}
-.buttons .btn:nth-child(-n + 2) {
   grid-column: span 3;
 }
 .buttons .btn:first-child,
