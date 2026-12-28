@@ -54,7 +54,6 @@ ul,ol{list-style:none}
 .profile h2{font-size:28px;display:flex;align-items:baseline;justify-content:center;gap:12px;margin:21px 0 4px}
 .profile h2 span{font-weight:520;font-size:17px;letter-spacing:-.018em;color:#dae7f6}
 .profile p{font-size:15px;font-weight:520;letter-spacing:.018em;color:#b5c9df}
-.profile i{display:inline-block;margin-inline:9px;width:4px;height:4px;border-radius:50%;vertical-align:middle;background:var(--aqua)}
 .area{padding-block:91px}
 .area h2{font-size:clamp(33px,3.2vw,44px);margin-top:12px}
 .cards,.record{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:40px}
@@ -136,6 +135,10 @@ details[open] .ic.i-plus{transform:rotate(45deg)}
 .stats>div+div{border-left:1px solid #b5d6d9;padding-left:clamp(16px,3vw,49px)}
 .stats dt{font-size:15px;color:#40556a;font-weight:540;margin-top:4px}
 .stats dd{font-size:clamp(28px,3vw,39px);font-weight:760;color:#007566;letter-spacing:-.04em;line-height:1.25}
+.stats .precision{white-space:nowrap;font-size:clamp(23px,2.48vw,34px);line-height:1.45}
+.article .caption.scoring{margin-bottom:0}
+.article .scoring+.table{margin-top:13px}
+.article h2,.standfirst,.card-body p,.lead{text-wrap:pretty}
 .meta,.role{display:flex;gap:12px;flex-wrap:wrap;align-items:center;color:#3d556b;font-weight:520;font-size:16px}
 .meta span+span{display:flex;gap:12px;align-items:center}
 .meta span+span:before{content:'';width:1px;height:13px;background:#a0b7c6}
@@ -312,7 +315,8 @@ html:has(dialog[open]){overflow:hidden}
   .stats{display:block;margin:21px 0}
   .stats>div,.stats>div+div{flex-direction:row-reverse;justify-content:flex-end;align-items:center;padding:10px 0;border-left:0;border-block-start:1px solid #bddddf}
   .stats>div:last-child{border-bottom:1px solid #bddddf}
-  .stats>div dd{min-width:35%;font-size:23px}
+  .stats>div dd{min-width:39%;font-size:22px}
+  .stats>div dd.precision{font-size:clamp(15px,4.1vw,22px)}
   .stats dt{margin:0;font-size:13.5px}
   .meta,.role{font-size:14px;gap:4px 10px}
   .meta span+span:before{display:none}

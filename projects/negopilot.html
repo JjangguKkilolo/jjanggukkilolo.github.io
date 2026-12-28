@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NegoPilot | 구매팀 단가 협상 에이전트 | 조승진</title>
-<meta name="description" content="자동차 부품 구매팀의 단가 협상을 돕는 AI 에이전트입니다. 저는 Spring과 에이전트 사이의 API를 설계하고 협상안을 저장한 뒤 미리보기와 발송으로 이어지는 기능을 연결했습니다.">
+<meta name="description" content="NegoPilot은 자동차 부품 구매팀의 단가 협상을 돕는 AI 에이전트입니다. 저는 Spring 백엔드와 에이전트를 연결했습니다. 구매 담당자가 협상안을 저장하고 메일을 미리 확인한 뒤 발송하는 기능도 맡았습니다.">
 <meta name="theme-color" content="#f3fafa">
 <link rel="canonical" href="https://jjanggukkilolo.github.io/projects/negopilot.html">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:type" content="article">
 <meta property="og:title" content="NegoPilot | 구매팀 단가 협상 에이전트 | 조승진">
 <meta property="og:url" content="https://jjanggukkilolo.github.io/projects/negopilot.html">
-<meta property="og:description" content="자동차 부품 구매팀의 단가 협상을 돕는 AI 에이전트입니다. 저는 Spring과 에이전트 사이의 API를 설계하고 협상안을 저장한 뒤 미리보기와 발송으로 이어지는 기능을 연결했습니다.">
+<meta property="og:description" content="NegoPilot은 자동차 부품 구매팀의 단가 협상을 돕는 AI 에이전트입니다. 저는 Spring 백엔드와 에이전트를 연결했습니다. 구매 담당자가 협상안을 저장하고 메일을 미리 확인한 뒤 발송하는 기능도 맡았습니다.">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/sj-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
@@ -40,15 +40,15 @@
     <div class="wrap">
       <a class="return" href="../index.html#projects"><svg class="ic i-back" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg> 프로젝트 목록</a>
       <div class="case-label">CASE 02 <span>NegoPilot <i>/</i> 구매팀 단가 협상 에이전트</span></div>
-      <h1>협상안 검토부터 메일 발송까지 연결하기</h1>
-      <p class="standfirst">자동차 부품 구매팀의 단가 협상을 돕는 AI 에이전트입니다. 저는 Spring과 에이전트 사이의 API를 설계하고 협상안을 저장한 뒤 미리보기와 발송으로 이어지는 기능을 연결했습니다.</p>
+      <h1>검토한 협상안과 발송 문서가 달랐던 이유</h1>
+      <p class="standfirst">NegoPilot은 자동차 부품 구매팀의 단가 협상을 돕는 AI 에이전트입니다. 저는 Spring 백엔드와 에이전트를 연결했습니다. 구매 담당자가 협상안을 저장하고 메일을 미리 확인한 뒤 발송하는 기능도 맡았습니다.</p>
       <dl class="stats">
-        <div><dt>팀 구성원</dt><dd>6명</dd></div>
-        <div><dt>10월 21일부터 26일까지 병합한 제 PR</dt><dd>21건</dd></div>
-        <div><dt>화면에 전달할 수 있는 MCP 오류 코드</dt><dd>4개</dd></div>
+        <div><dt>프로젝트 인원</dt><dd>6명</dd></div>
+        <div><dt>제가 올린 PR 중 병합된 건수</dt><dd>21건</dd></div>
+        <div><dt>500으로 잘못 처리하던 응답</dt><dd>404 / 405</dd></div>
       </dl>
-      <div class="meta"><span>2026.10.19 – 10.26</span><span>SKALA 4기 6인 팀 프로젝트</span></div>
-      <div class="role"><b>담당</b> Spring 백엔드와 에이전트 및 MCP 연동</div>
+      <div class="meta"><span>2026.10.19 ~ 10.26</span><span>SKALA 4기 팀 프로젝트</span></div>
+      <div class="role"><b>담당</b> Spring 백엔드 / AI 에이전트와 MCP 연동</div>
       <ul class="tags"><li>Spring</li><li>OpenAPI</li><li>MCP</li><li>FastAPI</li></ul>
     </div>
   </div>
@@ -57,47 +57,48 @@
       <p>목차</p>
       <a href="#contract"><span>01</span>서버 간 API 설계</a>
       <a href="#error"><span>02</span>오류 코드 전달</a>
-      <a href="#http"><span>03</span>HTTP 상태 보존</a>
+      <a href="#http"><span>03</span>HTTP 오류 처리</a>
       <a href="#confirm"><span>04</span>협상안 버전 관리</a>
     </nav>
     <article class="article" aria-label="NegoPilot 개발 과정">
       <section id="contract">
         <div class="number">01 <span>서버 간 API 설계</span></div>
-        <h2>두 팀이 함께 개발하려면 응답 형식부터 맞춰야 했습니다</h2>
-        <p>구매 담당자가 협력사나 견적 요청서(RFQ)에 관해 물으면 에이전트가 MCP 서버에서 데이터와 법령을 조회하고 근거를 인용해 답합니다. 발송 전에는 협상안에 관련 법령을 어기는 조건이 있는지도 확인합니다.</p>
+        <h2>개발 전에 합의한 API 형식</h2>
+        <p>구매 담당자가 견적 요청서(RFQ)에 관해 질문하면 에이전트가 MCP 서버에서 협력사 정보와 법령을 찾아 근거와 함께 답합니다. 협상안을 보내기 전에는 하도급법과 납품대금 연동제에 어긋나는 조건이 있는지도 검사합니다.</p>
 <ol class="flow" aria-label="구매팀 질문 전달 경로"><li><strong>구매 담당자</strong><span>질문과 협상안</span></li><li><strong>Spring</strong><span>요청과 기록 저장</span></li><li><strong>AI 에이전트</strong><span>FastAPI / LangGraph</span></li><li><strong>MCP 서버</strong><span>협력사와 법령 조회</span></li></ol>
-<p>저와 AI 팀은 Spring 백엔드와 에이전트를 동시에 개발했습니다. 서로의 완성을 기다리지 않도록 요청과 응답 및 오류 형식을 먼저 정해 OpenAPI에 기록했습니다. 실제 응답이 약속한 형식과 일치하는지 테스트했습니다.</p>
+<p>저는 Spring 연동을 맡고 AI 담당 팀원들은 에이전트를 개발했습니다. 서로 기다리지 않고 작업할 수 있도록 어떤 형식으로 요청을 보내고 응답을 받을지 먼저 정했습니다. 오류가 났을 때 돌려줄 정보도 OpenAPI에 명시하고 실제 응답과 대조했습니다.</p>
       </section>
       <section id="error">
         <div class="number">02 <span>오류 코드 전달</span></div>
-        <h2>없는 견적 번호를 물어도 이유를 알 수 없었습니다</h2>
-        <p>없는 RFQ 번호를 물으면 “자료를 가져오지 못했습니다”라는 대답만 돌아왔습니다. MCP 서버는 <code>RFQ_NOT_FOUND</code>를 보냈지만 Spring이 받을 필드가 없어 Python 공통 모델에서 코드가 빠졌습니다.</p>
-<p>AI 팀과 사용자에게 공개할 수 있는 오류 코드 4개를 골랐습니다. 나머지는 내부 오류가 드러나지 않도록 고정 문구를 쓰기로 했습니다.</p>
+        <h2>잘못된 견적 번호와 서버 오류를 구분하려면</h2>
+        <p>등록되지 않은 견적 번호를 물으면 “자료를 가져오지 못했습니다”라는 답만 돌아왔습니다. 사용자는 번호가 틀렸는지 서버에 문제가 생겼는지 알 수 없었습니다.</p>
+        <p>MCP 서버는 <code>RFQ_NOT_FOUND</code>를 보냈지만 당시 Spring에는 이 코드를 받을 필드가 없었습니다. Python 공통 모델은 이 필드가 없는 Spring에 맞춰 오류 코드를 빼고 응답을 보냈습니다.</p>
+<p>사용자에게 보여도 되는 오류 코드 4개를 AI 담당 팀원들과 함께 골랐습니다. 그 외의 오류에는 내부 정보가 드러나지 않도록 정해 둔 문구만 보여 주기로 했습니다.</p>
 <div class="table"><table aria-label="오류 처리 역할 분담"><thead><tr><th scope="col">구간</th><th scope="col">처리 방식</th><th scope="col">담당</th></tr></thead>
-<tbody><tr><th scope="row">에이전트</th><td>오류 코드에 맞춰 안내 문구 선택</td><td>AI 팀원</td></tr>
+<tbody><tr><th scope="row">에이전트</th><td>오류 코드에 맞춰 안내 문구 선택</td><td>AI 담당 팀원</td></tr>
 <tr><th scope="row">Python 공통 모델</th><td>허용한 코드 4개만 응답에 포함</td><td>조승진</td></tr>
 <tr><th scope="row">Spring</th><td>허용한 코드만 대화 기록에 저장</td><td>조승진</td></tr></tbody></table></div>
-<p>저장된 응답에 코드가 없어도 과거 대화를 읽을 수 있게 했습니다. 없는 번호로 다시 질문해 화면 안내와 대화 기록을 확인했고 팀 검증 항목 TC-04를 통과했습니다.</p>
-<a class="outside source" href="https://github.com/NegoPilot/NegoPilot/pull/147" target="_blank" rel="noopener noreferrer">PR #147　오류 코드 전달 변경 내역<svg class="ic i-out" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<p>오류 코드가 없던 과거 대화도 그대로 열리게 했습니다. 수정 후에는 등록되지 않은 번호로 다시 질문해 안내 문구와 대화 기록을 확인했습니다. 이 사례는 팀 테스트 TC-04를 통과했습니다.</p>
+<a class="outside source" href="https://github.com/NegoPilot/NegoPilot/pull/147" target="_blank" rel="noopener noreferrer">PR #147　공개 오류 코드 전달<svg class="ic i-out" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </section>
       <section id="http">
-        <div class="number">03 <span>HTTP 상태 보존</span></div>
-        <h2>잘못된 요청이 서버 장애처럼 보였습니다</h2>
-        <p>없는 API를 부르거나 잘못된 메서드를 보내면 공통 예외 처리기가 모두 500으로 응답했습니다. Spring이 정한 상태와 헤더를 보존하고 본문만 서비스 형식에 맞춰 다시 만들었습니다.</p>
+        <div class="number">03 <span>HTTP 오류 처리</span></div>
+        <h2>잘못된 요청에도 돌아오던 500 응답</h2>
+        <p>존재하지 않는 API를 호출하거나 허용되지 않은 메서드로 요청해도 공통 예외 처리기가 500을 반환했습니다. 요청을 잘못 보낸 경우까지 서버 장애처럼 보였습니다.</p>
 <div class="table"><table aria-label="Spring 예외 처리 변경"><thead><tr><th scope="col">요청</th><th scope="col">기존 응답</th><th scope="col">수정한 응답</th></tr></thead>
-<tbody><tr><th scope="row">없는 API</th><td>500</td><td><b>404</b></td></tr>
+<tbody><tr><th scope="row">존재하지 않는 API</th><td>500</td><td><b>404</b></td></tr>
 <tr><th scope="row">허용되지 않은 메서드</th><td>500</td><td><b>405</b> + <code>Allow</code> 헤더</td></tr></tbody></table></div>
-<p>본문에 스택이나 내부 메시지는 노출하지 않았습니다. 실제 보안 설정을 적용한 상태에서도 이 응답이 유지되도록 회귀 테스트를 추가했습니다.</p>
+<p>Spring이 반환한 상태 코드와 헤더는 유지하고 응답 본문만 서비스 형식에 맞췄습니다. 내부 메시지나 호출 기록은 본문에 담지 않았습니다. 실제 보안 설정에서도 404와 405가 구분되는지 회귀 테스트로 확인했습니다.</p>
 <a class="outside source" href="https://github.com/NegoPilot/NegoPilot/pull/172" target="_blank" rel="noopener noreferrer">PR #172　상태 코드와 헤더 보존 테스트<svg class="ic i-out" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </section>
       <section id="confirm">
         <div class="number">04 <span>협상안 버전 관리</span></div>
-        <h2>검토 화면과 발송 문서의 인사말이 달랐습니다</h2>
-        <p>확정할 때 에이전트가 인사말을 다시 썼습니다. 새 문장이 확정본에만 저장돼 구매 담당자는 화면에서 보지 못한 문장을 PDF와 메일로 발송하게 됐습니다.</p>
+        <h2>화면과 PDF의 인사말이 달라진 이유</h2>
+        <p>구매 담당자가 협상안을 확정하는 순간 에이전트가 인사말을 다시 썼습니다. 바뀐 문장은 확정본에만 저장돼 담당자가 보지 못한 인사말이 PDF와 메일에 들어갔습니다.</p>
 <ol class="flow" aria-label="인사말 변경 후 확정 절차"><li><strong>재검사</strong><span>문장 변경 감지</span></li><li><strong>새 버전 저장</strong><span>변경된 문장 표시</span></li><li><strong>확정 요청</strong><span>검토한 내용 대조</span></li><li><strong>불일치</strong><span>422 응답으로 중단</span></li></ol>
-<p>인사말이 바뀌면 재검사 단계에서 새 버전으로 저장했습니다. 확정 단계에서는 문장을 고치지 않고 검토한 내용과 다르면 422로 막았습니다. 이 수정은 발표 당일 병합했습니다.</p>
+<p>재검사 중 인사말이 바뀌면 협상안을 새 버전으로 저장해 담당자가 먼저 확인하도록 했습니다. 확정 단계에서는 문장을 다시 쓰지 않도록 했습니다. 검토한 내용과 다르면 422를 반환하고 확정을 중단합니다. 이 변경은 발표 당일 병합됐습니다.</p>
 <a class="outside source" href="https://github.com/NegoPilot/NegoPilot/pull/308" target="_blank" rel="noopener noreferrer">PR #308　협상안 재검사와 확정 처리<svg class="ic i-out" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-<aside class="note"><strong>시연에서 확인한 범위</strong><p>챗봇 질문과 답변은 제가 맡은 Spring API를 거쳐 저장됐습니다. 협상안 확정과 PDF 저장 및 메일 발송도 백엔드 API를 통해 동작했습니다.</p></aside>
+<aside class="note"><strong>작업 기록과 시연</strong><p>10월 21일부터 26일까지 제가 올린 PR 21건이 병합됐습니다. 시연에서는 제가 맡은 Spring API로 챗봇의 질문과 답변을 저장했습니다. 협상안을 확정한 뒤 PDF로 저장하고 메일을 보내는 과정도 확인했습니다.</p></aside>
 <a class="outside source" href="https://github.com/NegoPilot/NegoPilot" target="_blank" rel="noopener noreferrer">NegoPilot 저장소<svg class="ic i-out" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </section>
     </article>
