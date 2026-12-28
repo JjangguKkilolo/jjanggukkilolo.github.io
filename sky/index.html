@@ -36,7 +36,7 @@
           <div>
             <p class="cap">Software Engineer</p>
             <h1>안녕하세요.<br />AI 개발자<br />조승진입니다.</h1>
-            <p class="lead">학자금 증빙을 읽는 OCR을 개발하고<br />풍력발전량 예측과 객체 탐지 모델 경량화를 연구했습니다.</p>
+            <p class="lead">SKALA에서는 학자금 증빙의 OCR 결과를 보정하고<br />단가 협상 서비스의 Spring 백엔드를 맡았습니다.</p>
             <div class="buttons">
               <a class="btn" href="resume.html"
                 ><svg
@@ -130,12 +130,12 @@
             <p class="cap">About me</p>
             <h2>어떤 개발자인가요?</h2>
             <p>
-              대학에서는 기상 데이터로 풍력발전량을 예측하고 인원 계수용 YOLOv8n을 경량화했습니다. SKALA에서는 학자금 증빙을 검수하는 규비와 구매팀이 쓰는 단가 협상 서비스 NegoPilot을 만들었습니다.
+              한국동서발전 공모전에서는 팀장을 맡아 풍력발전량을 예측했습니다. 캡스톤디자인에서는 인원 계수용 YOLOv8n을 경량화하고 논문 초안 전체를 작성했습니다.
             </p>
             <ul>
-              <li>같은 수업료가 두 번 적힌 증명서에서 학기별 금액을 구분했습니다.</li>
+              <li>납입증명서의 OCR 결과에서 누락된 금액을 복원하고 학기별로 구분했습니다.</li>
               <li>팀의 LSTM 예측 오차를 22%에서 18%로 줄였습니다.</li>
-              <li>추론 시간은 151.7ms에서 62.6ms로 줄었고 정밀도는 0.448에서 0.315로 낮아졌습니다.</li>
+              <li>팀 실험에서 5%만 가지치기한 모델은 기본 정밀도(0.446)를 유지했습니다.</li>
             </ul>
           </section>
           <section id="projects">
@@ -143,9 +143,9 @@
             <h2>참여한 프로젝트</h2>
             <article>
               <h3><a href="portfolio/gyubee.html">규비</a></h3>
-              <div class="brief">SKALA 4기 최종 팀 프로젝트<br />담당 / 증빙 OCR 개발과 규정 검사 연동</div>
-              <p>학자금 납입증명서에서 학기별 수업료와 장학금을 구분하는 OCR을 개발했습니다.</p>
-              <p>가상 증명서 한 장에서 11칸 일치</p>
+              <div class="brief">SKALA 4기 최종 팀 프로젝트<br />담당 / OCR 결과 보정과 규정 검사 연동</div>
+              <p>납입증명서에서 OCR이 빠뜨린 금액을 복원하고 수업료와 장학금을 학기별로 구분했습니다.</p>
+              <p>가상 증명서 100건의 OCR 표에서 학기와 항목명, 금액이 219개 중 177개 일치</p>
               <figure>
                 <a class="photo" href="./../assets/gyubee.svg"
                   ><img src="./../assets/gyubee.svg" alt="학자금 증빙 문서를 스캔하고 확인하는 그림"
@@ -156,8 +156,8 @@
             <article>
               <h3><a href="portfolio/negopilot.html">NegoPilot</a></h3>
               <div class="brief">SKALA 4기 팀 프로젝트<br />담당 / Spring 백엔드와 AI 에이전트 연동</div>
-              <p>구매 담당자가 협력사를 검색하고 협상안을 작성해 메일로 보내는 기능을 맡았습니다.</p>
-              <p>대화에서 서로 다른 업체 세 곳과 첫 번째 업체의 재무 정보 조회</p>
+              <p>협력사 검색과 후속 질문을 처리하는 API를 개발했습니다. 협상안은 버전별로 저장하고 제안서 메일은 중복 발송을 막았습니다.</p>
+              <p>작성한 PR 21건 병합</p>
               <figure>
                 <a class="photo" href="./../assets/negopilot.svg"
                   ><img src="./../assets/negopilot.svg" alt="협상안과 AI 에이전트의 연동 개념도"
@@ -174,11 +174,11 @@
             <article>
               <h3><a href="portfolio/windwise.html">WindWise</a></h3>
               <div class="brief">BDA 한국동서발전 공모전<br />담당 / 팀장 / 모델 선정과 LSTM 튜닝</div>
-              <p>기상 조건이 비슷한 날의 발전량을 기준으로 삼아 여러 모델을 비교했습니다.</p>
+              <p>팀원이 날씨가 가장 비슷했던 때의 발전량을 그대로 썼는데 제가 처음 고른 모델보다 정확했습니다. 이 방법을 기준으로 모델을 추렸습니다.</p>
               <p>팀 LSTM 예측 오차 22% → 18%</p>
               <figure>
-                <a class="photo" href="./../assets/wind-speed.png"
-                  ><img src="./../assets/wind-speed.png" alt="풍속에 따른 실제 발전량과 예측값"
+                <a class="photo" href="./../assets/windwise.svg"
+                  ><img src="./../assets/windwise.svg" alt="풍력발전량 예측 프로젝트 일러스트"
                 /></a>
               </figure>
               <a
@@ -191,8 +191,8 @@
             </article>
             <article>
               <h3><a href="portfolio/yolov8.html">YOLOv8</a></h3>
-              <div class="brief">경기대학교 캡스톤디자인<br />담당 / 경량화 실험과 논문 초안 작성</div>
-              <p>INT8 양자화에 가지치기를 더한 뒤 추론 시간과 탐지 정밀도를 함께 측정했습니다.</p>
+              <div class="brief">경기대학교 캡스톤디자인<br />담당 / 경량화 실험과 논문 초안 전체 작성</div>
+              <p>논문 표에서는 INT8과 10% 가지치기 조합이 가장 빨랐습니다(62.6ms). 팀원이 실험한 5% 가지치기는 기본 모델의 정밀도를 유지했습니다(66.7ms).</p>
               <p>한국정보기술학회 학술대회 논문 공동저자</p>
               <figure>
                 <a class="photo" href="./../assets/yolov8.svg"
@@ -278,7 +278,7 @@
           </ul>
           <p class="cap">핵심 사례</p>
           <a href="portfolio/gyubee.html">→ 규비 / 복리후생 증빙 검수</a
-          ><a href="portfolio/negopilot.html">→ NegoPilot / 구매팀 단가 협상 에이전트</a
+          ><a href="portfolio/negopilot.html">→ NegoPilot / 구매팀 단가 협상 서비스</a
           ><a href="portfolio/windwise.html">→ WindWise / 풍력발전량 예측</a
           ><a href="portfolio/yolov8.html">→ YOLOv8 / 인원 계수 모델 경량화</a>
         </aside>

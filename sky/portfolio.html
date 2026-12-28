@@ -42,17 +42,17 @@
             <ul>
               <li>문제 / 수업료가 같으면 금액만 보고 학기를 구분할 수 없었습니다.</li>
               <li>해결 / 표에서 금액과 같은 행에 있는 학기와 같은 열의 항목명을 찾았습니다.</li>
-              <li>결과 / 가상 증명서 한 장에서 11칸 일치</li>
+              <li>결과 / 가상 증명서 100건의 OCR 표에서 학기와 항목명, 금액이 219개 중 177개 일치</li>
             </ul>
             <a class="result" href="portfolio/negopilot.html">→　협력사 검색과 단가 협상 서비스 개발</a>
             <ul>
               <li>문제 / 한 업체가 여러 공정을 맡으면 공정 수만큼 집계됐습니다.</li>
               <li>해결 / 업체별로 대표 행을 하나씩 조회하도록 수정했습니다.</li>
-              <li>결과 / 대화에서 서로 다른 업체 세 곳과 첫 번째 업체의 재무 정보 조회</li>
+              <li>결과 / 서로 다른 협력사 세 곳을 찾고 첫 번째 업체의 재무 정보 조회</li>
             </ul>
             <a class="result" href="portfolio/windwise.html">→　풍력발전량 예측 오차를 22%에서 18%로</a>
             <ul>
-              <li>문제 / 처음 고른 모델보다 과거 날씨를 비교한 기준 모델이 정확했습니다.</li>
+              <li>문제 / 팀원이 과거 날씨를 비교해 만든 기준 모델이 제가 처음 고른 모델보다 정확했습니다.</li>
               <li>해결 / 기준 모델과 오차를 비교하며 LSTM의 학습 조건을 조정했습니다.</li>
               <li>결과 / 팀 LSTM 예측 오차 22% → 18%</li>
             </ul>
@@ -80,14 +80,14 @@
             </p>
             <div class="stats">
               <div><strong>100건</strong><small>가상 납입증명서</small></div>
-              <div><strong>82.0%</strong><small>항목명과 금액 일치</small></div>
+              <div><strong>80.8%</strong><small>OCR 표에서 학기까지 일치</small></div>
             </div>
             <b>사례 읽기 →</b></a
           ><a class="case-card" href="portfolio/negopilot.html"
-            ><div class="brief"><span>CASE 02</span>　NegoPilot / 구매팀 단가 협상 에이전트</div>
+            ><div class="brief"><span>CASE 02</span>　NegoPilot / 구매팀 단가 협상 서비스</div>
             <h3>협력사 검색과 단가 협상 서비스 개발</h3>
             <p>
-              한 업체가 여러 공정을 맡으면 공정 수만큼 집계됐습니다.<br />업체별로 대표 행을 하나씩 조회하도록 수정했습니다.
+              협력사를 찾고 검색한 업체의 재무 정보를 이어서 물을 수 있게 했습니다.<br />협상안은 버전별로 저장하고 메일은 중복 발송을 막았습니다.
             </p>
             <div class="stats">
               <div><strong>6명</strong><small>팀 구성</small></div>
@@ -98,7 +98,7 @@
             ><div class="brief"><span>CASE 03</span>　WindWise / 풍력발전량 예측</div>
             <h3>풍력발전량 예측 오차를 22%에서 18%로</h3>
             <p>
-              처음 고른 모델보다 과거 날씨를 비교한 기준 모델이 정확했습니다.<br />기준 모델과 오차를 비교하며 LSTM의
+              팀원이 과거 날씨를 비교해 만든 기준 모델이 제가 처음 고른 모델보다 정확했습니다.<br />기준 모델과 오차를 비교하며 LSTM의
               학습 조건을 조정했습니다.
             </p>
             <div class="stats">
@@ -110,8 +110,7 @@
             ><div class="brief"><span>CASE 04</span>　YOLOv8 / 인원 계수 모델 경량화</div>
             <h3>인원 계수용 YOLOv8n의 속도와 정밀도 비교</h3>
             <p>
-              사람을 놓치지 않으면서 추론 시간을 줄일 수 있는지 확인했습니다.<br />INT8 양자화에 10% 가지치기를 더해 두
-              조건을 비교했습니다.
+              논문 표에서 INT8과 10% 가지치기 조합이 62.6ms로 가장 빨랐습니다.<br />5%만 가지치기하면 66.7ms에 기본 모델의 정밀도(0.446)를 유지했습니다.
             </p>
             <div class="stats">
               <div><strong>151.7 ms</strong><small>INT8 양자화</small></div>

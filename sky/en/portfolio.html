@@ -42,17 +42,17 @@
             <ul>
               <li>Problem / Identical amounts appeared in different semesters.</li>
               <li>Approach / I matched the row and column of each value to its semester and item.</li>
-              <li>Result / All 11 amounts matched on one test document</li>
+              <li>Result / 177 of 219 OCR entries matched by semester, item and amount</li>
             </ul>
             <a class="result" href="portfolio/negopilot.html">→　Supplier search and negotiation workflows</a>
             <ul>
               <li>Problem / The same supplier appeared once for each manufacturing process.</li>
               <li>Approach / I selected one record per supplier and kept the choices for follow-up questions.</li>
-              <li>Result / Retrieved three distinct suppliers and financial data for the first one</li>
+              <li>Result / Found three distinct suppliers and retrieved the first company’s financials</li>
             </ul>
             <a class="result" href="portfolio/windwise.html">→　Reducing wind power forecast error from 22% to 18%</a>
             <ul>
-              <li>Problem / Our historical baseline beat my first model.</li>
+              <li>Problem / A teammate’s method of matching past weather beat my first model.</li>
               <li>Approach / I used it to select models and tune LSTM training.</li>
               <li>Result / Team LSTM error dropped from 22% to 18%</li>
             </ul>
@@ -80,14 +80,14 @@
             </p>
             <div class="stats">
               <div><strong>100</strong><small>Synthetic certificates</small></div>
-              <div><strong>82.0%</strong><small>Item and amount match</small></div>
+              <div><strong>80.8%</strong><small>OCR, including semester</small></div>
             </div>
             <b>Read case →</b></a
           ><a class="case-card" href="portfolio/negopilot.html"
-            ><div class="brief"><span>CASE 02</span>　NegoPilot / Purchasing negotiation agent</div>
+            ><div class="brief"><span>CASE 02</span>　NegoPilot / Price negotiation service for buyers</div>
             <h3>Supplier search and negotiation workflows</h3>
             <p>
-              The same supplier appeared once for each manufacturing process.<br />I selected one record per supplier and kept the choices for follow-up questions.
+              Buyers can search by region and ask about a company in the results.<br />I also saved proposal revisions and prevented duplicate emails.
             </p>
             <div class="stats">
               <div><strong>6</strong><small>Team members</small></div>
@@ -97,7 +97,7 @@
           ><a class="case-card" href="portfolio/windwise.html"
             ><div class="brief"><span>CASE 03</span>　WindWise / Wind power forecasting</div>
             <h3>Reducing wind power forecast error from 22% to 18%</h3>
-            <p>Our historical baseline beat my first model.<br />I used it to select models and tune LSTM training.</p>
+            <p>A teammate’s method of matching past weather beat my first model.<br />I used it to select models and tune LSTM training.</p>
             <div class="stats">
               <div><strong>22%</strong><small>Initial LSTM NMAE</small></div>
               <div><strong>18%</strong><small>Tuned LSTM NMAE</small></div>
@@ -107,7 +107,7 @@
             ><div class="brief"><span>CASE 04</span>　YOLOv8 / People counting</div>
             <h3>Measuring the trade-off between latency and precision</h3>
             <p>
-              Faster inference could lead to missed detections.<br />I compared INT8 alone with INT8 plus 10% pruning.
+              Faster inference could lead to missed detections.<br />INT8 with 10% pruning was fastest in our paper (62.6 ms). Pruning 5% alone preserved the original mAP50-95 (0.446) at 66.7 ms.
             </p>
             <div class="stats">
               <div><strong>151.7 ms</strong><small>INT8 quantization</small></div>

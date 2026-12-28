@@ -48,15 +48,15 @@
           ><a class="btn" href="resume.docx" download="Seungjin-Jo.docx">Download Word ↓</a>
         </div>
         <ul>
-          <li>I built an OCR pipeline to match tuition and scholarships to the right semester.</li>
+          <li>I recovered missing amounts from OCR output and matched tuition and scholarships to each semester.</li>
           <li>I built supplier search, proposal versioning and email delivery for a purchasing team.</li>
-          <li>We benchmarked models against production on days with similar weather.</li>
+          <li>A teammate used the output from the closest historical weather match. It beat my first model, so I used it as a baseline.</li>
         </ul>
         <h2>Projects</h2>
         <article>
           <time>2026.11 ~ 2026.12</time>
           <h3>Gyubee / Employee benefits review</h3>
-          <div class="brief">SKALA 4 final team project / OCR, masking and rules integration</div>
+          <div class="brief">SKALA 4 final team project / OCR post-processing, masking and rule checks</div>
           <div class="cvcase">
             <div>
               <h4>Matching tuition to the right semester <a href="portfolio/gyubee.html">Details ↗</a></h4>
@@ -64,16 +64,16 @@
                 Identical amounts appeared in different semesters. I matched the row and column of each value to its
                 semester and item.
               </p>
-              <p>All 11 amounts matched on one test document</p>
+              <p>I checked 219 entries with a semester across 100 synthetic receipts.</p>
             </div>
-            <div class="compare">
-              <strong>Rule review matches</strong>
+            <div class="compare stage">
+              <strong>Match by stage (semester, item and amount)</strong>
               <div>
-                Item and amount
-                <div class="bar"><i style="width: 82%"></i><span>82.0%</span></div>
+                OCR table (177 / 219)
+                <div class="bar"><i style="width: 80.8%"></i><span>80.8%</span></div>
               </div>
               <div>
-                With semester
+                Rule review (148 / 219)
                 <div class="bar"><i style="width: 67.6%"></i><span>67.6%</span></div>
               </div>
             </div>
@@ -81,7 +81,7 @@
         </article>
         <article>
           <time>2026.10.19 ~ 10.26</time>
-          <h3>NegoPilot / Purchasing negotiation agent</h3>
+          <h3>NegoPilot / Price negotiation service for buyers</h3>
           <div class="brief">SKALA 4 team project / Spring backend and agent integration</div>
           <div class="cvcase">
             <div>
@@ -89,7 +89,7 @@
               <p>Buyers can find suppliers by region and ask about a company by its number in the results. I added version history for proposals and checked send records before retrying a timed-out email.</p>
             </div>
             <div class="compare">
-              <strong>Direct chat API</strong><p>13 of 13 test suites passed</p><p>49 responses checked against OpenAPI</p>
+              <strong>Chat API without a preselected supplier</strong><p>13 of 13 test suites passed</p><p>49 responses checked against OpenAPI</p>
             </div>
           </div>
         </article>
@@ -102,11 +102,11 @@
               <h4>
                 Reducing wind power forecast error from 22% to 18% <a href="portfolio/windwise.html">Details ↗</a>
               </h4>
-              <p>Our historical baseline beat my first model. I used it to select models and tune LSTM training.</p>
+              <p>A teammate’s method of matching past weather beat my first model. I used it to select models and tune LSTM training.</p>
               <p>Team LSTM error dropped from 22% to 18%</p>
             </div>
             <div class="compare">
-              <strong>Team forecast error</strong>
+              <strong>Team LSTM error (NMAE)</strong>
               <div>
                 Before
                 <div class="bar"><i style="width: 91%"></i><span>22%</span></div>
@@ -121,13 +121,13 @@
         <article>
           <time>Spring 2024</time>
           <h3>YOLOv8 / People counting</h3>
-          <div class="brief">Kyonggi University capstone / Compression experiments and paper draft</div>
+          <div class="brief">Kyonggi University capstone / INT8 experiments and the full first draft of the paper</div>
           <div class="cvcase">
             <div>
               <h4>
                 Measuring the trade-off between latency and precision <a href="portfolio/yolov8.html">Details ↗</a>
               </h4>
-              <p>Faster inference could lead to missed detections. I compared INT8 alone with INT8 plus 10% pruning.</p>
+              <p>Faster inference could lead to missed detections. INT8 with 10% pruning was fastest in our paper (62.6 ms). Pruning 5% alone preserved the original mAP50-95 (0.446) at 66.7 ms.</p>
               <p>Co-author of a KIIT conference paper</p>
             </div>
             <div class="compare">

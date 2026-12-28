@@ -41,14 +41,14 @@
               <p class="eyebrow">프로젝트 03</p>
               <h1>WindWise</h1>
               <h3>풍력발전량 예측</h3>
-              <p>기상 조건이 비슷한 날의 발전량을 기준으로 삼아 여러 모델을 비교했습니다.</p>
+              <p>팀원이 날씨가 가장 비슷했던 때의 발전량을 그대로 썼는데 제가 처음 고른 모델보다 정확했습니다. 이 방법을 기준으로 모델을 추렸습니다.</p>
               <a class="btn" href="https://github.com/JjangguKkilolo/Windwise">GitHub 저장소 ↗</a>
             </div>
             <figure>
-              <a class="photo" href="../../../assets/wind-speed.png"
-                ><img src="../../../assets/wind-speed.png" alt="풍속에 따른 실제 발전량과 예측값"
+              <a class="photo" href="../../../assets/windwise.svg"
+                ><img src="../../../assets/windwise.svg" alt="풍력발전량 예측 프로젝트 일러스트"
               /></a>
-              <figcaption>풍속에 따른 실제 발전량과 예측값</figcaption>
+              <figcaption>WindWise / 한국동서발전 공모전</figcaption>
             </figure>
             <dl>
               <dt>기간</dt>
@@ -102,7 +102,7 @@
             <div class="halves">
               <div>
                 <h3>문제</h3>
-                <p>처음 고른 모델보다 과거 날씨를 비교한 기준 모델이 정확했습니다.</p>
+                <p>팀원이 과거 날씨를 비교해 만든 기준 모델이 제가 처음 고른 모델보다 정확했습니다.</p>
               </div>
               <div>
                 <h3>접근 방법</h3>
@@ -123,7 +123,7 @@
               <li><strong>LSTM 튜닝</strong></li>
               <li><strong>NMAE 비교</strong></li>
             </ol>
-            <p>기상 조건이 비슷한 날의 발전량을 기준으로 삼아 여러 모델을 비교했습니다.</p>
+            <p>팀원이 날씨가 가장 비슷했던 때의 발전량을 그대로 썼는데 제가 처음 고른 모델보다 정확했습니다. 이 방법을 기준으로 모델을 추렸습니다.</p>
           </div>
         </div>
       </section>
@@ -166,28 +166,10 @@
       <section id="part5" class="story light">
         <div class="wrap">
           <p class="kicker">05 실험 결과</p>
-          <h2>풍속이 비슷해도 달라지는 발전량</h2>
+          <h2>RandomForest에서 가장 중요했던 변수</h2>
           <div class="copyarea">
-            <p>
-              WTG35-YG의 풍속별 발전량을 그래프로 그려 보니 풍속이 비슷해도 발전량 차이가 큰 구간이 보였습니다. 아래는
-              프로젝트에서 따로 진행한 두 실험의 그래프입니다.
-            </p>
-            <figure>
-              <a
-                aria-label="WTG35-YG의 풍속별 실제 발전량과 예측 발전량 산점도 확대"
-                class="photo"
-                href="../../../assets/wind-speed.png"
-                ><img
-                  alt="WTG35-YG의 풍속별 실제 발전량과 예측 발전량 산점도"
-                  height="547"
-                  loading="lazy"
-                  src="../../../assets/wind-speed.png"
-                  width="859"
-              /></a>
-              <figcaption>
-                가로축은 풍속이고 세로축은 발전량입니다. 파란 점은 실제 발전량이고 빨간 점은 예측값입니다.
-              </figcaption>
-            </figure>
+            <p>팀원이 만든 기준 모델은 기상 변수 8개를 정규화한 뒤 풍속에만 100을 곱했습니다. 같은 발전기의 과거 기록 중 기상 조건이 가장 비슷한 시점을 찾을 때 풍속에 더 큰 비중을 둔 겁니다.</p>
+            <p>영광 지역 데이터로 따로 학습한 RandomForest에서도 풍속의 중요도가 가장 높았고 기온과 기압이 뒤를 이었습니다.</p>
             <figure>
               <a
                 aria-label="영광 기상 데이터 RandomForest 변수 중요도 그래프 확대"
@@ -200,7 +182,7 @@
                   src="../../../assets/wind-importance.png"
                   width="969"
               /></a>
-              <figcaption>영광 지역 데이터로 학습한 RandomForest에서 가장 중요한 변수는 풍속이었습니다.</figcaption>
+              <figcaption>영광 지역 데이터로 학습한 RandomForest의 변수 중요도 (트리 100개)</figcaption>
             </figure>
           </div>
         </div>

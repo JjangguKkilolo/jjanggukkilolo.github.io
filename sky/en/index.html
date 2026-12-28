@@ -130,12 +130,12 @@
             <p class="cap">About me</p>
             <h2>What I work on</h2>
             <p>
-              At university, I worked on wind power forecasting and model compression for people counting. At SKALA, I built OCR for tuition documents and backend features for a purchasing team.
+              At SKALA, I corrected OCR results for tuition receipts and built Spring APIs for a price negotiation service. I forecast wind power for a competition and worked on YOLOv8n compression for my capstone.
             </p>
             <ul>
-              <li>I built an OCR pipeline to match tuition and scholarships to the right semester.</li>
-              <li>We benchmarked models against production on days with similar weather.</li>
-              <li>I measured latency and detection precision after adding pruning to INT8 quantization.</li>
+              <li>I recovered missing amounts from OCR output and matched tuition and scholarships to each semester.</li>
+              <li>A teammate used the output from the closest historical weather match. It beat my first model, so I used it as a baseline.</li>
+              <li>INT8 with 10% pruning was fastest in our paper (62.6 ms). With 5% pruning alone, a teammate measured 66.7 ms at the original mAP50-95 of 0.446.</li>
             </ul>
           </section>
           <section id="projects">
@@ -143,9 +143,9 @@
             <h2>Selected projects</h2>
             <article>
               <h3><a href="portfolio/gyubee.html">Gyubee</a></h3>
-              <div class="brief">SKALA 4 final team project<br />Role / OCR, masking and rules integration</div>
-              <p>I built an OCR pipeline to match tuition and scholarships to the right semester.</p>
-              <p>All 11 amounts matched on one test document</p>
+              <div class="brief">SKALA 4 final team project<br />Role / OCR post-processing, masking and rule checks</div>
+              <p>I recovered missing amounts from OCR output and matched tuition and scholarships to each semester.</p>
+              <p>177 of 219 OCR entries matched by semester, item and amount</p>
               <figure>
                 <a class="photo" href="../../assets/gyubee.svg"
                   ><img src="../../assets/gyubee.svg" alt="Tuition document scan and verification"
@@ -157,7 +157,7 @@
               <h3><a href="portfolio/negopilot.html">NegoPilot</a></h3>
               <div class="brief">SKALA 4 team project<br />Role / Spring backend and agent integration</div>
               <p>I built supplier search, proposal versioning and email delivery for a purchasing team.</p>
-              <p>Retrieved three distinct suppliers and financial data for the first one</p>
+              <p>21 of my pull requests merged</p>
               <figure>
                 <a class="photo" href="../../assets/negopilot.svg"
                   ><img src="../../assets/negopilot.svg" alt="Negotiation agent illustration"
@@ -174,11 +174,11 @@
             <article>
               <h3><a href="portfolio/windwise.html">WindWise</a></h3>
               <div class="brief">BDA and Korea East-West Power competition<br />Role / Team lead and LSTM tuning</div>
-              <p>We benchmarked models against production on days with similar weather.</p>
+              <p>A teammate used the output from the closest historical weather match. It beat my first model, so I used it as a baseline.</p>
               <p>Team LSTM error dropped from 22% to 18%</p>
               <figure>
-                <a class="photo" href="../../assets/wind-speed.png"
-                  ><img src="../../assets/wind-speed.png" alt="Measured and predicted wind power by wind speed"
+                <a class="photo" href="../../assets/windwise.svg"
+                  ><img src="../../assets/windwise.svg" alt="Wind power forecasting illustration"
                 /></a>
               </figure>
               <a
@@ -191,8 +191,8 @@
             </article>
             <article>
               <h3><a href="portfolio/yolov8.html">YOLOv8</a></h3>
-              <div class="brief">Kyonggi University capstone<br />Role / Compression experiments and paper draft</div>
-              <p>I measured latency and detection precision after adding pruning to INT8 quantization.</p>
+              <div class="brief">Kyonggi University capstone<br />Role / INT8 experiments and the full first draft of the paper</div>
+              <p>INT8 with 10% pruning was fastest in our paper (62.6 ms). With 5% pruning alone, a teammate measured 66.7 ms at the original mAP50-95 of 0.446.</p>
               <p>Co-author of a KIIT conference paper</p>
               <figure>
                 <a class="photo" href="../../assets/yolov8.svg"
@@ -278,7 +278,7 @@
           </ul>
           <p class="cap">Case studies</p>
           <a href="portfolio/gyubee.html">→ Gyubee / Employee benefits review</a
-          ><a href="portfolio/negopilot.html">→ NegoPilot / Purchasing negotiation agent</a
+          ><a href="portfolio/negopilot.html">→ NegoPilot / Price negotiation service for buyers</a
           ><a href="portfolio/windwise.html">→ WindWise / Wind power forecasting</a
           ><a href="portfolio/yolov8.html">→ YOLOv8 / People counting</a>
         </aside>

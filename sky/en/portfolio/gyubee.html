@@ -41,11 +41,11 @@
           </p>
           <div class="stats">
             <div><strong>100</strong><small>Synthetic certificates</small></div>
-            <div><strong>82.0%</strong><small>Item and amount match</small></div>
-            <div><strong>67.6%</strong><small>Including semester</small></div>
+            <div><strong>80.8%</strong><small>OCR, including semester</small></div>
+            <div><strong>67.6%</strong><small>Rule review, including semester</small></div>
           </div>
           <p class="brief">2026.11 ~ 2026.12　SKALA 4 final team project</p>
-          <p class="brief">OCR, masking and rules integration / Python / PaddleOCR-VL / PP-OCRv5</p>
+          <p class="brief">OCR post-processing, masking and rule checks / Python / PaddleOCR-VL / PP-OCRv5</p>
         </div>
       </div>
       <div class="wrap reader">
@@ -93,18 +93,18 @@
             <p>
               On 100 synthetic documents, the OCR table matched 187 of 239 item and amount pairs. Rule review matched
               196. When semester was also required, the table matched 177 of 219 items and rule review matched 148. We
-              excluded zeros and totals. The second comparison also excluded items without a semester.
+              excluded zeros and totals. The second comparison also excluded items without a semester. The rule check stored semesters separately from item and amount pairs, so I went back to the cited text and tables to verify each semester.
             </p>
           </section>
-          <div class="compare">
-            <strong>Rule review matches</strong>
-            <div>
-              Item and amount
-              <div class="bar"><i style="width: 82%"></i><span>82.0%</span></div>
-            </div>
-            <div>
-              With semester
-              <div class="bar"><i style="width: 67.6%"></i><span>67.6%</span></div>
+          <div class="compare stage">
+              <strong>Match by stage (semester, item and amount)</strong>
+              <div>
+                OCR table (177 / 219)
+                <div class="bar"><i style="width: 80.8%"></i><span>80.8%</span></div>
+              </div>
+              <div>
+                Rule review (148 / 219)
+                <div class="bar"><i style="width: 67.6%"></i><span>67.6%</span></div>
             </div>
           </div>
           <section id="part4">

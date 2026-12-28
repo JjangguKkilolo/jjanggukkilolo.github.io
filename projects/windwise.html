@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WindWise | 풍력발전량 예측 | 조승진</title>
-<meta name="description" content="기상 조건이 가장 비슷한 시점의 발전량을 기준으로 모델 비교. LSTM 학습 조건을 조정해 예측 오차 22%에서 18%로 개선.">
+<meta name="description" content="한국동서발전 공모전에서 팀원이 만든 기준 모델과 예측 오차를 비교했습니다. LSTM의 학습 조건을 조정해 NMAE를 22%에서 18%로 줄였습니다.">
 <meta name="theme-color" content="#f3fafa">
 <link rel="canonical" href="https://jjanggukkilolo.github.io/projects/windwise.html">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:type" content="article">
 <meta property="og:title" content="WindWise | 풍력발전량 예측 | 조승진">
 <meta property="og:url" content="https://jjanggukkilolo.github.io/projects/windwise.html">
-<meta property="og:description" content="기상 조건이 가장 비슷한 시점의 발전량을 기준으로 모델 비교. LSTM 학습 조건을 조정해 예측 오차 22%에서 18%로 개선.">
+<meta property="og:description" content="한국동서발전 공모전에서 팀원이 만든 기준 모델과 예측 오차를 비교했습니다. LSTM의 학습 조건을 조정해 NMAE를 22%에서 18%로 줄였습니다.">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/sj-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
@@ -41,7 +41,7 @@
       <a class="return" href="../index.html#projects"><svg class="ic i-back" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg> 프로젝트 목록</a>
       <div class="case-label">CASE 03 <span>WindWise <i>/</i> 풍력발전량 예측</span></div>
       <h1>풍력발전량 예측 모델 비교와 LSTM 튜닝</h1>
-      <p class="standfirst">기상 조건이 가장 비슷한 시점의 발전량을 기준으로 모델 비교<br>LSTM 학습 조건을 조정해 예측 오차 22%에서 18%로 개선</p>
+      <p class="standfirst">팀원이 만든 기준 모델보다 예측 오차가 작은 모델을 추려 실험<br>LSTM의 학습 조건을 바꿔 예측 오차 22%에서 18%로 개선</p>
       <dl class="stats">
         <div><dt>LSTM 튜닝 전 NMAE</dt><dd>22%</dd></div>
         <div><dt>LSTM 튜닝 후 NMAE</dt><dd>18%</dd></div>
@@ -57,7 +57,7 @@
       <p>목차</p>
       <a href="#baseline"><span>01</span>기준 모델 선정</a>
       <a href="#search"><span>02</span>LSTM 과적합과 학습 조건</a>
-      <a href="#charts"><span>03</span>풍속과 발전량의 관계</a>
+      <a href="#charts"><span>03</span>RandomForest의 변수 중요도</a>
       <a href="#recheck"><span>04</span>공모전 이후 개인 실험</a>
     </nav>
     <article class="article" aria-label="WindWise 개발 과정">
@@ -76,15 +76,13 @@
         <h2><span class="section-no">02</span>LSTM 과적합과 학습 조건</h2>
         <p>모델을 복잡하게 만들고 오래 학습시켰을 때 오히려 오차가 커지는 경우가 있었습니다. 과적합을 의심해 드롭아웃을 적용하고 검증 성능이 더 좋아지지 않으면 학습을 일찍 끝내도록 했습니다.</p>
         <p>랜덤 서치와 베이지안 최적화로 학습 조건을 바꿔가며 비교했습니다.</p>
-        <figure class="evidence-chart"><strong>LSTM 예측 오차 (NMAE)</strong><div><span>튜닝 전</span><span class="track" aria-hidden="true"><i style="width:88%"></i></span><b>22%</b></div><div><span>튜닝 후</span><span class="track" aria-hidden="true"><i style="width:72%"></i></span><b>18%</b></div><figcaption>팀 실험 기록 기준. 오차가 4%p 줄었습니다. 막대의 범위는 0~25%입니다.</figcaption></figure>
+        <figure class="evidence-chart"><strong>LSTM 예측 오차 (NMAE)</strong><div><span>튜닝 전</span><span class="track" aria-hidden="true"><i style="width:88%"></i></span><b>22%</b></div><div><span>튜닝 후</span><span class="track" aria-hidden="true"><i style="width:72%"></i></span><b>18%</b></div><figcaption>두 값 모두 팀에서 실험한 LSTM의 예측 오차입니다. 막대의 범위는 0~25%입니다.</figcaption></figure>
       </section>
       <section id="charts">
-        <h2><span class="section-no">03</span>풍속과 발전량의 관계</h2>
-        <p>영광 지역의 발전기 한 대를 골라 풍속에 따른 발전량을 그려 봤습니다. 풍속이 비슷한 구간에서도 실제 발전량은 차이가 컸습니다.</p>
-        <figure><a class="photo" href="../assets/wind-speed.png" aria-label="WTG35-YG의 풍속별 실제 발전량과 예측 발전량 산점도 확대"><img src="../assets/wind-speed.png" width="859" height="547" loading="lazy" alt="WTG35-YG의 풍속별 실제 발전량과 예측 발전량 산점도"><span><svg class="ic i-expand" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a><figcaption>WTG35-YG의 풍속별 발전량. 파란색은 실측값이고 빨간색은 예측값입니다.</figcaption></figure>
-        <h3>RandomForest의 변수 중요도</h3>
-        <p>별도로 영광 지역 데이터로 학습한 RandomForest에서 각 기상 변수가 예측에 얼마나 쓰였는지 비교했습니다. 100개 트리에서 중요도가 가장 높은 변수는 풍속이었습니다.</p>
-        <figure><a class="photo" href="../assets/wind-importance.png" aria-label="영광 기상 데이터 RandomForest 변수 중요도 그래프 확대"><img src="../assets/wind-importance.png" width="969" height="545" loading="lazy" alt="영광 기상 데이터 RandomForest 변수 중요도 그래프"><span><svg class="ic i-expand" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a><figcaption>영광 지역 기상 변수별 중요도 (feature_importances_)</figcaption></figure>
+        <h2><span class="section-no">03</span>RandomForest의 변수 중요도</h2>
+        <p>팀원이 만든 기준 모델은 풍속에 가장 큰 가중치를 뒀습니다. 영광 지역 데이터로 따로 학습한 RandomForest에서도 풍속의 중요도가 가장 높았습니다.</p>
+        <p>트리 100개에서 계산한 변수 중요도는 풍속이 약 0.48, 기온이 약 0.10, 기압이 약 0.09였습니다.</p>
+        <figure><a class="photo" href="../assets/wind-importance.png" aria-label="영광 기상 데이터 RandomForest 변수 중요도 그래프 확대"><img src="../assets/wind-importance.png" width="969" height="545" loading="lazy" alt="영광 기상 데이터 RandomForest 변수 중요도 그래프"><span><svg class="ic i-expand" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a><figcaption>영광 지역 풍력발전량을 예측한 RandomForest의 변수 중요도 (feature_importances_)</figcaption></figure>
         <div class="refs"><a href="https://github.com/JjangguKkilolo/Windwise/blob/0b723887e98fca438821bd6a5960a92510961793/model_1_Forest.ipynb" target="_blank" rel="noopener noreferrer">RandomForest 실험 코드 <span aria-hidden="true">↗</span></a></div>
       </section>
       <section id="recheck">

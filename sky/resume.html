@@ -48,7 +48,7 @@
           ><a class="btn" href="resume.docx" download="Seungjin-Jo.docx">이력서 Word 저장 ↓</a>
         </div>
         <ul>
-          <li>같은 수업료가 두 번 적힌 증명서에서 학기별 금액을 구분했습니다.</li>
+          <li>납입증명서의 OCR 결과에서 누락된 금액을 복원하고 학기별로 구분했습니다.</li>
           <li>협력사 조회, 협상안 이력 관리, 제안서 메일 발송 API를 개발했습니다.</li>
           <li>팀의 LSTM 예측 오차를 22%에서 18%로 줄였습니다.</li>
         </ul>
@@ -56,7 +56,7 @@
         <article>
           <time>2026.11 ~ 2026.12</time>
           <h3>규비 / 복리후생 증빙 검수</h3>
-          <div class="brief">SKALA 4기 최종 팀 프로젝트 / 증빙 OCR 개발과 규정 검사 연동</div>
+          <div class="brief">SKALA 4기 최종 팀 프로젝트 / OCR 결과 보정과 규정 검사 연동</div>
           <div class="cvcase">
             <div>
               <h4>학자금 납입증명서에서 학기별 수업료 구분하기 <a href="portfolio/gyubee.html">자세히 ↗</a></h4>
@@ -64,16 +64,16 @@
                 수업료가 같으면 금액만 보고 학기를 구분할 수 없었습니다. 표에서 금액과 같은 행에 있는 학기와 같은 열의
                 항목명을 찾았습니다.
               </p>
-              <p>가상 증명서 한 장에서 11칸 일치</p>
+              <p>가상 증명서 100건에서 학기가 적힌 219개 항목을 대조했습니다.</p>
             </div>
-            <div class="compare">
-              <strong>규정 검수 일치율</strong>
+            <div class="compare stage">
+              <strong>단계별 일치율 (학기, 항목명, 금액)</strong>
               <div>
-                항목명과 금액
-                <div class="bar"><i style="width: 82%"></i><span>82.0%</span></div>
+                OCR 표 (177 / 219)
+                <div class="bar"><i style="width: 80.8%"></i><span>80.8%</span></div>
               </div>
               <div>
-                학기까지 포함
+                규정 검수 (148 / 219)
                 <div class="bar"><i style="width: 67.6%"></i><span>67.6%</span></div>
               </div>
             </div>
@@ -81,7 +81,7 @@
         </article>
         <article>
           <time>2026.10.19 ~ 10.26</time>
-          <h3>NegoPilot / 구매팀 단가 협상 에이전트</h3>
+          <h3>NegoPilot / 구매팀 단가 협상 서비스</h3>
           <div class="brief">SKALA 4기 팀 프로젝트 / Spring 백엔드와 AI 에이전트 연동</div>
           <div class="cvcase">
             <div>
@@ -89,7 +89,7 @@
               <p>지역별로 협력사를 검색하고 후속 질문으로 재무 정보를 조회할 수 있게 했습니다. 협상안은 버전별로 저장하고 메일 발송 중 응답이 끊기면 발송 기록부터 확인하도록 했습니다.</p>
             </div>
             <div class="compare">
-              <strong>직접 채팅 API</strong><p>HTTP 테스트 13개 묶음 통과</p><p>응답 49건을 명세와 대조</p>
+              <strong>기업 선택 없이 질문하는 채팅 API</strong><p>HTTP 테스트 13개 묶음 통과</p><p>응답 49건을 명세와 대조</p>
             </div>
           </div>
         </article>
@@ -101,7 +101,7 @@
             <div>
               <h4>풍력발전량 예측 오차를 22%에서 18%로 <a href="portfolio/windwise.html">자세히 ↗</a></h4>
               <p>
-                처음 고른 모델보다 과거 날씨를 비교한 기준 모델이 정확했습니다. 기준 모델과 오차를 비교하며 LSTM의 학습
+                팀원이 과거 날씨를 비교해 만든 기준 모델이 제가 처음 고른 모델보다 정확했습니다. 기준 모델과 오차를 비교하며 LSTM의 학습
                 조건을 조정했습니다.
               </p>
               <p>팀 LSTM 예측 오차 22% → 18%</p>
@@ -122,13 +122,12 @@
         <article>
           <time>2024년 1학기</time>
           <h3>YOLOv8 / 인원 계수 모델 경량화</h3>
-          <div class="brief">경기대학교 캡스톤디자인 / 경량화 실험과 논문 초안 작성</div>
+          <div class="brief">경기대학교 캡스톤디자인 / 경량화 실험과 논문 초안 전체 작성</div>
           <div class="cvcase">
             <div>
               <h4>인원 계수용 YOLOv8n의 속도와 정밀도 비교 <a href="portfolio/yolov8.html">자세히 ↗</a></h4>
               <p>
-                사람을 놓치지 않으면서 추론 시간을 줄일 수 있는지 확인했습니다. INT8 양자화에 10% 가지치기를 더해 두
-                조건을 비교했습니다.
+                논문 표에서 INT8과 10% 가지치기 조합이 62.6ms로 가장 빨랐습니다. 5%만 가지치기하면 66.7ms에 기본 모델의 정밀도(0.446)를 유지했습니다.
               </p>
               <p>한국정보기술학회 학술대회 논문 공동저자</p>
             </div>

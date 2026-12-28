@@ -36,8 +36,7 @@
           <div class="brief"><span>CASE 04</span>　YOLOv8 / 인원 계수 모델 경량화</div>
           <h1>인원 계수용 YOLOv8n의 속도와 정밀도 비교</h1>
           <p class="lead">
-            사람을 놓치지 않으면서 추론 시간을 줄일 수 있는지 확인했습니다.<br />INT8 양자화에 10% 가지치기를 더해 두
-            조건을 비교했습니다.
+            논문 표에서 INT8과 10% 가지치기 조합이 62.6ms로 가장 빨랐습니다.<br />5%만 가지치기하면 66.7ms에 기본 모델의 정밀도(0.446)를 유지했습니다.
           </p>
           <div class="stats">
             <div><strong>151.7 ms</strong><small>INT8 양자화</small></div>
@@ -45,7 +44,7 @@
             <div><strong>0.448 → 0.315</strong><small>탐지 정밀도 mAP50-95</small></div>
           </div>
           <p class="brief">2024년 1학기　경기대학교 캡스톤디자인</p>
-          <p class="brief">경량화 실험과 논문 초안 작성 / YOLOv8n / INT8 / Pruning</p>
+          <p class="brief">경량화 실험과 논문 초안 전체 작성 / YOLOv8n / INT8 / Pruning</p>
         </div>
       </div>
       <div class="wrap reader">
@@ -107,11 +106,22 @@
               mAP50-95는 이 기준을 50%부터 95%까지 바꿔 가며 구한 평균 정밀도입니다.
             </p>
           </section>
+          <div class="compare">
+            <strong>평균 추론 시간</strong>
+            <div>
+              INT8
+              <div class="bar"><i style="width: 91%"></i><span>151.7 ms</span></div>
+            </div>
+            <div>
+              10% 가지치기 추가
+              <div class="bar"><i style="width: 37.55%"></i><span>62.6 ms</span></div>
+            </div>
+          </div>
           <section id="part3">
             <h2><span>03</span> 팀의 비교 결과</h2>
             <h3>팀 실험에서 정밀도를 유지한 조건</h3>
             <p>
-              팀에서 5% 가지치기만 적용한 모델은 기본 모델과 정밀도가 같았습니다. coco128로 평가한 두 모델의 mAP50-95는
+              팀원이 5% 가지치기만 적용한 모델은 기본 모델과 정밀도가 같았습니다. coco128로 평가한 두 모델의 mAP50-95는
               모두 0.446이었습니다. 추론 시간은 303.0ms에서 66.7ms로 줄었습니다.
             </p>
             <div class="table model-table">
@@ -144,23 +154,13 @@
                 위에서 설명한 T4 환경과 5회 측정은 제가 맡은 두 실험에만 해당합니다.
               </p>
             </aside>
+            <p>논문 표에서 추론 시간이 가장 짧은 조건은 INT8과 10% 가지치기 조합이었습니다. 기본 모델의 정밀도를 유지하면서 추론 시간을 줄이려면 5% 가지치기가 나았습니다.</p>
           </section>
-          <div class="compare">
-            <strong>평균 추론 시간</strong>
-            <div>
-              INT8
-              <div class="bar"><i style="width: 91%"></i><span>151.7 ms</span></div>
-            </div>
-            <div>
-              10% 가지치기 추가
-              <div class="bar"><i style="width: 37.55%"></i><span>62.6 ms</span></div>
-            </div>
-          </div>
           <section id="part4">
             <h2><span>04</span> 발표 논문</h2>
             <h3>People Counting을 위한 YOLOv8 모델 경량화</h3>
             <p>
-              경량화 실험과 논문 초안 작성을 맡아 공동저자로 참여했습니다. 논문은 한국정보기술학회 2024년도
+              INT8 양자화와 10% 가지치기를 실험한 뒤 논문 초안 전체를 작성했습니다. 최종 논문에는 공동저자로 참여했습니다. 논문은 한국정보기술학회 2024년도
               하계종합학술대회 및 대학생논문경진대회 논문집에 실렸습니다.
             </p>
             <p class="caption">2024년 5월 발행 / 878~880쪽</p>

@@ -41,11 +41,11 @@
           </p>
           <div class="stats">
             <div><strong>100건</strong><small>가상 납입증명서</small></div>
-            <div><strong>82.0%</strong><small>항목명과 금액 일치</small></div>
-            <div><strong>67.6%</strong><small>학기까지 일치</small></div>
+            <div><strong>80.8%</strong><small>OCR 표에서 학기까지 일치</small></div>
+            <div><strong>67.6%</strong><small>규정 검수에서 학기까지 일치</small></div>
           </div>
           <p class="brief">2026.11 ~ 2026.12　SKALA 4기 최종 팀 프로젝트</p>
-          <p class="brief">증빙 OCR 개발과 규정 검사 연동 / Python / PaddleOCR-VL / PP-OCRv5</p>
+          <p class="brief">OCR 결과 보정과 규정 검사 연동 / Python / PaddleOCR-VL / PP-OCRv5</p>
         </div>
       </div>
       <div class="wrap reader">
@@ -148,15 +148,15 @@
               금액이 어느 학기에 해당하는지 확인했습니다.
             </p>
           </section>
-          <div class="compare">
-            <strong>규정 검수 일치율</strong>
-            <div>
-              항목명과 금액
-              <div class="bar"><i style="width: 82%"></i><span>82.0%</span></div>
-            </div>
-            <div>
-              학기까지 포함
-              <div class="bar"><i style="width: 67.6%"></i><span>67.6%</span></div>
+          <div class="compare stage">
+              <strong>단계별 일치율 (학기, 항목명, 금액)</strong>
+              <div>
+                OCR 표 (177 / 219)
+                <div class="bar"><i style="width: 80.8%"></i><span>80.8%</span></div>
+              </div>
+              <div>
+                규정 검수 (148 / 219)
+                <div class="bar"><i style="width: 67.6%"></i><span>67.6%</span></div>
             </div>
           </div>
           <section id="part4">

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>YOLOv8 | 인원 계수용 모델 경량화 | 조승진</title>
-<meta name="description" content="INT8 양자화와 가지치기에 따른 추론 시간 및 탐지 정밀도 비교. 한국정보기술학회 하계종합학술대회 논문 공동 집필.">
+<meta name="description" content="YOLOv8n에 INT8 양자화와 10% 가지치기를 적용하고 추론 시간과 객체 탐지 정밀도를 비교했습니다. 논문 초안 전체를 작성했고 최종 논문에 공동저자로 참여했습니다.">
 <meta name="theme-color" content="#f3fafa">
 <link rel="canonical" href="https://jjanggukkilolo.github.io/projects/yolov8.html">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:type" content="article">
 <meta property="og:title" content="YOLOv8 | 인원 계수용 모델 경량화 | 조승진">
 <meta property="og:url" content="https://jjanggukkilolo.github.io/projects/yolov8.html">
-<meta property="og:description" content="INT8 양자화와 가지치기에 따른 추론 시간 및 탐지 정밀도 비교. 한국정보기술학회 하계종합학술대회 논문 공동 집필.">
+<meta property="og:description" content="YOLOv8n에 INT8 양자화와 10% 가지치기를 적용하고 추론 시간과 객체 탐지 정밀도를 비교했습니다. 논문 초안 전체를 작성했고 최종 논문에 공동저자로 참여했습니다.">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/sj-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
@@ -41,14 +41,14 @@
       <a class="return" href="../index.html#projects"><svg class="ic i-back" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg> 프로젝트 목록</a>
       <div class="case-label">CASE 04 <span>YOLOv8 <i>/</i> 인원 계수용 모델 경량화</span></div>
       <h1>인원 계수용 YOLOv8n 경량화</h1>
-      <p class="standfirst">INT8 양자화와 가지치기에 따른 추론 시간 및 탐지 정밀도 비교<br>한국정보기술학회 하계종합학술대회 논문 공동 집필</p>
+      <p class="standfirst">INT8 양자화와 가지치기에 따른 추론 시간과 객체 탐지 정밀도 비교<br>한국정보기술학회 하계종합학술대회 논문 공동저자</p>
       <dl class="stats">
         <div><dt>INT8 양자화만 적용</dt><dd>151.7 ms</dd></div>
         <div><dt>10% 가지치기 추가</dt><dd>62.6 ms</dd></div>
         <div><dt>탐지 정밀도 변화 (mAP50-95)</dt><dd class="precision">0.448 → 0.315</dd></div>
       </dl>
       <div class="meta"><span>2024년 1학기</span><span>경기대학교 캡스톤디자인</span></div>
-      <div class="role"><b>담당</b> INT8 양자화와 10% 가지치기 실험 / 논문 초안 작성</div>
+      <div class="role"><b>담당</b> INT8 양자화와 10% 가지치기 실험 / 논문 초안 전체 작성</div>
       <ul class="tags"><li>YOLOv8n</li><li>INT8</li><li>Pruning</li></ul>
     </div>
   </div>
@@ -72,22 +72,24 @@
         <div class="table yolo-data"><table aria-label="직접 실험한 두 조건"><thead><tr><th scope="col">실험 조건</th><th scope="col">mAP50</th><th scope="col">mAP50-95</th><th scope="col">추론 시간</th></tr></thead>
         <tbody><tr><th scope="row">INT8</th><td>0.603</td><td><b>0.448</b></td><td>151.7ms</td></tr>
         <tr><th scope="row">INT8 + 10% 가지치기</th><td>0.457</td><td>0.315</td><td><b>62.6ms</b></td></tr></tbody></table></div>
-        <p class="result">10% 가지치기를 추가했을 때 추론 시간은 89.1ms 줄었지만 mAP50-95도 0.133 낮아졌습니다.</p>
-        <p class="caption">mAP50-95는 모델이 사람을 찾은 영역과 실제 정답 영역이 얼마나 겹치는지를 50%부터 95%까지 기준을 바꿔가며 평가한 평균 정밀도입니다.</p>
+        <p class="result">10% 가지치기를 추가했을 때 추론 시간은 89.1ms 줄었지만 <span class="measure">mAP50-95</span>도 0.133 낮아졌습니다.</p>
+        <p class="caption"><span class="measure">mAP50-95</span>는 객체 탐지 모델의 성능을 나타내는 지표입니다. 예측 영역과 정답 영역이 겹치는 비율(IoU)의 기준을 0.50에서 0.95까지 0.05씩 높여 가며 구한 mAP의 평균입니다.</p>
       </section>
       <section id="team">
         <h2><span class="section-no">03</span>가지치기 비율에 따른 차이</h2>
-        <p>팀원이 실험한 결과와 비교해 보니 가지치기를 5%만 적용한 모델은 기본 모델의 mAP50-95를 유지했습니다.</p>
+        <p>양자화 없이 가지치기만 해도 정밀도가 이만큼 떨어지는지 팀원의 실험 결과를 살펴봤습니다.</p>
         <div class="table yolo-data"><table aria-label="팀 논문 표 1에서 발췌한 비교 조건"><thead><tr><th scope="col">실험 조건</th><th scope="col">mAP50</th><th scope="col">mAP50-95</th><th scope="col">추론 시간</th></tr></thead>
         <tbody><tr><th scope="row">기본 YOLOv8n</th><td>0.605</td><td>0.446</td><td>303.0ms</td></tr>
         <tr><th scope="row">5% 가지치기</th><td>0.606</td><td><b>0.446</b></td><td>66.7ms</td></tr>
         <tr><th scope="row">10% 가지치기</th><td>0.457</td><td>0.315</td><td>66.2ms</td></tr></tbody></table></div>
         <p class="caption">coco128 평가 결과. 두 표 모두 논문 879쪽 표 1에서 발췌했습니다. T4에서 5회 측정한 조건은 제가 맡은 두 실험에 해당합니다.</p>
-        <p>가지치기 비율을 5%에서 10%로 늘려도 추론 시간 차이는 0.5ms에 그쳤습니다. 이때 mAP50-95는 0.446에서 0.315로 떨어졌습니다.</p>
+        <p>가지치기 비율을 5%에서 10%로 늘리자 추론 시간은 0.5ms 줄고 mAP50-95는 0.446에서 0.315로 떨어졌습니다.</p>
+        <p class="result">논문 표에서 제가 실험한 INT8 양자화와 10% 가지치기 조합이 62.6ms로 가장 빨랐습니다. 다만 기본 모델의 정밀도를 유지하면서 추론 시간을 줄이려면 5% 가지치기만 적용한 쪽이 나았습니다(66.7ms, <span class="measure">mAP50-95</span> 0.446).</p>
       </section>
       <section id="paper">
         <h2><span class="section-no">04</span>논문</h2>
         <h3>People Counting을 위한 YOLOv8 모델 경량화</h3>
+        <p>두 가지 실험을 마친 뒤 논문 초안 전체를 작성했습니다. 최종 논문에는 공동저자로 참여했습니다.</p>
         <p>한국정보기술학회 2024년도 하계종합학술대회 및 대학생논문경진대회 논문집<br>2024.05 / 878~880쪽</p>
         <div class="refs"><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11825688" target="_blank" rel="noopener noreferrer">DBpia 논문 보기 <span aria-hidden="true">↗</span></a></div>
       </section>

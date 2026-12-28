@@ -743,6 +743,7 @@ footer span {
   background: #a6d6ef;
   flex: none;
 }
+.compare.stage .bar i,
 .compare div:last-child > .bar i {
   background: var(--blue);
 }

@@ -36,7 +36,7 @@
           <div class="brief"><span>CASE 03</span>　WindWise / Wind power forecasting</div>
           <h1>Reducing wind power forecast error from 22% to 18%</h1>
           <p class="lead">
-            Our historical baseline beat my first model.<br />I used it to select models and tune LSTM training.
+            A teammate’s method of matching past weather beat my first model.<br />I used it to select models and tune LSTM training.
           </p>
           <div class="stats">
             <div><strong>22%</strong><small>Initial LSTM NMAE</small></div>
@@ -50,7 +50,7 @@
       <div class="wrap reader">
         <aside>
           <div class="contents">
-            <b>Contents</b><a href="#part1">Baseline</a><a href="#part2">Tuning</a><a href="#part3">Plots</a
+            <b>Contents</b><a href="#part1">Baseline</a><a href="#part2">Tuning</a><a href="#part3">Feature importance</a
             ><a href="#part4">Follow-up</a><a class="external" href="../portfolio.html#cases">← All cases</a>
           </div>
         </aside>
@@ -77,22 +77,8 @@
               <li><strong>NMAE</strong></li>
             </ol>
           </section>
-          <section id="part3">
-            <h2><span>03</span> Plots</h2>
-            <h3>Similar winds, different output</h3>
-            <p>
-              Turbine WTG35-YG showed large differences in production at comparable speeds. In a separate RandomForest
-              experiment for Yeonggwang, wind speed was the most important variable.
-            </p>
-            <figure>
-              <a class="photo" href="../../../assets/wind-speed.png"
-                ><img src="../../../assets/wind-speed.png" alt="Measured and predicted wind power by wind speed"
-              /></a>
-              <figcaption>Measured and predicted wind power by wind speed</figcaption>
-            </figure>
-          </section>
           <div class="compare">
-            <strong>Team forecast error</strong>
+            <strong>Team LSTM error (NMAE)</strong>
             <div>
               Before
               <div class="bar"><i style="width: 91%"></i><span>22%</span></div>
@@ -102,6 +88,19 @@
               <div class="bar"><i style="width: 74.45%"></i><span>18%</span></div>
             </div>
           </div>
+          <section id="part3">
+            <h2><span>03</span> Feature importance</h2>
+            <h3>Which weather variable mattered most?</h3>
+            <p>
+              The baseline gave wind speed extra weight. In a separate random forest trained on data from Yeonggwang, wind speed also ranked first in feature importance across 100 trees.
+            </p>
+            <figure>
+              <a class="photo" href="../../../assets/wind-importance.png"
+                ><img src="../../../assets/wind-importance.png" alt="Random forest feature importance for Yeonggwang"
+              /></a>
+              <figcaption>Random forest feature importance for Yeonggwang</figcaption>
+            </figure>
+          </section>
           <section id="part4">
             <h2><span>04</span> Follow-up</h2>
             <h3>After the competition</h3>

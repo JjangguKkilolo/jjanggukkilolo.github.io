@@ -39,7 +39,7 @@
             <p class="eyebrow">AI Developer</p>
             <h1><span>안녕하세요.</span> <span>AI 개발자</span> <span>조승진입니다.</span></h1>
             <p class="lead">
-              대학에서 풍력발전량 예측과 객체 탐지 모델 경량화를 연구했습니다. SKALA에서는 학자금 증빙 검수와 단가 협상 서비스를 개발했습니다.
+              SKALA 팀 프로젝트에서 학자금 납입증명서의 OCR 결과를 보정하고 단가 협상 서비스의 Spring 백엔드를 맡았습니다. 한국동서발전 공모전에서는 풍력발전량을 예측했고 캡스톤디자인에서는 YOLOv8n을 경량화했습니다.
             </p>
             <div class="actions">
               <a class="btn" href="#projects">프로젝트 보기 ↓</a
@@ -91,8 +91,7 @@
                 <h3>경기대학교</h3>
                 <b>캡스톤디자인과 데이터 분석 공모전</b>
                 <p>
-                  YOLOv8 경량화 실험 결과를 공동 논문으로 정리했습니다. 이후 풍력발전량 예측 공모전에서는 팀장을
-                  맡았습니다.
+                  YOLOv8n을 경량화하고 학술대회 논문 초안 전체를 작성했습니다. 한국동서발전 공모전에서는 팀장을 맡아 LSTM의 학습 조건을 조정했습니다.
                 </p>
                 <ul>
                   <li>인원 계수 모델의 정밀도와 추론 시간 비교</li>
@@ -240,12 +239,12 @@
               <div class="card-body">
                 <h3>규비</h3>
                 <strong>복리후생 증빙 검수</strong>
-                <p>학자금 납입증명서에서 학기별 수업료와 장학금을 구분하는 OCR을 개발했습니다.</p>
+                <p>납입증명서에서 OCR이 빠뜨린 금액을 복원하고 수업료와 장학금을 학기별로 구분했습니다.</p>
                 <dl>
                   <dt>기간</dt>
                   <dt>역할</dt>
                   <dd>2026.11 ~ 2026.12</dd>
-                  <dd>증빙 OCR 개발과 규정 검사 연동</dd>
+                  <dd>OCR 결과 보정과 규정 검사 연동</dd>
                 </dl>
                 <ul class="tags">
                   <li>Python</li>
@@ -260,8 +259,8 @@
               </div>
               <div class="card-body">
                 <h3>NegoPilot</h3>
-                <strong>구매팀 단가 협상 에이전트</strong>
-                <p>구매 담당자가 협력사를 검색하고 협상안을 작성해 메일로 보내는 기능을 맡았습니다.</p>
+                <strong>구매팀 단가 협상 서비스</strong>
+                <p>협력사 검색과 후속 질문을 처리하는 API를 개발했습니다. 협상안은 버전별로 저장하고 제안서 메일은 중복 발송을 막았습니다.</p>
                 <dl>
                   <dt>기간</dt>
                   <dt>역할</dt>
@@ -277,12 +276,12 @@
               </div></a
             ><a class="card" href="projects/windwise/"
               ><div class="cover">
-                <img loading="lazy" src="../assets/wind-speed.png" alt="풍속에 따른 실제 발전량과 예측값" />
+                <img loading="lazy" src="../assets/windwise.svg" alt="풍력발전량 예측 프로젝트 일러스트" />
               </div>
               <div class="card-body">
                 <h3>WindWise</h3>
                 <strong>풍력발전량 예측</strong>
-                <p>기상 조건이 비슷한 날의 발전량을 기준으로 삼아 여러 모델을 비교했습니다.</p>
+                <p>팀원이 날씨가 가장 비슷했던 때의 발전량을 그대로 썼는데 제가 처음 고른 모델보다 정확했습니다. 이 방법을 기준으로 모델을 추렸습니다.</p>
                 <dl>
                   <dt>기간</dt>
                   <dt>역할</dt>
@@ -303,12 +302,12 @@
               <div class="card-body">
                 <h3>YOLOv8</h3>
                 <strong>인원 계수 모델 경량화</strong>
-                <p>INT8 양자화에 가지치기를 더한 뒤 추론 시간과 탐지 정밀도를 함께 측정했습니다.</p>
+                <p>논문 표에서는 INT8과 10% 가지치기 조합이 가장 빨랐습니다(62.6ms). 팀원이 실험한 5% 가지치기는 기본 모델의 정밀도를 유지했습니다(66.7ms).</p>
                 <dl>
                   <dt>기간</dt>
                   <dt>역할</dt>
                   <dd>2024년 1학기</dd>
-                  <dd>경량화 실험과 논문 초안 작성</dd>
+                  <dd>경량화 실험과 논문 초안 전체 작성</dd>
                 </dl>
                 <ul class="tags">
                   <li>YOLOv8n</li>

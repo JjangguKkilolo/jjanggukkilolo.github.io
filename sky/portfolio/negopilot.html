@@ -33,13 +33,13 @@
           <a class="lang" href="../en/portfolio/negopilot.html" hreflang="en">EN</a>
         </header>
         <div class="wrap case-head">
-          <div class="brief"><span>CASE 02</span>　NegoPilot / 구매팀 단가 협상 에이전트</div>
+          <div class="brief"><span>CASE 02</span>　NegoPilot / 구매팀 단가 협상 서비스</div>
           <h1>협력사 검색과 단가 협상 서비스 개발</h1>
           <p class="lead">협력사 검색과 후속 질문을 위한 Spring과 MCP 연동<br />협상안 변경 이력 관리와 제안서 메일 발송</p>
           <div class="stats">
             <div><strong>6명</strong><small>팀 구성</small></div>
             <div><strong>21건</strong><small>병합된 개인 PR</small></div>
-            <div><strong>13 / 13</strong><small>직접 채팅 HTTP 테스트 통과</small></div>
+            <div><strong>13 / 13</strong><small>기업 선택 없이 질문하는 채팅 API 테스트</small></div>
           </div>
           <p class="brief">2026.10.19 ~ 10.26　SKALA 4기 팀 프로젝트</p>
           <p class="brief">Spring 백엔드와 AI 에이전트 연동 / Spring / OpenAPI / MCP / FastAPI</p>
@@ -56,10 +56,9 @@
         <article>
           <section id="part1">
             <h2><span>01</span> 서버 간 API 설계</h2>
-            <h3>개발 전에 합의한 API 형식</h3>
+            <h3>협력사를 고르기 전에 질문하는 경우</h3>
             <p>
-              구매 담당자가 견적 요청서(RFQ)에 관해 질문하면 에이전트가 MCP 서버에서 협력사 정보와 법령을 찾아 근거와
-              함께 답합니다. 협상안을 보내기 전에는 하도급법과 납품대금 연동제에 어긋나는 조건이 있는지도 검사합니다.
+              거래할 업체를 고르기 전에도 “부산 협력사 3곳 찾아줘”라고 물어볼 수 있게 했습니다. 이어서 “첫 번째 기업의 재무 상태도 알려줘”라고 하면 앞에서 찾은 업체의 정보를 조회합니다.
             </p>
             <ol aria-label="구매팀 질문 전달 경로" class="flow">
               <li><strong>구매 담당자</strong><span>질문과 협상안</span></li>
@@ -81,7 +80,7 @@
             <h2><span>02</span> 오류 코드 전달</h2>
             <h3>잘못된 견적 번호와 서버 오류를 구분하려면</h3>
             <p>
-              등록되지 않은 견적 번호를 물으면 “자료를 가져오지 못했습니다”라는 답만 돌아왔습니다. 사용자는 번호가
+              등록되지 않은 견적 요청서(RFQ) 번호를 물으면 “자료를 가져오지 못했습니다”라는 답만 돌아왔습니다. 사용자는 번호가
               틀렸는지 서버에 문제가 생겼는지 알 수 없었습니다.
             </p>
             <p>
@@ -182,7 +181,7 @@
           <section id="part4">
             <h2><span>04</span> 협상안 버전 관리</h2>
             <h3>협상안 저장과 메일 중복 발송 방지</h3>
-            <p>협상안은 수정할 때마다 새 버전으로 저장하고 이전 버전으로 덮어쓰는 요청은 409로 거절했습니다. 메일을 보낸 직후 응답이 끊기면 메일 ID로 발송 여부를 먼저 확인하도록 했습니다.</p>
+            <p>협상안은 수정할 때마다 새 버전으로 저장했습니다. 수정하는 사이에 새 버전이 생기면 덮어쓰기를 막았습니다(409). 메일을 보낸 직후 응답이 끊기면 메일 ID로 발송 여부를 먼저 확인하도록 했습니다.</p>
             <a class="external" href="https://github.com/NegoPilot/NegoPilot/pull/280" target="_blank" rel="noopener noreferrer">버전 관리 #280 ↗</a>　<a class="external" href="https://github.com/NegoPilot/NegoPilot/pull/283" target="_blank" rel="noopener noreferrer">메일 발송 #283 ↗</a>
             <h3>화면과 PDF의 인사말이 달라진 이유</h3>
             <p>
