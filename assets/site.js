@@ -114,3 +114,11 @@ if(copyEmail){
     reset=setTimeout(()=>{copyEmail.classList.remove('done');feedback.textContent=''},2400);
   });
 }
+
+function openLinkedProject(){
+  if (location.hash !== '#langchain') return;
+  const item=document.getElementById('langchain');
+  if (item && item.tagName==='DETAILS') item.open=true;
+}
+openLinkedProject();
+window.addEventListener('hashchange',openLinkedProject);

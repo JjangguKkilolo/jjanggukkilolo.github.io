@@ -4,10 +4,15 @@
 !/.nojekyll
 !/README.md
 !/index.html
+!/resume.pdf
+!/portfolio.pdf
 !/assets/
 !/assets/*.svg
 !/assets/gyubee.webp
 !/assets/portrait.png
+!/assets/cnn-ok-a.png
+!/assets/cnn-ok-b.png
+!/assets/cnn-training.png
 !/assets/wind-speed.png
 !/assets/wind-importance.png
 !/assets/font-license.txt
