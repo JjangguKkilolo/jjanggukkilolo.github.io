@@ -40,8 +40,8 @@
     <div class="wrap">
       <a class="return" href="../index.html#projects"><svg class="ic i-back" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg> 프로젝트 목록</a>
       <div class="case-label">CASE 03 <span>WindWise <i>/</i> 풍력발전량 예측</span></div>
-      <h1>날씨가 비슷한 날의 발전량을 기준으로 삼은 이유</h1>
-      <p class="standfirst">경주와 영광 풍력단지의 발전량을 예측하는 공모전에 팀장으로 참가했습니다.<br>제가 처음 고른 모델보다 팀원이 만든 기준 모델의 오차가 작았습니다.</p>
+      <h1>기상 예보를 이용한 풍력발전량 예측</h1>
+      <p class="standfirst">한국동서발전 공모전에서 경주와 영광 풍력단지의 발전량을 예측했습니다.<br>팀장을 맡아 예측 모델을 비교하고 LSTM의 학습 조건을 조정했습니다.</p>
       <dl class="stats">
         <div><dt>팀 LSTM 튜닝 전 NMAE</dt><dd>22%</dd></div>
         <div><dt>팀 LSTM 튜닝 후 NMAE</dt><dd>18%</dd></div>
@@ -55,44 +55,44 @@
   <div class="wrap reading">
     <nav class="toc" aria-label="이 글의 목차">
       <p>목차</p>
-      <a href="#baseline"><span>01</span>기준 모델을 정한 계기</a>
+      <a href="#baseline"><span>01</span>팀원이 제안한 기준 모델</a>
       <a href="#charts"><span>02</span>날씨가 비슷한 시점 찾기</a>
       <a href="#search"><span>03</span>LSTM 학습을 멈춘 기준</a>
       <a href="#recheck"><span>04</span>공모전 이후 개인 실험</a>
     </nav>
     <article class="article" aria-label="WindWise 개발 과정">
       <section id="baseline">
-        <h2><span class="section-no">01</span>기준 모델을 정한 계기</h2>
-        <p>한국동서발전 공모전에서 기상 예보를 보고 풍력발전량을 예측했습니다. 팀원은 기상 데이터를 정리하고 저는 예측 모델을 비교하며 학습 조건을 조정했습니다.</p>
-        <p>팀원은 같은 발전기의 과거 기록에서 예보와 날씨가 가장 비슷했던 시점을 찾았습니다. 그때의 발전량을 예측값으로 썼더니 제가 처음 고른 모델보다 오차가 작았습니다.</p>
-        <p>팀원의 제안대로 이 방식을 비교 기준으로 정했습니다. 저는 이보다 오차가 작은 모델을 추려 학습 조건을 조정했습니다.</p>
-        <div class="project-observation"><b>기준 모델로 2022년 발전량을 예측한 결과</b><p>2020년과 2021년 기록에서 비슷한 날씨를 찾아 2022년 발전량을 예측했습니다. 정규화한 평균 절대 오차(NMAE)는 <b>경주 17.89%와 영광 7.74%</b>였습니다. 아래 LSTM 실험과는 평가 조건이 달라 오차를 직접 비교하기 어렵습니다.</p></div>
+        <h2><span class="section-no">01</span>팀원이 제안한 기준 모델</h2>
+        <p>팀원은 같은 발전기의 과거 기록에서 예보와 날씨가 가장 비슷했던 시점을 찾았습니다. 그때의 발전량을 그대로 예측값으로 썼습니다.</p>
+        <p>제가 처음 고른 모델보다 이 방식의 오차가 작았습니다. 이후 다른 모델을 시험할 때는 팀원이 제안한 이 방법을 비교 기준으로 삼았습니다.</p>
+
+        <div class="project-observation"><b>기준 모델로 2022년 발전량을 예측한 결과</b><p>2020년과 2021년 기록에서 예보와 가장 비슷한 날씨를 찾았습니다. 2022년 발전량 예측 오차(NMAE)는 <b>경주 17.89%, 영광 7.74%</b>였습니다. LSTM 실험과는 평가 조건이 달라 두 결과를 직접 비교하기 어렵습니다.</p></div>
       </section>
       <section id="charts">
         <h2><span class="section-no">02</span>날씨가 비슷한 시점 찾기</h2>
-        <p>기온과 습도가 비슷해도 풍속이 다르면 발전량에 차이가 납니다. 팀원이 만든 기준 모델은 예보와 과거 기록을 비교할 때 풍속 차이에 가장 큰 가중치를 뒀습니다.</p>
-        <ul class="points"><li>풍속과 기온 등 기상 변수 8개를 각각 최솟값과 최댓값에 맞춰 0과 1 사이의 값으로 변환</li>
-        <li>풍속에만 100을 곱한 뒤 예보와 같은 발전기의 과거 기상 기록 사이의 유클리드 거리 계산</li>
+        <p>기온과 습도가 비슷해도 풍속이 다르면 발전량이 달라집니다. 팀원은 예보와 과거 기록을 비교할 때 풍속 차이에 가장 큰 가중치를 뒀습니다.</p>
+        <ul class="points"><li>풍속과 기온 등 기상 변수 8개를 각각 0~1 사이로 정규화</li>
+        <li>풍속에만 100을 곱하고 예보와 같은 발전기의 과거 관측값 사이의 유클리드 거리 계산</li>
         <li>거리가 가장 짧은 시점의 실제 발전량을 예측값으로 사용</li></ul>
         <details class="supplement">
           <summary>영광 지역의 RandomForest 실험 결과</summary>
-          <p>영광 지역 자료로 학습한 RandomForest에서도 풍속의 중요도가 약 0.48로 가장 높았습니다. 기온은 약 0.10이었고 기압은 약 0.09였습니다.</p>
-          <p>기준 모델에서 풍속에 곱한 100은 거리를 계산하기 전에 정한 값입니다. 아래 그래프는 별도로 학습한 RandomForest가 예측에 각 변수를 얼마나 많이 썼는지 보여 줍니다.</p>
+          <p>영광 지역 데이터로 랜덤 포레스트를 학습했을 때도 풍속의 중요도가 약 0.48로 가장 높았습니다. 두 번째로 높았던 기온은 약 0.10이었습니다.</p>
+          <p>이 그래프는 영광 지역에서 따로 진행한 실험 결과입니다. 기준 모델에서 풍속에 곱한 100은 거리를 계산하기 전에 정한 값입니다.</p>
           <figure><a class="photo" href="../assets/wind-importance.png" aria-label="영광 기상 데이터 RandomForest 변수 중요도 그래프 확대"><img src="../assets/wind-importance.png" width="969" height="545" loading="lazy" alt="영광 기상 데이터 RandomForest 변수 중요도 그래프"><span><svg class="ic i-expand" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a><figcaption>영광 지역 기상 데이터로 학습한 RandomForest의 변수 중요도 (트리 100개)</figcaption></figure>
         </details>
       </section>
       <section id="search">
         <h2><span class="section-no">03</span>LSTM 학습을 멈춘 기준</h2>
-        <p>LSTM의 구조를 복잡하게 하고 학습 횟수를 늘렸는데 예측 오차가 더 커지는 경우도 있었습니다. 학습 데이터에 지나치게 맞춰졌을 가능성을 생각해 두 가지를 바꿨습니다.</p>
-        <ul class="points"><li>학습 중 일부 뉴런을 무작위로 끄는 드롭아웃을 적용했습니다.</li>
+        <p>LSTM의 구조를 복잡하게 바꾸고 학습 횟수를 늘렸더니 예측 오차가 오히려 커질 때도 있었습니다. 과적합을 줄이기 위해 두 가지를 바꿨습니다.</p>
+        <ul class="points"><li>학습할 때 일부 뉴런을 무작위로 끄는 드롭아웃을 적용했습니다.</li>
         <li>정해 둔 횟수가 남아 있어도 검증 오차가 더 줄지 않으면 학습을 멈췄습니다.</li></ul>
-        <p>랜덤 서치와 베이지안 최적화로 학습 조건을 조정했습니다. 같은 평가 구간에서 팀의 LSTM 예측 오차는 처음 22%에서 18%로 줄었습니다.</p>
-        <figure class="evidence-chart"><strong>LSTM 예측 오차 (NMAE)</strong><div><span>튜닝 전</span><span class="track" aria-hidden="true"><i style="width:88%"></i></span><b>22%</b></div><div><span>튜닝 후</span><span class="track" aria-hidden="true"><i style="width:72%"></i></span><b>18%</b></div><figcaption>팀에서 LSTM의 학습 조건을 바꾸기 전과 후의 오차입니다. NMAE는 낮을수록 좋습니다. 그래프 범위는 0~25%입니다.</figcaption></figure>
+        <p>랜덤 서치와 베이지안 최적화로 학습 조건을 조정했습니다. 같은 구간에서 다시 평가했을 때 팀의 LSTM 예측 오차는 22%에서 18%로 줄었습니다.</p>
+        <figure class="evidence-chart"><strong>LSTM 예측 오차 (NMAE)</strong><div><span>튜닝 전</span><span class="track" aria-hidden="true"><i style="width:88%"></i></span><b>22%</b></div><div><span>튜닝 후</span><span class="track" aria-hidden="true"><i style="width:72%"></i></span><b>18%</b></div><figcaption>공모전 기간 중 팀에서 측정한 NMAE / 가로축 0~25%</figcaption></figure>
       </section>
       <section id="recheck">
         <h2><span class="section-no">04</span>공모전 이후 개인 실험</h2>
-        <p>공모전이 끝나고 빅데이터분석기사 실기를 준비하면서 주성분 분석(PCA)을 공부했습니다. 기상 변수를 몇 개의 주성분으로 압축해 학습해 보면 오차가 달라질지 궁금했습니다.</p>
-        <p>공모전 때 쓴 기상 데이터에서 주성분을 뽑아 LSTM을 다시 학습했습니다. 당시와 같은 구간과 계산식으로 평가했을 때 제 개인 실험의 NMAE는 14%였습니다.</p>
+        <p>공모전이 끝나고 빅데이터분석기사 실기를 준비하다 주성분 분석(PCA)을 알게 됐습니다. 기상 변수를 몇 개의 주성분으로 줄이면 예측 오차가 달라질지 궁금했습니다.</p>
+        <p>공모전 때 쓴 기상 데이터에 PCA를 적용해 LSTM을 다시 학습했습니다. 같은 구간과 계산식으로 평가한 개인 실험의 NMAE는 14%였습니다.</p>
       </section>
     </article>
   </div>
