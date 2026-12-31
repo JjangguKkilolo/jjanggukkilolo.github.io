@@ -5,103 +5,111 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WindWise | 풍력발전량 예측 | 조승진</title>
 <meta name="description" content="한국동서발전 공모전에서 팀의 LSTM 예측 오차를 22%에서 18%로 줄였습니다. 이후 개인 실험에서 PCA를 적용한 LSTM의 NMAE는 14%였습니다.">
-<meta name="theme-color" content="#f3fafa">
+<meta name="theme-color" content="#a6d6f0">
 <link rel="canonical" href="https://jjanggukkilolo.github.io/projects/windwise.html">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:type" content="article">
 <meta property="og:title" content="WindWise | 풍력발전량 예측 | 조승진">
 <meta property="og:url" content="https://jjanggukkilolo.github.io/projects/windwise.html">
 <meta property="og:description" content="한국동서발전 공모전에서 팀의 LSTM 예측 오차를 22%에서 18%로 줄였습니다. 이후 개인 실험에서 PCA를 적용한 LSTM의 NMAE는 14%였습니다.">
-<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/sj-mark.svg" type="image/svg+xml">
 
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/case.css">
 <script defer src="../assets/site.js"></script>
 </head>
-<body id="top" class="case-page">
+<body class="case-page" id="top">
 <a class="skip" href="#main">본문 바로가기</a>
-<header class="header">
-  <div class="wrap header-in">
-    <a class="brand" href="../index.html#about" aria-label="조승진 포트폴리오 홈"><img src="../assets/mark.svg" width="35" height="35" alt="">Seungjin Jo</a>
-    <nav id="menu" class="main-nav" aria-label="주 메뉴">
+<div class="sky">
+  <header class="wrap header">
+    <a class="signature" href="../index.html" aria-label="조승진 포트폴리오 홈">Seungjin Jo</a>
+    <nav aria-label="주 메뉴" class="main-nav">
+      <a href="../index.html">홈</a>
       <a href="../index.html#about">소개</a>
-      <a href="../index.html#projects" aria-current="location">프로젝트</a>
       <a href="../index.html#skills">기술</a>
-      <a href="../index.html#resume">이력</a>
-      <a href="../index.html#links">연락처</a>
+      <a href="../index.html#projects">프로젝트</a>
+      <a href="../index.html#resume">활동</a>
     </nav>
-    <a class="outside github" href="https://github.com/JjangguKkilolo" target="_blank" rel="noopener noreferrer"><svg class="ic i-github" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20c-4 1.5-4-2-6-2.5M15 22v-3.7a3.1 3.1 0 0 0-.9-2.4c3-.3 6.3-1.5 6.3-6.6a5 5 0 0 0-1.4-3.5 4.7 4.7 0 0 0-.2-3.5S17.7 2 15 3.6a12 12 0 0 0-6 0C6.3 2 5.2 2.3 5.2 2.3A4.7 4.7 0 0 0 5 5.8a5 5 0 0 0-1.4 3.5c0 5.1 3.3 6.3 6.3 6.6A3.1 3.1 0 0 0 9 18.3V22"/></svg>GitHub<svg class="ic i-out" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-    <button class="hamburger" type="button" aria-label="메뉴 열기" aria-controls="menu" aria-expanded="false"><svg class="ic i-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg><svg class="ic i-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    <a class="pdf" href="../portfolio.pdf#page=3" target="_blank" rel="noopener" aria-label="포트폴리오 PDF에서 이 프로젝트 보기" title="포트폴리오 PDF">PDF</a>
+  </header>
+  <div class="wrap case-start" id="main">
+    <div class="case-label"><span>CASE 03</span><span>WindWise <i>/</i> 풍력발전량 예측</span></div>
+    <h1>기상 예보를 이용한 풍력발전량 예측</h1>
+    <p class="standfirst">한국동서발전 공모전에서 경주와 영광 풍력단지의 발전량을 예측했습니다.<br>팀장을 맡아 예측 모델을 비교하고 LSTM의 학습 조건을 조정했습니다.</p>
+    <dl class="stats">
+      <div><dt>팀 LSTM 튜닝 전 NMAE</dt><dd>22%</dd></div>
+      <div><dt>팀 LSTM 튜닝 후 NMAE</dt><dd>18%</dd></div>
+      <div><dt>공모전 후 개인 평가 NMAE</dt><dd>14%</dd></div>
+    </dl>
+    <div class="meta"><span>2024.09.20 ~ 11.02</span><span>BDA 한국동서발전 공모전</span></div>
+    <div class="role"><b>담당</b> 팀장 / 모델 비교와 하이퍼파라미터 튜닝</div>
+    <ul class="tags"><li>Python</li><li>LSTM</li><li>Bayesian Optimization</li></ul>
   </div>
-  <div class="progress" aria-hidden="true"></div>
-</header>
-<main id="main">
-  <div class="case-start">
-    <canvas class="wave" aria-hidden="true"></canvas>
-    <div class="wrap">
-      <a class="return" href="../index.html#projects"><svg class="ic i-back" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg> 프로젝트 목록</a>
-      <div class="case-label">CASE 03 <span>WindWise <i>/</i> 풍력발전량 예측</span></div>
-      <h1>기상 예보를 이용한 풍력발전량 예측</h1>
-      <p class="standfirst">한국동서발전 공모전에서 경주와 영광 풍력단지의 발전량을 예측했습니다.<br>팀장을 맡아 예측 모델을 비교하고 LSTM의 학습 조건을 조정했습니다.</p>
-      <dl class="stats">
-        <div><dt>팀 LSTM 튜닝 전 NMAE</dt><dd>22%</dd></div>
-        <div><dt>팀 LSTM 튜닝 후 NMAE</dt><dd>18%</dd></div>
-        <div><dt>공모전 후 개인 평가 NMAE</dt><dd>14%</dd></div>
-      </dl>
-      <div class="meta"><span>2024.09.20 ~ 11.02</span><span>BDA 한국동서발전 공모전</span></div>
-      <div class="role"><b>담당</b> 팀장 / 모델 비교와 하이퍼파라미터 튜닝</div>
-      <ul class="tags"><li>Python</li><li>LSTM</li><li>Bayesian Optimization</li></ul>
-    </div>
-  </div>
-  <div class="wrap reading">
+  <svg class="hills" aria-hidden="true" viewBox="0 0 1440 216" preserveAspectRatio="none">
+    <path fill="#c1e4f6" d="M0 99 Q192 6 419 88 C597 153 686 130 865 72 S1139 40 1257 72 Q1354 101 1440 76 V216 H0 Z"/>
+    <path fill="#e4f4fc" d="M0 152 Q174 88 445 144 T936 145 C1110 90 1255 103 1440 139 V216 H0 Z"/>
+    <path fill="#fff" d="M0 192 Q193 154 532 177 C825 197 1044 151 1440 181 V216 H0 Z"/>
+  </svg>
+</div>
+<main class="wrap reading" aria-label="프로젝트 상세 내용">
+  <aside class="side">
     <nav class="toc" aria-label="이 글의 목차">
       <p>목차</p>
-      <a href="#baseline"><span>01</span>팀원이 제안한 기준 모델</a>
-      <a href="#charts"><span>02</span>날씨가 비슷한 시점 찾기</a>
-      <a href="#search"><span>03</span>LSTM 학습을 멈춘 기준</a>
-      <a href="#recheck"><span>04</span>공모전 이후 개인 실험</a>
+      <a href="#baseline">팀원이 제안한 기준 모델</a>
+      <a href="#charts">날씨가 비슷한 시점 찾기</a>
+      <a href="#search">LSTM 학습을 멈춘 기준</a>
+      <a href="#recheck">공모전 이후 개인 실험</a>
+      <a class="back" href="../index.html#projects">← 전체 사례 보기</a>
     </nav>
-    <article class="article" aria-label="WindWise 개발 과정">
-      <section id="baseline">
-        <h2><span class="section-no">01</span>팀원이 제안한 기준 모델</h2>
-        <p>팀원은 같은 발전기의 과거 기록에서 예보와 날씨가 가장 비슷했던 시점을 찾았습니다. 그때의 발전량을 그대로 예측값으로 썼습니다.</p>
-        <p>제가 처음 고른 모델보다 이 방식의 오차가 작았습니다. 이후 다른 모델을 시험할 때는 팀원이 제안한 이 방법을 비교 기준으로 삼았습니다.</p>
+  </aside>
+  <article class="article" aria-label="WindWise 개발 과정">
+    <section id="baseline">
+      <h2><span class="section-no">01</span>팀원이 제안한 기준 모델</h2>
+      <p>팀원은 같은 발전기의 과거 기록에서 예보와 날씨가 가장 비슷했던 시점을 찾았습니다. 그때의 발전량을 그대로 예측값으로 썼습니다.</p>
+      <p>제가 처음 고른 모델보다 이 방식의 오차가 작았습니다. 이후 다른 모델을 시험할 때는 팀원이 제안한 이 방법을 비교 기준으로 삼았습니다.</p>
 
-        <div class="project-observation"><b>기준 모델로 2022년 발전량을 예측한 결과</b><p>2020년과 2021년 기록에서 예보와 가장 비슷한 날씨를 찾았습니다. 2022년 발전량 예측 오차(NMAE)는 <b>경주 17.89%, 영광 7.74%</b>였습니다. LSTM 실험과는 평가 조건이 달라 두 결과를 직접 비교하기 어렵습니다.</p></div>
-      </section>
-      <section id="charts">
-        <h2><span class="section-no">02</span>날씨가 비슷한 시점 찾기</h2>
-        <p>기온과 습도가 비슷해도 풍속이 다르면 발전량이 달라집니다. 팀원은 예보와 과거 기록을 비교할 때 풍속 차이에 가장 큰 가중치를 뒀습니다.</p>
-        <ul class="points"><li>풍속과 기온 등 기상 변수 8개를 각각 0~1 사이로 정규화</li>
-        <li>풍속에만 100을 곱하고 예보와 같은 발전기의 과거 관측값 사이의 유클리드 거리 계산</li>
-        <li>거리가 가장 짧은 시점의 실제 발전량을 예측값으로 사용</li></ul>
-        <details class="supplement">
-          <summary>영광 지역의 RandomForest 실험 결과</summary>
-          <p>영광 지역 데이터로 랜덤 포레스트를 학습했을 때도 풍속의 중요도가 약 0.48로 가장 높았습니다. 두 번째로 높았던 기온은 약 0.10이었습니다.</p>
-          <p>이 그래프는 영광 지역에서 따로 진행한 실험 결과입니다. 기준 모델에서 풍속에 곱한 100은 거리를 계산하기 전에 정한 값입니다.</p>
-          <figure><a class="photo" href="../assets/wind-importance.png" aria-label="영광 기상 데이터 RandomForest 변수 중요도 그래프 확대"><img src="../assets/wind-importance.png" width="969" height="545" loading="lazy" alt="영광 기상 데이터 RandomForest 변수 중요도 그래프"><span><svg class="ic i-expand" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a><figcaption>영광 지역 기상 데이터로 학습한 RandomForest의 변수 중요도 (트리 100개)</figcaption></figure>
-        </details>
-      </section>
-      <section id="search">
-        <h2><span class="section-no">03</span>LSTM 학습을 멈춘 기준</h2>
-        <p>LSTM의 구조를 복잡하게 바꾸고 학습 횟수를 늘렸더니 예측 오차가 오히려 커질 때도 있었습니다. 과적합을 줄이기 위해 두 가지를 바꿨습니다.</p>
-        <ul class="points"><li>학습할 때 일부 뉴런을 무작위로 끄는 드롭아웃을 적용했습니다.</li>
-        <li>정해 둔 횟수가 남아 있어도 검증 오차가 더 줄지 않으면 학습을 멈췄습니다.</li></ul>
-        <p>랜덤 서치와 베이지안 최적화로 학습 조건을 조정했습니다. 같은 구간에서 다시 평가했을 때 팀의 LSTM 예측 오차는 22%에서 18%로 줄었습니다.</p>
-        <figure class="evidence-chart"><strong>LSTM 예측 오차 (NMAE)</strong><div><span>튜닝 전</span><span class="track" aria-hidden="true"><i style="width:88%"></i></span><b>22%</b></div><div><span>튜닝 후</span><span class="track" aria-hidden="true"><i style="width:72%"></i></span><b>18%</b></div><figcaption>공모전 기간 중 팀에서 측정한 NMAE / 가로축 0~25%</figcaption></figure>
-      </section>
-      <section id="recheck">
-        <h2><span class="section-no">04</span>공모전 이후 개인 실험</h2>
-        <p>공모전이 끝나고 빅데이터분석기사 실기를 준비하다 주성분 분석(PCA)을 알게 됐습니다. 기상 변수를 몇 개의 주성분으로 줄이면 예측 오차가 달라질지 궁금했습니다.</p>
-        <p>공모전 때 쓴 기상 데이터에 PCA를 적용해 LSTM을 다시 학습했습니다. 같은 구간과 계산식으로 평가한 개인 실험의 NMAE는 14%였습니다.</p>
-      </section>
-    </article>
-  </div>
-  <nav class="next" aria-label="다른 프로젝트"><div class="wrap">
-    <a class="return" href="../index.html#projects"><svg class="ic i-back" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>프로젝트 목록</a>
-    <a class="next-link" href="gyubee.html"><div><small>다음 프로젝트</small><strong>규비</strong></div><svg class="ic i-arrow" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-  </div></nav>
+      <div class="project-observation"><b>기준 모델로 2022년 발전량을 예측한 결과</b><p>2020년과 2021년 기록에서 예보와 가장 비슷한 날씨를 찾았습니다. 2022년 발전량 예측 오차(NMAE)는 <b>경주 17.89%, 영광 7.74%</b>였습니다. LSTM 실험과는 평가 조건이 달라 두 결과를 직접 비교하기 어렵습니다.</p></div>
+    </section>
+    <section id="charts">
+      <h2><span class="section-no">02</span>날씨가 비슷한 시점 찾기</h2>
+      <p>기온과 습도가 비슷해도 풍속이 다르면 발전량이 달라집니다. 팀원은 예보와 과거 기록을 비교할 때 풍속 차이에 가장 큰 가중치를 뒀습니다.</p>
+      <ul class="points"><li>풍속과 기온 등 기상 변수 8개를 각각 0~1 사이로 정규화</li>
+      <li>풍속에만 100을 곱하고 예보와 같은 발전기의 과거 관측값 사이의 유클리드 거리 계산</li>
+      <li>거리가 가장 짧은 시점의 실제 발전량을 예측값으로 사용</li></ul>
+      <details class="supplement">
+        <summary>영광 지역의 RandomForest 실험 결과</summary>
+        <p>영광 지역 데이터로 랜덤 포레스트를 학습했을 때도 풍속의 중요도가 약 0.48로 가장 높았습니다. 두 번째로 높았던 기온은 약 0.10이었습니다.</p>
+        <p>이 그래프는 영광 지역에서 따로 진행한 실험 결과입니다. 기준 모델에서 풍속에 곱한 100은 거리를 계산하기 전에 정한 값입니다.</p>
+        <figure><a class="photo" href="../assets/wind-importance.png" aria-label="영광 기상 데이터 RandomForest 변수 중요도 그래프 확대"><img src="../assets/wind-importance.png" width="969" height="545" loading="lazy" alt="영광 기상 데이터 RandomForest 변수 중요도 그래프"><span><svg class="ic i-expand" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a><figcaption>영광 지역 기상 데이터로 학습한 RandomForest의 변수 중요도 (트리 100개)</figcaption></figure>
+      </details>
+    </section>
+    <section id="search">
+      <h2><span class="section-no">03</span>LSTM 학습을 멈춘 기준</h2>
+      <p>LSTM의 구조를 복잡하게 바꾸고 학습 횟수를 늘렸더니 예측 오차가 오히려 커질 때도 있었습니다. 과적합을 줄이기 위해 두 가지를 바꿨습니다.</p>
+      <ul class="points"><li>학습할 때 일부 뉴런을 무작위로 끄는 드롭아웃을 적용했습니다.</li>
+      <li>정해 둔 횟수가 남아 있어도 검증 오차가 더 줄지 않으면 학습을 멈췄습니다.</li></ul>
+      <p>랜덤 서치와 베이지안 최적화로 학습 조건을 조정했습니다. 같은 구간에서 다시 평가했을 때 팀의 LSTM 예측 오차는 22%에서 18%로 줄었습니다.</p>
+      <figure class="evidence-chart"><strong>LSTM 예측 오차 (NMAE)</strong><div><span>튜닝 전</span><span class="track" aria-hidden="true"><i style="width:88%"></i></span><b>22%</b></div><div><span>튜닝 후</span><span class="track" aria-hidden="true"><i style="width:72%"></i></span><b>18%</b></div><figcaption>공모전 기간 중 팀에서 측정한 NMAE / 가로축 0~25%</figcaption></figure>
+    </section>
+    <section id="recheck">
+      <h2><span class="section-no">04</span>공모전 이후 개인 실험</h2>
+      <p>공모전이 끝나고 빅데이터분석기사 실기를 준비하다 주성분 분석(PCA)을 알게 됐습니다. 기상 변수를 몇 개의 주성분으로 줄이면 예측 오차가 달라질지 궁금했습니다.</p>
+      <p>공모전 때 쓴 기상 데이터에 PCA를 적용해 LSTM을 다시 학습했습니다. 같은 구간과 계산식으로 평가한 개인 실험의 NMAE는 14%였습니다.</p>
+    </section>
+  </article>
 </main>
+<nav class="wrap next" aria-label="다른 프로젝트">
+  <a class="prev-link" href="negopilot.html"><small>← 이전 사례</small><strong>구매팀의 협력사 검색부터 제안서 발송까지</strong></a>
+  <a class="next-link" href="gyubee.html"><small>다음 사례 →</small><strong>학기와 항목까지 구분하는 학자금 증빙 OCR</strong></a>
+</nav>
+<footer class="wrap">
+  <span>© 2026 조승진</span>
+  <a href="mailto:seungjin001115@gmail.com">Email ↗</a>
+  <a href="https://github.com/JjangguKkilolo" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  <a href="../resume.pdf" target="_blank" rel="noopener">이력서 ↗</a>
+  <a href="../index.html#links">연락처</a>
+  <a href="#top">맨 위로 ↑</a>
+</footer>
 <dialog aria-label="이미지 확대 보기"><button type="button" aria-label="닫기"><svg class="ic i-close" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button><img alt=""></dialog>
-<footer><div class="wrap bottom"><span>© 2026 Seungjin Jo</span><a href="#top">맨 위로 <svg class="ic i-up" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a></div></footer>
 </body>
 </html>
