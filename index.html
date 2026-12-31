@@ -1,313 +1,307 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>조승진 | AI Developer 포트폴리오</title>
-<meta name="description" content="AI 개발자 조승진입니다. 부품의 융착 상태를 판별하는 CNN을 학습하고 자동차 부품 구매팀의 단가 협상 서비스에서 LLM을 연동했습니다. 풍력발전량 예측과 학자금 증빙 OCR 및 YOLOv8n 경량화 경험을 소개합니다.">
-<meta name="theme-color" content="#0f172a">
-<link rel="canonical" href="https://jjanggukkilolo.github.io/">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:type" content="website">
-<meta property="og:title" content="조승진 | AI Developer 포트폴리오">
-<meta property="og:url" content="https://jjanggukkilolo.github.io/">
-<meta property="og:description" content="AI 개발자 조승진입니다. 부품의 융착 상태를 판별하는 CNN을 학습하고 자동차 부품 구매팀의 단가 협상 서비스에서 LLM을 연동했습니다. 풍력발전량 예측과 학자금 증빙 OCR 및 YOLOv8n 경량화 경험을 소개합니다.">
-<link rel="icon" href="assets/sj-mark.svg" type="image/svg+xml">
-
-<link rel="stylesheet" href="assets/site.css?v=c0b798311d">
-<link rel="stylesheet" href="assets/wind-chart.css?v=b38632d78f">
-<link rel="stylesheet" href="assets/home.css?v=abe57a936f">
-<script defer src="assets/site.js?v=b076e332c4"></script>
+<meta content="AI 개발자 조승진입니다. 부품의 융착 상태를 판별하는 CNN을 학습하고 자동차 부품 구매팀의 단가 협상 서비스에서 LLM을 연동했습니다. 풍력발전량 예측과 학자금 증빙 OCR 및 YOLOv8n 경량화 경험을 소개합니다." name="description"/>
+<meta content="#0f172a" name="theme-color"/>
+<link href="https://jjanggukkilolo.github.io/" rel="canonical"/>
+<meta content="ko_KR" property="og:locale"/>
+<meta content="website" property="og:type"/>
+<meta content="조승진 | AI Developer 포트폴리오" property="og:title"/>
+<meta content="https://jjanggukkilolo.github.io/" property="og:url"/>
+<meta content="AI 개발자 조승진입니다. 부품의 융착 상태를 판별하는 CNN을 학습하고 자동차 부품 구매팀의 단가 협상 서비스에서 LLM을 연동했습니다. 풍력발전량 예측과 학자금 증빙 OCR 및 YOLOv8n 경량화 경험을 소개합니다." property="og:description"/>
+<link href="assets/sj-mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="assets/site.css?v=c0b798311d" rel="stylesheet"/>
+<link href="assets/wind-chart.css?v=b38632d78f" rel="stylesheet"/>
+<link href="assets/home.css?v=44733958e8" rel="stylesheet"/>
+<script defer="" src="assets/site.js?v=b076e332c4"></script>
 </head>
 <body class="home" id="top">
 <a class="skip" href="#main">본문 바로가기</a>
 <header class="header">
-  <div class="wrap header-in">
-    <a class="brand" href="#about" aria-label="조승진 포트폴리오 홈"><b aria-hidden="true">SJ</b><span>Seungjin Jo</span></a>
-    <button class="hamburger" type="button" aria-label="메뉴 열기" aria-controls="menu" aria-expanded="false"><span></span></button>
-    <nav id="menu" class="main-nav" aria-label="주 메뉴">
-      <a href="#about" aria-current="location">소개</a>
-      <a href="#experience">경험</a>
-      <a href="#projects">프로젝트</a>
-      <a href="#skills">기술</a>
-      <a href="#resume">이력</a>
-      <a href="#links">Contact</a>
-    </nav>
-  </div>
+<div class="wrap header-in">
+<a aria-label="조승진 포트폴리오 홈" class="brand" href="#about"><b aria-hidden="true">SJ</b><span>Seungjin Jo</span></a>
+<button aria-controls="menu" aria-expanded="false" aria-label="메뉴 열기" class="hamburger" type="button"><span></span></button>
+<nav aria-label="주 메뉴" class="main-nav" id="menu">
+<a aria-current="location" href="#about">소개</a>
+<a href="#experience">경험</a>
+<a href="#projects">프로젝트</a>
+<a href="#skills">기술</a>
+<a href="#resume">이력</a>
+<a href="#links">Contact</a>
+</nav>
+</div>
 </header>
 <main id="main">
-  <section class="hero" id="about" aria-labelledby="headline">
-    <div class="wrap hero-in">
-      <div class="intro">
-        <p class="eyebrow">컴퓨터 비전과 AI 서비스 개발</p>
-        <h1 id="headline"><span>안녕하세요.</span> <span>AI 개발자</span> <span>조승진입니다.</span></h1>
-        <p class="lead">부품의 융착 불량을 판별하는 CNN을 학습했습니다. 자동차 부품 구매팀의 단가 협상 서비스에서는 Spring 백엔드를 맡아 협력사 검색부터 제안서 발송까지 개발했습니다.</p>
-        <div class="actions">
-          <a class="btn" href="#projects">프로젝트 보기 ↓</a>
-          <a class="btn outline" href="#links" data-contact aria-haspopup="dialog">이메일 주소 보기</a>
-        </div>
-      </div>
-      <aside class="profile" aria-label="프로필">
-        <img src="assets/portrait.png" width="1086" height="1448" alt="조승진 프로필 사진" fetchpriority="high">
-        <h2>조승진</h2>
-        <p>Seungjin Jo · AI Developer</p>
-        <dl>
-          <div><dt>전문 분야</dt><dd>컴퓨터 비전 · 머신러닝</dd></div>
-          <div><dt>주요 경험</dt><dd>AI 서비스 · 백엔드 개발</dd></div>
-        </dl>
-      </aside>
-    </div>
-  </section>
+<section aria-labelledby="headline" class="hero" id="about">
+<div class="wrap hero-in">
+<div class="intro">
+<p class="eyebrow">컴퓨터 비전과 AI 서비스 개발</p>
+<h1 id="headline"><span>안녕하세요.</span> <span>AI 개발자</span> <span>조승진입니다.</span></h1>
+<p class="lead">자동차 부품 사진으로 융착 불량을 판별하는 CNN을 학습했습니다. 구매팀의 단가 협상 서비스에서는 AI가 답한 금액을 조회한 자료와 대조하고 제안서를 보내는 기능을 개발했습니다.</p>
+<div class="actions">
+<a class="btn" href="#projects">프로젝트 보기 ↓</a>
+<a aria-haspopup="dialog" class="btn outline" data-contact="" href="#links">이메일 주소 보기</a>
+</div>
+</div>
+<aside aria-label="프로필" class="profile">
+<img alt="조승진 프로필 사진" fetchpriority="high" height="1448" src="assets/portrait.png" width="1086"/>
+<h2>조승진</h2>
+<p>Seungjin Jo · AI Developer</p>
+<dl>
+<div><dt>전문 분야</dt><dd>컴퓨터 비전 · 머신러닝</dd></div>
+<div><dt>주요 경험</dt><dd>AI 서비스 · 백엔드 개발</dd></div>
+</dl>
+</aside>
+</div>
+</section>
+<section aria-labelledby="experience-title" class="section light" id="experience">
+<div class="wrap split">
+<div class="heading">
+<p class="kicker">경험</p>
+<h2 id="experience-title">산학 프로젝트와<br/>팀 프로젝트</h2>
+<ul class="tags"><li>AI 서비스 개발</li><li>컴퓨터 비전</li><li>풍력발전량 예측</li></ul>
+</div>
+<div class="timeline">
+<article>
+<span class="num">01</span><time>2026.07 — 2026.12</time>
+<div><h3>SKALA 4기</h3>
+<strong>SK AX AI 서비스 개발 과정</strong>
+<p>규비에서는 납입증명서의 금액이 어느 학기 수업료인지 구분하는 OCR을 개발했습니다. NegoPilot에서는 Spring에 AI 에이전트를 연결해 협력사 검색부터 제안서 발송까지 맡았습니다.</p>
+</div>
+</article>
+<article>
+<span class="num">02</span><time>2024년</time>
+<div><h3>경기대학교</h3>
+<strong>캡스톤디자인 · 한국동서발전 공모전</strong>
+<p>사람 수를 세는 YOLOv8n을 경량화하고 학술대회 논문 초안을 썼습니다. 풍력발전량 예측 공모전에서는 팀장으로 참여했습니다.</p>
+<ul><li>YOLOv8n의 추론 시간과 탐지 성능 비교</li><li>기준 모델 선정과 LSTM 튜닝</li></ul>
+</div>
+</article>
+<article>
+<span class="num">03</span><time>2023.08.01–08.23</time>
+<div><h3>제이오토메이션</h3>
+<strong>경기대학교 SW Bootcamp 산학 프로젝트</strong>
+<p>첫 모델이 양품과 불량을 잘 구분하지 못해 업체에 사진을 더 요청했습니다. 양품 308장과 불량품 292장으로 CNN을 학습했습니다.</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section aria-labelledby="projects-title" class="section" id="projects">
+<div class="wrap">
+<div class="heading">
+<p class="kicker">프로젝트</p>
+<h2 id="projects-title">지금까지 해 온 프로젝트</h2>
+</div>
 
-  <section class="section light" id="experience" aria-labelledby="experience-title">
-    <div class="wrap split">
-      <div class="heading">
-        <p class="kicker">경험</p>
-        <h2 id="experience-title">산학 프로젝트와<br>팀 프로젝트</h2>
-        <ul class="tags"><li>AI 서비스 개발</li><li>컴퓨터 비전</li><li>풍력발전량 예측</li></ul>
-      </div>
-      <div class="timeline">
-        <article>
-          <span class="num">01</span><time>2026.07 — 2026.12</time>
-          <div><h3>SKALA 4기</h3>
-            <strong>SK AX AI 서비스 개발 과정</strong>
-            <p>규비에서는 납입증명서의 금액을 학기와 항목에 연결했습니다. NegoPilot에서는 Spring 백엔드를 맡아 협력사 검색과 후속 질문을 처리하고 제안서 발송 기능을 개발했습니다.</p>
-          </div>
-        </article>
-        <article>
-          <span class="num">02</span><time>2024년</time>
-          <div><h3>경기대학교</h3>
-            <strong>캡스톤디자인 · 한국동서발전 공모전</strong>
-            <p>사람 수를 세는 YOLOv8n을 경량화하고 학술대회 논문 초안을 썼습니다. 풍력발전량 예측 공모전에서는 팀장으로 참여했습니다.</p>
-            <ul><li>YOLOv8n의 추론 시간과 탐지 성능 비교</li><li>기준 모델 선정과 LSTM 튜닝</li></ul>
-          </div>
-        </article>
-        <article>
-          <span class="num">03</span><time>2023.08.01–08.23</time>
-          <div><h3>제이오토메이션</h3>
-            <strong>경기대학교 SW Bootcamp 산학 프로젝트</strong>
-            <p>업체에 부품 사진을 추가로 요청했습니다. 양품 308장과 불량품 292장으로 CNN을 학습하고, 시험에서 놓친 불량과 잘못 걸러낸 양품을 따로 확인했습니다.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects" class="section" aria-labelledby="projects-title">
-    <div class="wrap">
-      <div class="heading">
-        <p class="kicker">프로젝트</p>
-        <h2 id="projects-title">지금까지 해 온 프로젝트</h2>
-      </div>
-      <div class="archive">
-        <div class="archive-head"><h3>다른 프로젝트</h3>
-          <p>프로젝트를 누르면 맡은 일이 펼쳐집니다.</p>
-          <a href="portfolio.pdf" target="_blank" rel="noopener">포트폴리오 PDF ↗</a>
-        </div>
-        <div>
-          <details>
-            <summary><span class="num">06</span><strong>지수 상승 확률 예측</strong><span class="duty">검증 구간 설계</span></summary>
-            <div class="archive-note"><time>2026.10</time><p>변수를 추가하자 교차검증 AUC가 0.590에서 0.634로 올랐습니다. 학습에서 빼 둔 마지막 150일 동안은 변수를 추가해도 예측이 나아지지 않았습니다.</p></div>
-          </details>
-          <details id="langchain">
-            <summary><span class="num">07</span><strong>고객 도입 문의 검토</strong><span class="duty">LangChain 개인 과제</span></summary>
-            <div class="archive-note"><time>2026.09</time><p>고객의 도입 조건을 제품 사양과 대조해 견적과 회신 초안을 만들었습니다. 인증 정보가 빠졌으면 ‘확인 필요’, 요청한 지역에 데이터를 저장할 수 없으면 ‘지원 불가’로 표시했습니다.</p></div>
-          </details>
-          <details>
-            <summary><span class="num">08</span><strong>로북</strong><span class="duty">서비스 기획과 발표</span></summary>
-            <div class="archive-note"><time>2026.09</time><p>게임 공략에서 봤던 팁 하나를 다시 찾느라 영상과 게시글을 여럿 열곤 했습니다. 팁과 원문 링크를 한곳에 모으는 서비스를 기획했습니다. 회원이 글을 올리고 운영자가 출처를 확인해 공개하는 과정을 Figma로 시연했습니다.</p><a class="outside" href="https://github.com/JjangguKkilolo/robuk-mini-project" rel="noopener noreferrer" target="_blank">GitHub에서 보기<svg aria-hidden="true" class="ic i-out" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="15"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
-          </details>
-          <details>
-            <summary><span class="num">09</span><strong>PlanPick</strong><span class="duty">고객 화면과 API 연결</span></summary>
-            <div class="archive-note"><time>2026.09</time><p>대리점 직원이 고객의 가입 이력과 추천 요금제를 한 화면에서 보도록 API를 연결했습니다. 요금제 이름이 비거나 가격에 NaN이 뜰 때가 있어, 필요한 값이 모두 도착한 뒤에 카드를 띄우도록 고쳤습니다.</p></div>
-          </details>
-          <details>
-            <summary><span class="num">10</span><strong>로아 성장 코치</strong><span class="duty">평가 기준 설계</span></summary>
-            <div class="archive-note"><time>2026.08 ~ 09</time><p>협동 콘텐츠에 참여할 수 있는지는 Java에서 판정하고 그 이유는 AI가 설명하게 했습니다. AI의 답변이 늦어져도 사용자는 참여 가능 여부부터 확인할 수 있습니다.</p><a class="outside" href="https://github.com/JjangguKkilolo/lostark-growth-coach" rel="noopener noreferrer" target="_blank">GitHub에서 보기<svg aria-hidden="true" class="ic i-out" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="15"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
-          </details>
-          <details>
-            <summary><span class="num">11</span><strong>mymelody</strong><span class="duty">앱 기획과 동작 확인</span></summary>
-            <div class="archive-note"><time>2026</time><p>음대 실기를 준비하는 친구의 피아노 연습 시간을 MIDI로 기록하는 앱을 기획했습니다. 악보를 보느라 손을 잠깐 뗄 때마다 기록이 끊겨서 30분 이상 쉬어야 새 연습으로 구분하도록 했습니다.</p><a class="outside" href="https://github.com/JjangguKkilolo/mymelody" rel="noopener noreferrer" target="_blank">GitHub에서 보기<svg aria-hidden="true" class="ic i-out" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="15"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
-          </details>
-        </div>
-      </div>
-
-      <div class="cards">
-        <a class="card cnn" href="projects/cnn.html" aria-label="CNN 제품 불량 판별 프로젝트 자세히 보기" aria-describedby="cnn-example">
-          <div class="cover" aria-hidden="true"><img src="assets/cnn-predictions.png" width="793" height="408" loading="lazy" alt=""><span class="prediction-key" id="cnn-example">별도 예시 사진의 판정 <span>OK 양품</span><span>NG 불량</span></span></div>
-          <div class="card-body">
-            <h3>CNN</h3>
-            <p class="subtitle">부품 융착 불량 판별</p>
-            <p class="summary">처음 학습한 CNN이 양품과 불량을 잘 구분하지 못해 제가 제이오토메이션에 사진을 더 요청했습니다. 저장한 모델은 시험용 불량품 사진 <strong>18장 중 15장</strong>을 정확히 분류했습니다.</p>
-            <dl>
-              <div><dt>기간</dt><dd>2023.08.01 ~ 08.23</dd></div>
-              <div><dt>역할</dt><dd>4인 팀 · 사진 전처리와 증강 / CNN 학습과 결과 분석</dd></div>
-            </dl>
-            <ul class="tags"><li>Python</li><li>TensorFlow</li><li>Keras</li></ul>
-            <span class="detail-link">프로젝트 자세히 보기 <span aria-hidden="true">↗</span></span>
-          </div>
-        </a>
-        <a class="card negopilot" href="projects/negopilot.html" aria-label="NegoPilot 구매팀 단가 협상 서비스 자세히 보기">
-          <div class="cover" aria-hidden="true"><img src="assets/nego-review.png" width="1440" height="900" loading="lazy" alt=""></div>
-          <div class="card-body">
-            <h3>NegoPilot</h3>
-            <p class="subtitle">구매팀 단가 협상 서비스</p>
-            <p class="summary">협력사를 찾은 뒤 “첫 번째 기업의 재무 상태도 알려줘”라고 물으면 회사 이름을 다시 입력하지 않아도 됩니다. LLM이 답한 금액은 조회한 값과 대조했습니다.</p>
-            <dl>
-              <div><dt>기간</dt><dd>2026.10.19 ~ 10.26</dd></div>
-              <div><dt>역할</dt><dd>6인 팀 · Spring 백엔드 / 협력사 검색부터 제안서 발송까지</dd></div>
-            </dl>
-            <ul class="tags"><li>Spring</li><li>Ollama</li><li>MCP</li><li>FastAPI</li></ul>
-            <span class="detail-link">프로젝트 자세히 보기 <span aria-hidden="true">↗</span></span>
-          </div>
-        </a>
-        <a class="card windwise" href="projects/windwise.html" aria-label="WindWise 풍력발전량 예측 자세히 보기">
-          <div class="cover" aria-hidden="true"><div class="wind-bars wind-hero"><strong>팀 LSTM 예측 오차 <small>(NMAE)</small></strong><div class="plot-row"><span>튜닝 전</span><span class="plot-area" aria-hidden="true"><i style="width:88.00%"></i></span><b>22%</b></div><div class="plot-row"><span>튜닝 후</span><span class="plot-area" aria-hidden="true"><i style="width:72.00%"></i></span><b>18%</b></div><div class="plot-axis" aria-hidden="true"><span>0%</span><span>5%</span><span>10%</span><span>15%</span><span>20%</span><span>25%</span></div></div></div>
-          <div class="card-body">
-            <h3>WindWise</h3>
-            <p class="subtitle">풍력발전량 예측</p>
-            <p class="summary">팀원이 제안한 방법의 오차가 제 첫 모델보다 작아 이 방법을 비교 기준으로 삼았습니다. 공모전이 끝난 뒤에는 PCA를 적용해 LSTM을 다시 학습했습니다. <strong class="outcome pair-result"><span>팀 LSTM 오차 22% → 18%</span> <span class="separate">/ </span><span>이후 개인 평가 14%</span></strong></p>
-            <dl>
-              <div><dt>기간</dt><dd>2024.09.20 ~ 11.02</dd></div>
-              <div><dt>역할</dt><dd>팀장 · 모델 선정과 튜닝</dd></div>
-            </dl>
-            <ul class="tags"><li>Python</li><li>LSTM</li><li>Bayesian Optimization</li></ul>
-            <span class="detail-link">프로젝트 자세히 보기 <span aria-hidden="true">↗</span></span>
-          </div>
-        </a>
-        <a class="card gyubee" href="projects/gyubee.html" aria-label="규비 복리후생 증빙 검수 자세히 보기">
-          <div class="cover" aria-hidden="true"><img src="assets/gyubee-review.png" width="1440" height="900" loading="lazy" alt=""></div>
-          <div class="card-body">
-            <h3>규비</h3>
-            <p class="subtitle">복리후생 증빙 검수</p>
-            <p class="summary">두 학기 수업료가 모두 372만 원이라 금액만으로는 학기를 구분할 수 없었습니다. 같은 행의 학기와 같은 열의 항목명을 금액에 연결했습니다. 팀에서 가상 증명서 100건으로 검증했습니다. <strong class="outcome">팀 평가에서 학기까지 맞은 항목 177 / 219개 (80.8%)</strong></p>
-            <dl>
-              <div><dt>기간</dt><dd>2026.11 ~ 2026.12</dd></div>
-              <div><dt>역할</dt><dd>OCR 개발</dd></div>
-            </dl>
-            <ul class="tags"><li>Python</li><li>PaddleOCR-VL</li><li>PP-OCRv5</li></ul>
-            <span class="detail-link">프로젝트 자세히 보기 <span aria-hidden="true">↗</span></span>
-          </div>
-        </a>
-        <a class="card yolov8" href="projects/yolov8.html" aria-label="YOLOv8 인원 계수용 모델 경량화 자세히 보기">
-          <div class="cover" aria-hidden="true"><img src="assets/yolo-app.png" width="492" height="434" loading="lazy" alt=""></div>
-          <div class="card-body">
-            <h3>YOLOv8n</h3>
-            <p class="subtitle">사람 수를 세는 모델 경량화</p>
-            <p class="summary">INT8에 10% 가지치기를 더하니 추론은 빨라졌지만 탐지 성능이 떨어졌습니다. 논문 표를 보면 5%만 가지치기한 모델은 4.1ms 더 걸렸고 기본 모델의 탐지 성능을 유지했습니다. <strong class="outcome pair-result"><span>추론 시간 151.7ms → 62.6ms</span> <span class="separate">/ </span><span>mAP50-95 0.448 → 0.315</span></strong></p>
-            <dl>
-              <div><dt>기간</dt><dd>2024년 1학기</dd></div>
-              <div><dt>역할</dt><dd>경량화 실험과 논문 초안 작성</dd></div>
-            </dl>
-            <ul class="tags"><li>YOLOv8n</li><li>INT8</li><li>Pruning</li></ul>
-            <span class="detail-link">프로젝트 자세히 보기 <span aria-hidden="true">↗</span></span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills" class="section light" aria-labelledby="skills-title">
-    <div class="wrap">
-      <div class="heading">
-        <p class="kicker">기술 역량</p>
-        <h2 id="skills-title">AI 모델을 학습하고<br>서비스에 연결할 때 쓴 기술</h2>
-        <p>프로젝트에서 주로 사용한 기술을 굵게 표시했습니다.</p>
-      </div>
-      <div class="three skills">
-        <article>
-          <span class="num">01</span>
-          <h3>문서 인식</h3>
-          <p>표에서 빠진 금액을 찾아 학기와 항목을 연결했습니다. 전화번호와 학번은 가리고 납입일은 남겼습니다.</p>
-          <ul><li class="core">Python</li><li class="core">PaddleOCR-VL</li><li class="core">PP-OCRv5</li></ul>
-        </article>
-        <article>
-          <span class="num">02</span>
-          <h3>백엔드와 LLM 연동</h3>
-          <p>AI 담당 팀원과 API 명세를 정하고 LLM이 답한 금액을 조회 결과와 대조했습니다. 협상안을 버전별로 저장하고 메일 중복 발송을 막았습니다.</p>
-          <ul><li class="core">Java</li><li class="core">Spring</li><li>FastAPI</li><li>Ollama</li><li class="core">MCP</li><li>OpenAPI</li></ul>
-        </article>
-        <article>
-          <span class="num">03</span>
-          <h3>예측 모델과 컴퓨터 비전</h3>
-          <p>LSTM으로 풍력발전량을 예측하고 YOLOv8n의 추론 시간과 탐지 성능을 비교했습니다. 부품 검사에서는 놓친 불량과 잘못 걸러낸 양품을 따로 확인했습니다.</p>
-          <ul><li>Python</li><li class="core">LSTM</li><li class="core">YOLOv8</li><li>INT8</li><li>CNN</li><li class="core">TensorFlow</li></ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="working" aria-labelledby="how">
-    <div class="wrap">
-      <h2 class="kicker" id="how">일하는 방식</h2>
-      <p class="work-lead">기능을 만들면 실제 사용자가 일을 처리하는 순서대로 직접 써 봅니다. NegoPilot에서는 협력사를 찾고 제안서를 메일로 보내는 과정까지 확인했습니다.</p>
-      <div class="steps">
-        <article><span class="num">01</span><h3>협력사 검색</h3><p>공정이 여러 개인 회사도 검색 결과에 한 번만 나오게 했습니다.</p></article>
-        <article><span class="num">02</span><h3>후속 질문</h3><p>이전 답변의 번호로 업체를 찾아 재무 정보를 조회하도록 했습니다.</p></article>
-        <article><span class="num">03</span><h3>제안서 확정</h3><p>인사말이 달라지면 담당자가 다시 확인한 뒤에만 확정할 수 있게 했습니다.</p></article>
-        <article><span class="num">04</span><h3>메일 발송</h3><p>응답이 끊기면 재발송에 앞서 메일 ID로 발송 기록을 확인합니다.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section id="resume" class="section light" aria-labelledby="resume-title">
-    <div class="wrap">
-      <div class="heading">
-        <p class="kicker">이력 사항</p>
-        <h2 id="resume-title">학력, 활동, 자격증</h2>
-      </div>
-      <div class="three record">
-        <div><h3 lang="en" aria-label="학력과 교육">Education</h3>
-          <ul>
-            <li><time>2019.03 ~ 2027.02</time><div><strong>경기대학교 컴퓨터공학부</strong><p>2027년 2월 졸업 예정</p></div></li>
-            <li><time>2026.07 ~ 2026.12</time><div><strong>SKALA 4기</strong><p>SK AX AI 서비스 개발 과정</p></div></li>
-            <li><time>2022.12 ~ 2023.11</time><div><strong>경기대학교 SW Bootcamp</strong><p>SW 교육 과정<br/>제이오토메이션 산학 프로젝트 (2023.08.01 ~ 08.23)</p></div></li>
-          </ul>
-        </div>
-        <div><h3 lang="en" aria-label="활동">Activities</h3>
-          <ul>
-            <li><time>2024.09 ~ 2024.11</time><div><strong>BDA 한국동서발전 공모전</strong><p>풍력발전량 예측 프로젝트 팀장</p></div></li>
-            <li><time>2024.05</time><div><strong>한국정보기술학회 하계종합학술대회</strong><p><a class="outside" href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11825688" rel="noopener noreferrer" target="_blank">YOLOv8 경량화 논문 공동저자<svg aria-hidden="true" class="ic i-out" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="15"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></p></div></li>
-          </ul>
-        </div>
-        <div><h3 lang="en" aria-label="자격증">Certifications</h3>
-          <ul>
-            <li><time>2026.10</time><strong>한국사능력검정시험 2급</strong></li>
-            <li><time>2025.12</time><strong>빅데이터분석기사</strong></li>
-            <li><time>2025.09</time><strong>지게차운전기능사</strong></li>
-            <li><time>2025.07</time><strong>굴착기운전기능사</strong></li>
-            <li><time>2025.06</time><strong>SQLD</strong></li>
-            <li><time>2025.06</time><strong>ADsP</strong></li>
-            <li><time>2024.09</time><strong>정보처리기사</strong></li>
-            <li><time>2023.03</time><strong>CSTS Foundation Level</strong></li>
-            <li><time>2021.12</time><strong>초경량비행장치 조종자 (드론 1종)</strong></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
+<div class="cards">
+<a aria-describedby="cnn-example" aria-label="CNN 제품 불량 판별 프로젝트 자세히 보기" class="card cnn" href="projects/cnn.html">
+<div aria-hidden="true" class="cover"><img alt="" height="408" loading="lazy" src="assets/cnn-predictions.png" width="793"/><span class="prediction-key" id="cnn-example">별도 예시 사진의 판정 <span>OK 양품</span><span>NG 불량</span></span></div>
+<div class="card-body">
+<h3>CNN</h3>
+<p class="subtitle">부품 융착 불량 판별</p>
+<p class="summary">업체에서 추가로 보내 준 사진을 포함해 600장으로 학습했습니다. 시험 사진 47장 중 42장을 맞혔습니다. 불량품은 <strong>18장 중 15장</strong>을 찾았고 양품 2장을 불량으로 잘못 분류했습니다.</p>
+<dl>
+<div><dt>기간</dt><dd>2023.08.01 ~ 08.23</dd></div>
+<div><dt>역할</dt><dd>4인 팀 · 사진 전처리와 증강 / CNN 학습과 결과 분석</dd></div>
+</dl>
+<ul class="tags"><li>Python</li><li>TensorFlow</li><li>Keras</li></ul>
+<span class="detail-link">프로젝트 자세히 보기 <span aria-hidden="true">↗</span></span>
+</div>
+</a>
+<a aria-label="NegoPilot 구매팀 단가 협상 서비스 자세히 보기" class="card negopilot" href="projects/negopilot.html">
+<div aria-hidden="true" class="cover"><img alt="" height="900" loading="lazy" src="assets/nego-review.png" width="1440"/></div>
+<div class="card-body">
+<h3>NegoPilot</h3>
+<p class="subtitle">구매팀 단가 협상 서비스</p>
+<p class="summary">“부산 협력사 3곳 찾아줘”라고 했더니 같은 회사가 여러 번 나왔습니다. 각 업체가 한 번씩만 나오게 고치고 다음 질문에서 “첫 번째 기업”이라고만 해도 앞선 목록에서 찾도록 했습니다.</p>
+<dl>
+<div><dt>기간</dt><dd>2026.10.19 ~ 10.26</dd></div>
+<div><dt>역할</dt><dd>6인 팀 · Spring 백엔드 / 협력사 검색부터 제안서 발송까지</dd></div>
+</dl>
+<ul class="tags"><li>Spring</li><li>Ollama</li><li>MCP</li><li>FastAPI</li></ul>
+<span class="detail-link">프로젝트 자세히 보기 <span aria-hidden="true">↗</span></span>
+</div>
+</a>
+<a aria-label="WindWise 풍력발전량 예측 자세히 보기" class="card windwise" href="projects/windwise.html">
+<div aria-hidden="true" class="cover"><div class="wind-bars wind-hero"><strong>팀 LSTM 예측 오차 <small>(NMAE)</small></strong><div class="plot-row"><span>튜닝 전</span><span aria-hidden="true" class="plot-area"><i style="width:88.00%"></i></span><b>22%</b></div><div class="plot-row"><span>튜닝 후</span><span aria-hidden="true" class="plot-area"><i style="width:72.00%"></i></span><b>18%</b></div><div aria-hidden="true" class="plot-axis"><span>0%</span><span>5%</span><span>10%</span><span>15%</span><span>20%</span><span>25%</span></div></div></div>
+<div class="card-body">
+<h3>WindWise</h3>
+<p class="subtitle">풍력발전량 예측</p>
+<p class="summary">검증 오차를 보며 LSTM의 학습 횟수를 조정했습니다. 공모전 후에는 기상 변수를 주성분으로 묶어 봤습니다. 두 지역을 따로 비교하니 영광과 경주에서 결과가 달랐습니다. <strong class="outcome pair-result"><span>팀 LSTM 오차 22% → 18%</span> <span class="separate">/ </span><span>공모전 후 개인 평가 14%</span></strong></p>
+<dl>
+<div><dt>기간</dt><dd>2024.09.20 ~ 11.02</dd></div>
+<div><dt>역할</dt><dd>팀장 · 모델 선정과 튜닝</dd></div>
+</dl>
+<ul class="tags"><li>Python</li><li>LSTM</li><li>Bayesian Optimization</li></ul>
+<span class="detail-link">프로젝트 자세히 보기 <span aria-hidden="true">↗</span></span>
+</div>
+</a>
+<a aria-label="규비 복리후생 증빙 검수 자세히 보기" class="card gyubee" href="projects/gyubee.html">
+<div aria-hidden="true" class="cover"><img alt="" height="900" loading="lazy" src="assets/gyubee-review.png" width="1440"/></div>
+<div class="card-body">
+<h3>규비</h3>
+<p class="subtitle">복리후생 증빙 검수</p>
+<p class="summary">두 학기 수업료가 모두 372만 원이었습니다. 학기별로 다른 장학금을 제대로 빼기 위해 금액이 적힌 행과 열에서 학기와 항목을 찾았습니다. 팀에서 가상 증명서 100건을 대조했습니다. <strong class="outcome">OCR 표에서 학기와 항목명까지 맞은 금액 177 / 219개</strong></p>
+<dl>
+<div><dt>기간</dt><dd>2026.11 ~ 2026.12</dd></div>
+<div><dt>역할</dt><dd>증빙 OCR 개발과 규정 검사 연동</dd></div>
+</dl>
+<ul class="tags"><li>Python</li><li>PaddleOCR-VL</li><li>PP-OCRv5</li></ul>
+<span class="detail-link">프로젝트 자세히 보기 <span aria-hidden="true">↗</span></span>
+</div>
+</a>
+<a aria-label="YOLOv8 인원 계수용 모델 경량화 자세히 보기" class="card yolov8" href="projects/yolov8.html">
+<div aria-hidden="true" class="cover"><img alt="" height="434" loading="lazy" src="assets/yolo-app.png" width="492"/></div>
+<div class="card-body">
+<h3>YOLOv8n</h3>
+<p class="subtitle">사람 수를 세는 모델 경량화</p>
+<p class="summary">INT8 모델에 10% 가지치기를 더하니 추론 시간은 줄었지만 사람을 탐지하는 성능도 떨어졌습니다. 팀은 기본 모델과 탐지 성능이 같았던 5% 가지치기 모델을 앱에 썼습니다. <strong class="outcome pair-result"><span>추론 시간 151.7ms → 62.6ms</span> <span class="separate">/ </span><span>mAP50-95 0.448 → 0.315</span></strong></p>
+<dl>
+<div><dt>기간</dt><dd>2024년 1학기</dd></div>
+<div><dt>역할</dt><dd>경량화 실험과 논문 초안 작성</dd></div>
+</dl>
+<ul class="tags"><li>YOLOv8n</li><li>INT8</li><li>Pruning</li></ul>
+<span class="detail-link">프로젝트 자세히 보기 <span aria-hidden="true">↗</span></span>
+</div>
+</a>
+</div><div class="archive">
+<div class="archive-head"><h3>다른 프로젝트</h3>
+<p>프로젝트를 누르면 맡은 일이 펼쳐집니다.</p>
+<a href="portfolio.pdf" rel="noopener" target="_blank">포트폴리오 PDF ↗</a>
+</div>
+<div>
+<details>
+<summary><span class="num">06</span><strong>지수 상승 확률 예측</strong><span class="duty">검증 구간 설계</span></summary>
+<div class="archive-note"><time>2026.10</time><p>변수를 추가하자 교차검증 AUC가 0.590에서 0.634로 올랐습니다. 학습에서 빼 둔 마지막 150일 동안은 변수를 추가해도 예측이 나아지지 않았습니다.</p></div>
+</details>
+<details id="langchain">
+<summary><span class="num">07</span><strong>고객 도입 문의 검토</strong><span class="duty">LangChain 개인 과제</span></summary>
+<div class="archive-note"><time>2026.09</time><p>고객의 도입 조건을 제품 사양과 대조해 견적과 회신 초안을 만들었습니다. 인증 정보가 빠졌으면 ‘확인 필요’, 요청한 지역에 데이터를 저장할 수 없으면 ‘지원 불가’로 표시했습니다.</p></div>
+</details>
+<details>
+<summary><span class="num">08</span><strong>로북</strong><span class="duty">서비스 기획과 발표</span></summary>
+<div class="archive-note"><time>2026.09</time><p>게임 공략에서 봤던 팁 하나를 다시 찾느라 영상과 게시글을 여럿 열곤 했습니다. 팁과 원문 링크를 한곳에 모으는 서비스를 기획했습니다. 회원이 글을 올리고 운영자가 출처를 확인해 공개하는 과정을 Figma로 시연했습니다.</p><a class="outside" href="https://github.com/JjangguKkilolo/robuk-mini-project" rel="noopener noreferrer" target="_blank">GitHub에서 보기<svg aria-hidden="true" class="ic i-out" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="15"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
+</details>
+<details>
+<summary><span class="num">09</span><strong>PlanPick</strong><span class="duty">고객 화면과 API 연결</span></summary>
+<div class="archive-note"><time>2026.09</time><p>대리점 직원이 고객의 가입 이력과 추천 요금제를 한 화면에서 보도록 API를 연결했습니다. 요금제 이름이 비거나 가격에 NaN이 뜰 때가 있어, 필요한 값이 모두 도착한 뒤에 카드를 띄우도록 고쳤습니다.</p></div>
+</details>
+<details>
+<summary><span class="num">10</span><strong>로아 성장 코치</strong><span class="duty">평가 기준 설계</span></summary>
+<div class="archive-note"><time>2026.08 ~ 09</time><p>협동 콘텐츠에 참여할 수 있는지는 Java에서 판정하고 그 이유는 AI가 설명하게 했습니다. AI의 답변이 늦어져도 사용자는 참여 가능 여부부터 확인할 수 있습니다.</p><a class="outside" href="https://github.com/JjangguKkilolo/lostark-growth-coach" rel="noopener noreferrer" target="_blank">GitHub에서 보기<svg aria-hidden="true" class="ic i-out" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="15"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
+</details>
+<details>
+<summary><span class="num">11</span><strong>mymelody</strong><span class="duty">앱 기획과 동작 확인</span></summary>
+<div class="archive-note"><time>2026</time><p>음대 실기를 준비하는 친구의 피아노 연습 시간을 MIDI로 기록하는 앱을 기획했습니다. 악보를 보느라 손을 잠깐 뗄 때마다 기록이 끊겨서 30분 이상 쉬어야 새 연습으로 구분하도록 했습니다.</p><a class="outside" href="https://github.com/JjangguKkilolo/mymelody" rel="noopener noreferrer" target="_blank">GitHub에서 보기<svg aria-hidden="true" class="ic i-out" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="15"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
+</details>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="skills-title" class="section light" id="skills">
+<div class="wrap">
+<div class="heading">
+<p class="kicker">기술 역량</p>
+<h2 id="skills-title">AI 모델을 학습하고<br/>서비스에 연결할 때 쓴 기술</h2>
+<p>프로젝트에서 주로 사용한 기술을 굵게 표시했습니다.</p>
+</div>
+<div class="three skills">
+<article>
+<span class="num">01</span>
+<h3>문서 인식</h3>
+<p>PaddleOCR-VL이 놓친 금액을 PP-OCRv5로 찾고 어느 칸에 들어갈지 분명할 때만 채웠습니다. 전화번호와 학번은 가리고 납입일은 남겼습니다.</p>
+<ul><li class="core">Python</li><li class="core">PaddleOCR-VL</li><li class="core">PP-OCRv5</li></ul>
+</article>
+<article>
+<span class="num">02</span>
+<h3>백엔드와 LLM 연동</h3>
+<p>AI 담당 팀원과 API 명세를 정했습니다. 답변 속 금액을 DB와 대조하고 확정한 인사말과 다른 문서가 발송되지 않도록 했습니다.</p>
+<ul><li class="core">Java</li><li class="core">Spring</li><li>FastAPI</li><li>Ollama</li><li class="core">MCP</li><li>OpenAPI</li></ul>
+</article>
+<article>
+<span class="num">03</span>
+<h3>예측 모델과 컴퓨터 비전</h3>
+<p>LSTM으로 풍력발전량을 예측하고 YOLOv8n의 추론 시간과 탐지 성능을 비교했습니다. 부품 검사에서는 놓친 불량과 잘못 걸러낸 양품을 따로 확인했습니다.</p>
+<ul><li>Python</li><li class="core">LSTM</li><li class="core">YOLOv8</li><li>INT8</li><li>CNN</li><li class="core">TensorFlow</li></ul>
+</article>
+</div>
+</div>
+</section>
+<section aria-labelledby="how" class="working">
+<div class="wrap">
+<h2 class="kicker" id="how">일하는 방식</h2>
+<p class="work-lead">기능을 만들면 실제 사용자가 일을 처리하는 순서대로 직접 써 봅니다. NegoPilot에서는 협력사를 찾고 제안서를 메일로 보내는 과정까지 확인했습니다.</p>
+<div class="steps">
+<article><span class="num">01</span><h3>협력사 검색</h3><p>공정이 여러 개인 회사도 검색 결과에 한 번만 나오게 했습니다.</p></article>
+<article><span class="num">02</span><h3>후속 질문</h3><p>이전 답변의 번호로 업체를 찾아 재무 정보를 조회하도록 했습니다.</p></article>
+<article><span class="num">03</span><h3>제안서 확정</h3><p>인사말이 달라지면 담당자가 다시 확인한 뒤에만 확정할 수 있게 했습니다.</p></article>
+<article><span class="num">04</span><h3>메일 발송</h3><p>응답이 끊기면 재발송에 앞서 메일 ID로 발송 기록을 확인합니다.</p></article>
+</div>
+</div>
+</section>
+<section aria-labelledby="resume-title" class="section light" id="resume">
+<div class="wrap">
+<div class="heading">
+<p class="kicker">이력 사항</p>
+<h2 id="resume-title">학력, 활동, 자격증</h2>
+</div>
+<div class="three record">
+<div><h3 aria-label="학력과 교육" lang="en">Education</h3>
+<ul>
+<li><time>2019.03 ~ 2027.02</time><div><strong>경기대학교 컴퓨터공학부</strong><p>2027년 2월 졸업 예정</p></div></li>
+<li><time>2026.07 ~ 2026.12</time><div><strong>SKALA 4기</strong><p>SK AX AI 서비스 개발 과정</p></div></li>
+<li><time>2022.12 ~ 2023.11</time><div><strong>경기대학교 SW Bootcamp</strong><p>SW 교육 과정<br/>제이오토메이션 산학 프로젝트 (2023.08.01 ~ 08.23)</p></div></li>
+</ul>
+</div>
+<div><h3 aria-label="활동" lang="en">Activities</h3>
+<ul>
+<li><time>2024.09 ~ 2024.11</time><div><strong>BDA 한국동서발전 공모전</strong><p>풍력발전량 예측 프로젝트 팀장</p></div></li>
+<li><time>2024.05</time><div><strong>한국정보기술학회 하계종합학술대회</strong><p><a class="outside" href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11825688" rel="noopener noreferrer" target="_blank">YOLOv8 경량화 논문 공동저자<svg aria-hidden="true" class="ic i-out" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="15"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></p></div></li>
+</ul>
+</div>
+<div><h3 aria-label="자격증" lang="en">Certifications</h3>
+<ul>
+<li><time>2026.10</time><strong>한국사능력검정시험 2급</strong></li>
+<li><time>2025.12</time><strong>빅데이터분석기사</strong></li>
+<li><time>2025.09</time><strong>지게차운전기능사</strong></li>
+<li><time>2025.07</time><strong>굴착기운전기능사</strong></li>
+<li><time>2025.06</time><strong>SQLD</strong></li>
+<li><time>2025.06</time><strong>ADsP</strong></li>
+<li><time>2024.09</time><strong>정보처리기사</strong></li>
+<li><time>2023.03</time><strong>CSTS Foundation Level</strong></li>
+<li><time>2021.12</time><strong>초경량비행장치 조종자 (드론 1종)</strong></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
 </main>
 <footer id="links">
-  <div class="wrap">
-    <div class="contact">
-      <div class="heading"><p class="kicker">Contact</p><h2>프로젝트에 대해<br>더 이야기해요.</h2></div>
-      <dl>
-        <div><dt>Email</dt><dd><button type="button" data-copy class="btn copy">seungjin001115@gmail.com 복사</button><span class="notice" role="status"></span></dd></div>
-        <div><dt>GitHub</dt><dd><a href="https://github.com/JjangguKkilolo" target="_blank" rel="noopener noreferrer">github.com/JjangguKkilolo</a></dd></div>
-        <div><dt>Portfolio</dt><dd><a href="portfolio.pdf" target="_blank" rel="noopener">포트폴리오 보기 (PDF)</a></dd></div>
-        <div><dt>Resume</dt><dd><a href="resume.pdf" target="_blank" rel="noopener">이력서 보기 (PDF)</a></dd></div>
-      </dl>
-    </div>
-    <div class="foot"><span>© 2026 Seungjin Jo</span><a href="#top">맨 위로 ↑</a></div>
-  </div>
+<div class="wrap">
+<div class="contact">
+<div class="heading"><p class="kicker">Contact</p><h2>프로젝트에 대해<br/>더 이야기해요.</h2></div>
+<dl>
+<div><dt>Email</dt><dd><button class="btn copy" data-copy="" type="button">seungjin001115@gmail.com 복사</button><span class="notice" role="status"></span></dd></div>
+<div><dt>GitHub</dt><dd><a href="https://github.com/JjangguKkilolo" rel="noopener noreferrer" target="_blank">github.com/JjangguKkilolo</a></dd></div>
+<div><dt>Portfolio</dt><dd><a href="portfolio.pdf" rel="noopener" target="_blank">포트폴리오 보기 (PDF)</a></dd></div>
+<div><dt>Resume</dt><dd><a href="resume.pdf" rel="noopener" target="_blank">이력서 보기 (PDF)</a></dd></div>
+</dl>
+</div>
+<div class="foot"><span>© 2026 Seungjin Jo</span><a href="#top">맨 위로 ↑</a></div>
+</div>
 </footer>
 <dialog aria-labelledby="email-title" class="contact-dialog">
-  <p class="eyebrow">연락처</p>
-  <h2 id="email-title">이메일 안내</h2>
-  <p>아래 이메일 주소로 연락해 주세요.</p>
-  <a class="address" href="mailto:seungjin001115@gmail.com">seungjin001115@gmail.com</a>
-  <div class="actions"><button class="btn" data-copy type="button">이메일 주소 복사</button><button class="btn outline" data-close type="button">닫기</button></div>
-  <p class="notice" role="status"></p>
+<p class="eyebrow">연락처</p>
+<h2 id="email-title">이메일 안내</h2>
+<p>아래 이메일 주소로 연락해 주세요.</p>
+<a class="address" href="mailto:seungjin001115@gmail.com">seungjin001115@gmail.com</a>
+<div class="actions"><button class="btn" data-copy="" type="button">이메일 주소 복사</button><button class="btn outline" data-close="" type="button">닫기</button></div>
+<p class="notice" role="status"></p>
 </dialog>
 </body>
 </html>

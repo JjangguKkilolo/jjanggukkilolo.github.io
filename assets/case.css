@@ -412,3 +412,28 @@ dialog.fit .image-viewport .zoom-image img[src] { width: 100%; max-width: 100%; 
 @media (min-width: 981px) {
   dialog img[src$="gyubee-tuition.png"] { width: min(95vw, 1240px, 224dvh); }
 }
+
+/* 실험별 비교표. 숫자와 단위는 한 줄에 유지합니다. */
+.article .ev-table { margin: 18px 0 10px; }
+.article .ev-table table { width: 100%; min-width: 0; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.article .ev-table :is(th,td) { padding: 12px 14px; text-align: left; line-height: 1.62; vertical-align: middle; word-break: keep-all; overflow-wrap: anywhere; }
+.article .ev-table :is(th,td):first-child { width: 32%; }
+.article .ev-table.numeric :is(th,td):not(:first-child) { text-align: right; white-space: nowrap; }
+.article .ev-table.numeric :is(th,td):first-child { width: 42%; }
+.article .ev-table.decisions :is(th,td):first-child { width: 27%; }
+.article .ev-table.decisions :is(th,td):nth-child(2) { width: 36%; }
+.article .ev-table b { color: var(--blue); }
+.article .ev-table + p.caption { margin-top: 9px; }
+.article .ev-table small { display:block; font-size:.88em; font-weight:400; color:var(--muted); line-height:1.55; }
+.article .ev-foot { margin: 18px 0 0; }
+.article .ev-table .picked :is(th,td) { background:#eff8ff; }
+.article .ev-table .ev-no { white-space: nowrap; }
+.article .ev-table.y-tag :is(th,td):first-child { width: 44%; }
+.article .ev-table.y-tag :is(th,td):not(:first-child) { text-align:right; white-space:nowrap; }
+@media(max-width:620px) {
+.article .ev-table :is(th,td) { padding:10px 7px; font-size:13px; line-height:1.55; }
+.article .ev-table.decisions :is(th,td) { font-size:13px; padding:10px 7px; }
+.article .ev-table small { font-size:12px; }
+.article .ev-table.y-tag :is(th,td):first-child { width:40%; }
+}
+@media(max-width:370px) { .article .ev-table :is(th,td) { font-size:12px; padding:9px 5px; } }
