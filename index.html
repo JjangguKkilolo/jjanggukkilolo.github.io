@@ -14,9 +14,10 @@
 <meta property="og:description" content="AI 개발자 조승진입니다. 부품의 융착 상태를 판별하는 CNN을 학습하고 자동차 부품 구매팀의 단가 협상 서비스에서 LLM을 연동했습니다. 풍력발전량 예측과 학자금 증빙 OCR 및 YOLOv8n 경량화 경험을 소개합니다.">
 <link rel="icon" href="assets/sj-mark.svg" type="image/svg+xml">
 
-<link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/home.css">
-<script defer src="assets/site.js"></script>
+<link rel="stylesheet" href="assets/site.css?v=47cb32fb7e">
+<link rel="stylesheet" href="assets/wind-chart.css?v=b38632d78f">
+<link rel="stylesheet" href="assets/home.css?v=abe57a936f">
+<script defer src="assets/site.js?v=b076e332c4"></script>
 </head>
 <body class="home" id="top">
 <a class="skip" href="#main">본문 바로가기</a>
@@ -40,7 +41,7 @@
       <div class="intro">
         <p class="eyebrow">컴퓨터 비전과 AI 서비스 개발</p>
         <h1 id="headline"><span>안녕하세요.</span> <span>AI 개발자</span> <span>조승진입니다.</span></h1>
-        <p class="lead">부품의 융착 불량을 판별하는 CNN을 학습했습니다. 자동차 부품 구매팀의 단가 협상 서비스에서는 협력사 검색부터 제안서 발송까지 구현했습니다.</p>
+        <p class="lead">부품의 융착 불량을 판별하는 CNN을 학습했습니다. 자동차 부품 구매팀의 단가 협상 서비스에서는 Spring 백엔드를 맡아 협력사 검색부터 제안서 발송까지 개발했습니다.</p>
         <div class="actions">
           <a class="btn" href="#projects">프로젝트 보기 ↓</a>
           <a class="btn outline" href="#links" data-contact aria-haspopup="dialog">이메일 주소 보기</a>
@@ -96,7 +97,7 @@
     <div class="wrap">
       <div class="heading">
         <p class="kicker">프로젝트</p>
-        <h2 id="projects-title">직접 개발하고 검증한 프로젝트</h2>
+        <h2 id="projects-title">지금까지 해 온 프로젝트</h2>
       </div>
       <div class="archive">
         <div class="archive-head"><h3>다른 프로젝트</h3>
@@ -133,7 +134,7 @@
 
       <div class="cards">
         <a class="card cnn" href="projects/cnn.html" aria-label="CNN 제품 불량 판별 프로젝트 자세히 보기">
-          <div class="cover"><div class="weld-preview"><img alt="" height="500" loading="lazy" src="assets/cnn-ok-a.png" width="450"><img alt="" height="500" loading="lazy" src="assets/cnn-ok-b.png" width="600"></div></div>
+          <div class="cover" aria-hidden="true"><img src="assets/cnn-predictions.png" width="793" height="408" loading="lazy" alt=""><span class="prediction-key">CNN 판정 결과 <span>OK 양품</span><span>NG 불량</span></span></div>
           <div class="card-body">
             <h3>CNN</h3>
             <p class="subtitle">부품 융착 불량 판별</p>
@@ -147,7 +148,7 @@
           </div>
         </a>
         <a class="card negopilot" href="projects/negopilot.html" aria-label="NegoPilot 구매팀 단가 협상 서비스 자세히 보기">
-          <div class="cover"><img alt="" height="230" loading="lazy" src="assets/negopilot.svg" width="560"></div>
+          <div class="cover" aria-hidden="true"><img src="assets/nego-review.png" width="1440" height="900" loading="lazy" alt=""></div>
           <div class="card-body">
             <h3>NegoPilot</h3>
             <p class="subtitle">구매팀 단가 협상 서비스</p>
@@ -161,11 +162,11 @@
           </div>
         </a>
         <a class="card windwise" href="projects/windwise.html" aria-label="WindWise 풍력발전량 예측 자세히 보기">
-          <div class="cover"><img alt="" height="230" loading="lazy" src="assets/windwise.svg" width="560"></div>
+          <div class="cover" aria-hidden="true"><div class="wind-bars wind-hero"><strong>팀 LSTM 예측 오차 <small>(NMAE)</small></strong><div class="plot-row"><span>튜닝 전</span><span class="plot-area" aria-hidden="true"><i style="width:88.00%"></i></span><b>22%</b></div><div class="plot-row"><span>튜닝 후</span><span class="plot-area" aria-hidden="true"><i style="width:72.00%"></i></span><b>18%</b></div><div class="plot-axis" aria-hidden="true"><span>0%</span><span>5%</span><span>10%</span><span>15%</span><span>20%</span><span>25%</span></div></div></div>
           <div class="card-body">
             <h3>WindWise</h3>
             <p class="subtitle">풍력발전량 예측</p>
-            <p class="summary">팀원이 제안한 방법이 제가 처음 고른 모델보다 오차가 작아 비교 기준으로 삼았습니다. 공모전 뒤에는 기상 데이터에 PCA를 적용해 LSTM을 다시 학습했습니다. 개인 평가 오차는 14%였습니다. <strong class="outcome">팀 LSTM 예측 오차 22% → 18%</strong></p>
+            <p class="summary">팀원이 제안한 방법의 오차가 제 첫 모델보다 작아 이 방법을 비교 기준으로 삼았습니다. 공모전이 끝난 뒤에는 PCA를 적용해 LSTM을 다시 학습했습니다. <strong class="outcome pair-result"><span>팀 LSTM 오차 22% → 18%</span> <span class="separate">/ </span><span>이후 개인 평가 14%</span></strong></p>
             <dl>
               <div><dt>기간</dt><dd>2024.09.20 ~ 11.02</dd></div>
               <div><dt>역할</dt><dd>팀장 · 모델 선정과 튜닝</dd></div>
@@ -175,7 +176,7 @@
           </div>
         </a>
         <a class="card gyubee" href="projects/gyubee.html" aria-label="규비 복리후생 증빙 검수 자세히 보기">
-          <div class="cover"><img alt="" height="230" loading="lazy" src="assets/gyubee.svg" width="560"></div>
+          <div class="cover" aria-hidden="true"><img src="assets/gyubee-review.png" width="1440" height="900" loading="lazy" alt=""></div>
           <div class="card-body">
             <h3>규비</h3>
             <p class="subtitle">복리후생 증빙 검수</p>
@@ -189,11 +190,11 @@
           </div>
         </a>
         <a class="card yolov8" href="projects/yolov8.html" aria-label="YOLOv8 인원 계수용 모델 경량화 자세히 보기">
-          <div class="cover"><img alt="" height="230" loading="lazy" src="assets/yolov8.svg" width="560"></div>
+          <div class="cover" aria-hidden="true"><img src="assets/yolo-app.png" width="492" height="434" loading="lazy" alt=""></div>
           <div class="card-body">
             <h3>YOLOv8n</h3>
             <p class="subtitle">사람 수를 세는 모델 경량화</p>
-            <p class="summary">INT8에 10% 가지치기를 더하니 추론은 빨라졌지만 탐지 성능이 떨어졌습니다. 논문 표를 보면 5%만 가지치기한 모델은 4.1ms 더 걸렸고 기본 모델의 탐지 성능을 유지했습니다. <strong class="outcome">추론 시간 151.7ms → 62.6ms</strong></p>
+            <p class="summary">INT8에 10% 가지치기를 더하니 추론은 빨라졌지만 탐지 성능이 떨어졌습니다. 논문 표를 보면 5%만 가지치기한 모델은 4.1ms 더 걸렸고 기본 모델의 탐지 성능을 유지했습니다. <strong class="outcome pair-result"><span>추론 시간 151.7ms → 62.6ms</span> <span class="separate">/ </span><span>mAP50-95 0.448 → 0.315</span></strong></p>
             <dl>
               <div><dt>기간</dt><dd>2024년 1학기</dd></div>
               <div><dt>역할</dt><dd>경량화 실험과 논문 초안 작성</dd></div>

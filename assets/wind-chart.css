@@ -1,0 +1,45 @@
+/* The same two team measurements on the project card and the WindWise page. */
+.wind-bars {
+  --axis-label: 4.5em;
+  --value-label: 3.5em;
+  --row-gap: 1em;
+  --bar-height: 1.32em;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+.wind-bars > strong { display: block; color: #1f46a8; font-size: 1.15em; margin-bottom: 1em; }
+.wind-bars small { font-size: .87em; }
+.wind-bars .plot-row {
+  display: grid;
+  grid-template-columns: var(--axis-label) minmax(0,1fr) var(--value-label);
+  gap: var(--row-gap);
+  align-items: center;
+}
+.wind-bars .plot-row b { white-space: nowrap; }
+.wind-bars .plot-row + .plot-row { margin-top: 1em; }
+.plot-area { position: relative; display: block; }
+.plot-area i { display: block; height: var(--bar-height); background: #a6d6f0; }
+.plot-row + .plot-row i { background: #305bd3; }
+.wind-bars .plot-area::before {
+  position: absolute;
+  content: "";
+  inset: -.65em 0;
+  background: linear-gradient(90deg,#dce6ef 1px,transparent 1px) 0 0 / 20% 100%;
+  border-right: 1px solid #dce6ef;
+}
+.plot-area i { position: relative; }
+.plot-axis {
+  display: flex;
+  justify-content: space-between;
+  color: #506079;
+  margin: .75em calc(var(--value-label) + var(--row-gap)) 0 calc(var(--axis-label) + var(--row-gap));
+  border-top: 1px solid #b4c4d7;
+  padding-top: .4em;
+}
+.plot-axis span { position: relative; width: 0; text-indent: -.9em; font-size: .8em; overflow-wrap: normal; white-space: nowrap; }
+.plot-axis span:first-child { text-indent: -.5em; }
+.wind-bars figcaption { margin-top: 1.1em; }
+@media(max-width: 560px) {
+  .wind-bars { --axis-label: 3.65em; --value-label: 2.85em; --row-gap: .62em; font-size: 14px; }
+}

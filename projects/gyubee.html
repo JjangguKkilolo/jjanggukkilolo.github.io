@@ -14,9 +14,9 @@
 <meta property="og:description" content="가상 납입증명서의 수업료와 장학금을 학기별로 구분했습니다. 금액을 읽은 위치를 규정 검사에 연결한 과정과 가상 증명서 100건을 평가한 결과를 소개합니다.">
 <link rel="icon" href="../assets/sj-mark.svg" type="image/svg+xml">
 
-<link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="../assets/case.css">
-<script defer src="../assets/site.js"></script>
+<link rel="stylesheet" href="../assets/site.css?v=47cb32fb7e">
+<link rel="stylesheet" href="../assets/case.css?v=f8e5c7ea35">
+<script defer src="../assets/site.js?v=b076e332c4"></script>
 </head>
 <body class="case-page" id="top">
 <a class="skip" href="#main">본문 바로가기</a>
@@ -68,12 +68,17 @@
       <h2><span class="section-no">01</span>금액과 함께 넘긴 정보</h2>
       <p>규비는 직원이 낸 증빙을 사내 복리후생 규정과 대조하는 서비스입니다. 저는 학자금 납입증명서를 읽는 OCR을 개발하고 판독 결과를 규정 검사에 연결했습니다.</p>
       <p>표에 적힌 금액만 순서대로 넘기면 규정 검사 단계에서 표를 다시 해석해야 했습니다. 금액마다 학기와 항목명을 붙여 보내고, 담당자가 원본과 대조할 수 있도록 표에서 읽은 위치도 남겼습니다.</p>
-      <figure><a class="photo" href="../assets/gyubee.webp" aria-label="규비의 HR 검수 상세와 학자금 신청 및 지원 기준 관리 화면 확대"><img src="../assets/gyubee.webp" width="1600" height="1020" loading="lazy" alt="규비의 HR 검수 상세와 학자금 신청 및 지원 기준 관리 화면"><span><svg class="ic i-expand" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a><figcaption>가상 증빙으로 시연한 검수 화면. 담당자가 검수 결과와 증빙 원본을 나란히 볼 수 있습니다.</figcaption></figure>
+      <figure class="screen"><a class="photo" href="../assets/gyubee-review.png" aria-label="규비에서 조건별 판정과 등록금 납입 확인서를 대조하는 화면 확대"><img src="../assets/gyubee-review.png" width="1440" height="900" loading="lazy" alt="규비에서 조건별 판정과 등록금 납입 확인서를 대조하는 화면"><span><svg class="ic i-expand" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a><figcaption>팀 시연 영상의 가상 증빙입니다. 담당자가 왼쪽의 검수 결과를 오른쪽의 증빙 원본과 대조합니다.</figcaption></figure>
     </section>
     <section id="ocr">
       <h2><span class="section-no">02</span>누락된 금액 복원</h2>
       <p>PaddleOCR-VL이 빠뜨린 금액을 PP-OCRv5로 다시 읽었습니다. 같은 금액이 여러 번 나오는 표라 숫자를 찾은 뒤에도 어느 칸이 비었는지 확인해야 했습니다.</p>
-      <ol class="flow" aria-label="학자금 증빙 처리 과정"><li><strong>표 인식</strong><span>PaddleOCR-VL</span></li><li><strong>누락 금액 탐색</strong><span>PP-OCRv5</span></li><li><strong>행과 열 대조</strong><span>학기와 항목 연결</span></li><li><strong>규정 검사</strong><span>합산 또는 보류</span></li></ol>
+      <figure class="route-figure"><ol class="route" aria-label="학자금 증빙 처리 과정">
+          <li><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h18l10 10v31H10zM28 3v11h10M16 21h16M16 28h16M16 35h11"/></svg><strong>표 인식</strong><span>PaddleOCR-VL</span></li>
+          <li><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17V6h11M32 6h11v11M5 31v11h11M32 42h11V31M12 23h24M12 17h24M12 29h18"/></svg><strong>누락 금액 탐색</strong><span>PP-OCRv5</span></li>
+          <li><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h40v34H4zM4 17h40M4 29h40M16 7v34M30 7v34 M18 20h10v6H18z"/></svg><strong>행과 열 대조</strong><span>학기와 항목 연결</span></li>
+          <li><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M43 24a19 19 0 1 1-38 0 19 19 0 1 1 38 0zM14 24l7 7 14-15"/></svg><strong>규정 검사</strong><span>합산 또는 보류</span></li>
+        </ol></figure>
       <h3>금액을 채우거나 합산을 보류한 기준</h3>
       <ul class="points"><li>PDF에 표 구분선과 글자 위치가 남아 있으면 두 정보를 대조해 금액이 빠진 칸을 찾았습니다.</li>
       <li>금액과 같은 행에서 학기를, 같은 열에서 수업료나 장학금 같은 항목명을 찾았습니다.</li>
@@ -84,9 +89,17 @@
     <section id="example">
       <h2><span class="section-no">03</span>수업료가 같은 두 학기</h2>
       <p>개발할 때 쓴 가상 납입증명서입니다. 두 학기 수업료는 같지만 2학기 장학금이 20만 원 적어 실제로 낸 금액은 2학기가 20만 원 더 많았습니다.</p>
+      <figure class="tuition-figure" data-selected="2">
+        <div class="semester-picker" role="group" aria-label="원본에서 확인할 학기" hidden><button type="button" data-term="1" aria-pressed="false" data-values="372만 원|120만 원|252만 원">1학기</button><button type="button" data-term="2" aria-pressed="true" data-values="372만 원|100만 원|272만 원">2학기</button></div>
+        <a class="photo" href="../assets/gyubee-tuition.png" aria-label="가상 등록금 납입증명서 원본에서 두 학기 수업료가 각각 3,720,000원인 납입 내역 확대"><img src="../assets/gyubee-tuition.png" width="1380" height="546" loading="lazy" alt="가상 등록금 납입증명서 원본에서 두 학기 수업료가 각각 3,720,000원인 납입 내역"><i class="cell-mark column" style="left:33.0435%;top:14.8352%;width:14.2029%;height:15.2015%" aria-hidden="true"></i><i class="cell-mark semester" style="left:11.3768%;top:43.5897%;width:9.8551%;height:13.7363%" aria-hidden="true"></i><i class="cell-mark amount" style="left:33.0435%;top:43.5897%;width:14.2029%;height:13.7363%" aria-hidden="true"></i><span><svg class="ic i-expand" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a>
+        <output class="semester-info" aria-live="polite"><b>2학기</b> <span><em><i>수업료</i> <span data-amount>372만 원</span></em><em><i>장학금</i> <span data-amount>100만 원</span></em><em><i>실납부액</i> <span data-amount>272만 원</span></em></span></output>
+        <figcaption>가상 납입증명서의 납입 내역입니다. 파란 테두리는 수업료, 하늘색은 해당 학기와 열 제목입니다.</figcaption>
+      </figure>
+      <details class="supplement"><summary>학기별 금액을 표로 보기</summary>
       <div class="table"><table aria-label="가상 납입증명서의 학기별 수업료와 장학금 및 실납부액"><thead><tr><th scope="col">학기</th><th scope="col">수업료</th><th scope="col">장학금</th><th scope="col">실납부액</th></tr></thead>
       <tbody><tr><th scope="row">1학기</th><td>372만 원</td><td>120만 원</td><td>252만 원</td></tr>
       <tr><th scope="row">2학기</th><td><b>372만 원</b></td><td>100만 원</td><td>272만 원</td></tr></tbody></table></div>
+      </details>
       <p>두 번째 372만 원 바로 위에도 372만 원이 적혀 있습니다. 숫자가 있는 칸을 건너뛰고 같은 열을 따라 올라가 ‘수업료’를 찾았습니다. 같은 행 왼쪽에서 읽은 ‘2학기’를 붙여 이 금액을 2학기 수업료로 넘겼습니다.</p>
       <h3>두 번째 372만 원에 학기와 항목을 연결한 결과</h3>
       <div class="table"><table aria-label="저장된 OCR 출력의 좌표 검증"><thead><tr><th scope="col">두 번째 372만 원에 연결한 항목</th><th scope="col">검증 결과</th></tr></thead>
@@ -123,6 +136,6 @@
   <a href="../index.html#links">연락처</a>
   <a href="#top">맨 위로 ↑</a>
 </footer>
-<dialog aria-label="이미지 확대 보기"><button type="button" aria-label="닫기"><svg class="ic i-close" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button><img alt=""></dialog>
+<dialog aria-label="이미지 확대 보기"><button type="button" aria-label="닫기"><svg class="ic i-close" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button><div class="zoom-panel"><span>좌우로 이동</span><button type="button" data-scale>전체 보기</button></div><div class="image-viewport" tabindex="0" role="group" aria-label="확대한 자료"><div class="zoom-image"><img alt=""></div></div></dialog>
 </body>
 </html>

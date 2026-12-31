@@ -84,6 +84,22 @@
   document.fonts.ready.then(queue);
   highlight();
 
+  // The two equal entries in the source PDF are resolved by row and column.
+  document.querySelectorAll('.tuition-figure').forEach(figure => {
+    const picker = figure.querySelector('.semester-picker');
+    const buttons = Array.from(picker.querySelectorAll('[data-term]'));
+    picker.hidden = false;
+    buttons.forEach(button => button.addEventListener('click', () => {
+      figure.dataset.selected = button.dataset.term;
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      figure.querySelector('output b').textContent = button.textContent;
+      const values = button.dataset.values.split('|');
+      figure.querySelectorAll('[data-amount]').forEach((cell, i) => {
+        cell.textContent = values[i];
+      });
+    }));
+  });
+
   const dialog = document.querySelector('dialog');
   if (dialog && dialog.showModal) {
     const addressLink = document.querySelector('[data-contact]');
@@ -95,15 +111,48 @@
       });
     } else {
       const image = dialog.querySelector('img');
+      const viewport = dialog.querySelector('.image-viewport');
+      const sheet = dialog.querySelector('.zoom-image');
+      const scale = dialog.querySelector('[data-scale]');
+      const placeImage = () => {
+        const left = sheet.querySelector('.semester');
+        const right = sheet.querySelector('.amount');
+        // Keep both the semester and the amount visible on phone-sized screens.
+        viewport.scrollLeft = left && right
+          ? (left.offsetLeft + right.offsetLeft + right.offsetWidth - viewport.clientWidth) / 2
+          : 0;
+        viewport.scrollTop = 0;
+      };
+      const updateSize = () => {
+        if (!dialog.open || !image.naturalWidth) return;
+        dialog.classList.remove('fit', 'pannable');
+        const canPan = viewport.scrollWidth > viewport.clientWidth + 1;
+        dialog.classList.toggle('pannable', canPan);
+        scale.textContent = '전체 보기';
+        placeImage();
+      };
+      scale.addEventListener('click', () => {
+        const fit = dialog.classList.toggle('fit');
+        scale.textContent = fit ? '확대 보기' : '전체 보기';
+        placeImage();
+      });
+      addEventListener('resize', updateSize);
+      image.addEventListener('load', updateSize);
       document.querySelectorAll('.photo').forEach(link => {
         link.addEventListener('click', e => {
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
           e.preventDefault();
-          image.alt = link.querySelector('img').alt;
+          const source = link.querySelector('img');
+          image.alt = source.alt;
+          image.width = source.naturalWidth;
+          image.height = source.naturalHeight;
           image.src = link.href;
+          sheet.querySelectorAll('.cell-mark').forEach(cell => cell.remove());
+          sheet.dataset.selected = link.closest('.tuition-figure')?.dataset.selected || '';
+          link.querySelectorAll('.cell-mark').forEach(cell => sheet.append(cell.cloneNode()));
+          dialog.classList.remove('fit', 'pannable');
           dialog.showModal();
-          const viewport = dialog.querySelector('.image-viewport');
-          if (viewport) viewport.scrollLeft = 0;
+          updateSize();
         });
       });
     }
