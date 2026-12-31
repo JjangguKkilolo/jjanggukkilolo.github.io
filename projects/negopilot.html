@@ -81,7 +81,7 @@
 <p>다음 질문에서 ‘첫 번째’가 어느 회사를 가리키는지 알려면 앞서 보여 준 순서가 필요했습니다. 최근 메시지 20개와 함께 회사 목록과 선택지 번호를 보냈습니다. 두 번째 질문에서는 첫 번째 업체인 <code>SUP-0009</code>의 재무 정보가 나왔습니다.</p>
 <h3 id="amount">원 단위 금액을 조 단위로 잘못 답한 경우</h3>
 <p>그런데 답변에 적힌 금액이 조회한 값과 달랐습니다. DB에서 가져온 원 단위 금액을 모델이 조 단위로 바꾸다가 자릿수를 틀렸습니다.</p>
-<p>답변에 적힌 금액을 원 단위로 환산해 조회한 값과 대조했습니다. 값이 다르면 모델이 답을 한 번 더 쓰게 했습니다. 그래도 틀린 금액은 가렸습니다.</p>
+<p>답변에 적힌 숫자와 단위를 조회 결과와 대조했습니다. 원 단위로 조회한 금액을 조 단위로 바꾸면 계산이 맞아도 다시 답하게 했습니다. 두 번째 답변에서도 숫자나 단위가 다르면 그 금액을 가렸습니다.</p>
 <p class="result">같은 대화에서 다시 질문했을 때 첫 번째 업체의 재무 정보가 원 단위로 나왔습니다.</p>
 <div class="refs"><a href="https://github.com/NegoPilot/NegoPilot/pull/47" rel="noopener noreferrer" target="_blank">협력사 검색과 후속 질문 테스트 #47 <span aria-hidden="true">↗</span></a>
 <a href="https://github.com/NegoPilot/NegoPilot/pull/256" rel="noopener noreferrer" target="_blank">협력사 조회와 필터 #256 <span aria-hidden="true">↗</span></a></div>
