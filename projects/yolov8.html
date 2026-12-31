@@ -14,8 +14,8 @@
 <meta property="og:description" content="사람 수를 세는 YOLOv8n을 경량화했습니다. Colab T4에서 INT8 양자화 모델에 10% 가지치기를 더했을 때의 추론 시간과 탐지 성능을 비교하고 실제 앱의 동작을 확인했습니다.">
 <link rel="icon" href="../assets/sj-mark.svg" type="image/svg+xml">
 
-<link rel="stylesheet" href="../assets/site.css?v=47cb32fb7e">
-<link rel="stylesheet" href="../assets/case.css?v=f8e5c7ea35">
+<link rel="stylesheet" href="../assets/site.css?v=c0b798311d">
+<link rel="stylesheet" href="../assets/case.css?v=c466372db5">
 <script defer src="../assets/site.js?v=b076e332c4"></script>
 </head>
 <body class="case-page" id="top">
@@ -91,8 +91,8 @@
       <p class="result">팀은 기본 모델의 탐지 성능을 유지한 5% 가지치기 모델을 앱에 넣었습니다. 제가 실험한 INT8과 10% 가지치기 조합보다 4.1ms 더 걸렸지만 mAP50-95는 0.131 높았습니다.</p>
       <p class="caption">논문 879쪽 표 1에 실린 COCO128 평가 결과입니다. 제가 맡은 INT8 두 조건은 Tesla T4에서 각각 5회씩 측정한 평균입니다. 나머지 조건의 장비와 측정 횟수는 확인하지 못했습니다.</p>
       <h3>휴대전화에서 확인한 동작</h3>
-      <figure class="app-shot"><a class="photo" href="../assets/yolo-app.png" aria-label="휴대전화 카메라에서 사람 9명을 탐지한 화면과 저장한 인원수 그래프 확대"><img src="../assets/yolo-app.png" width="492" height="434" loading="lazy" alt="휴대전화 카메라에서 사람 9명을 탐지한 화면과 저장한 인원수 그래프"><span><svg class="ic i-expand" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a><figcaption>캡스톤 최종보고서의 앱 화면입니다. 왼쪽은 카메라에서 탐지한 인원, 오른쪽은 따로 저장한 시간대별 인원입니다.</figcaption></figure>
-      <p>팀에서 만든 앱을 공기계에서 실행해 카메라에 비친 사람마다 탐지 상자가 하나씩 뜨는지 확인했습니다. 위 표에서 제가 측정한 추론 시간은 Colab T4에서 나온 값입니다.</p>
+      <figure class="app-shot"><a class="photo" href="../assets/yolo-app.png" aria-label="인원을 9명으로 표시한 앱 화면과 저장한 인원수 그래프 확대"><img src="../assets/yolo-app.png" width="492" height="434" loading="lazy" alt="인원을 9명으로 표시한 휴대전화 앱 화면과 저장한 인원수 그래프"><span><svg class="ic i-expand" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a><figcaption>캡스톤 최종보고서의 앱 화면입니다. 왼쪽은 카메라에서 탐지한 인원, 오른쪽은 따로 저장한 시간대별 인원입니다.</figcaption></figure>
+      <p>팀에서 만든 앱을 공기계에서 실행해 카메라에 비친 사람에게 탐지 상자가 뜨는지 확인했습니다. 위 표에서 제가 측정한 추론 시간은 Colab T4에서 나온 값입니다.</p>
       <figure class="route-figure"><ol class="route" aria-label="휴대전화에서 인원을 세고 기록한 과정">
           <li><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14V5h10M33 5h10v9M43 34v9H33M15 43H5v-9M30 17a6 6 0 1 1-12 0 6 6 0 1 1 12 0M13 35q0-9 11-9t11 9z"/></svg><strong>카메라</strong><span>프레임마다 인원 탐지</span></li>
           <li><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11c0-9 34-9 34 0v26c0 9-34 9-34 0z M7 11c0 9 34 9 34 0M7 24c0 9 34 9 34 0"/></svg><strong>SQLite</strong><span>5초마다 시각과 인원 저장</span></li>

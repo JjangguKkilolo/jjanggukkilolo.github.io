@@ -277,7 +277,13 @@ dialog:has(img[src*="cnn-ok"]) img { width: min(90vw, 700px); }
 .app-shot { max-width: 492px; margin-inline: auto; }
 .source-table { max-width: 420px; margin-inline: auto; }
 .supplement figure { margin-top: 12px; margin-bottom: 0; }
-.wind-plot { max-width: 630px; }
+.power-plots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.power-plots .photo > span { top: 4px; right: 2px; bottom: auto; width: 27px; height: 27px; }
+.power-plots .photo svg { width: 15px; height: 15px; }
+.query-route span { word-break: keep-all; }
+@media (max-width: 720px) {
+  .power-plots { grid-template-columns: minmax(0, 1fr); gap: 24px; max-width: 470px; margin-inline: auto; }
+}
 .article .wind-bars { max-width: 620px; }
 .supplement .table { margin-top: 6px; }
 

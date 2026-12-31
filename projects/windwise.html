@@ -14,9 +14,9 @@
 <meta property="og:description" content="한국동서발전 공모전에서 팀의 LSTM 예측 오차를 22%에서 18%로 줄였습니다. 이후 개인 실험에서 PCA를 적용한 LSTM의 NMAE는 14%였습니다.">
 <link rel="icon" href="../assets/sj-mark.svg" type="image/svg+xml">
 
-<link rel="stylesheet" href="../assets/site.css?v=47cb32fb7e">
+<link rel="stylesheet" href="../assets/site.css?v=c0b798311d">
 <link rel="stylesheet" href="../assets/wind-chart.css?v=b38632d78f">
-<link rel="stylesheet" href="../assets/case.css?v=f8e5c7ea35">
+<link rel="stylesheet" href="../assets/case.css?v=c466372db5">
 <script defer src="../assets/site.js?v=b076e332c4"></script>
 </head>
 <body class="case-page" id="top">
@@ -74,13 +74,19 @@
     <section id="charts">
       <h2><span class="section-no">02</span>날씨가 비슷한 시점 찾기</h2>
       <p>기온과 습도가 비슷해도 풍속이 다르면 발전량이 달라집니다. 팀원은 예보와 과거 기록을 비교할 때 풍속 차이에 가장 큰 가중치를 뒀습니다.</p>
-      <figure class="wind-plot"><a class="photo" href="../assets/wind-speed.png" aria-label="영광 WTG35의 풍속별 실제 발전량과 예측값 확대"><img src="../assets/wind-speed.png" width="859" height="547" loading="lazy" alt="영광 WTG35의 풍속별 실제 발전량과 예측값"><span><svg class="ic i-expand" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a><figcaption>영광 WTG35 발전기의 풍속과 발전량을 그린 실험 그래프입니다. 파란 점은 실제 발전량, 빨간 점은 예측값입니다.</figcaption></figure>
       <figure class="route-figure"><ol class="route" aria-label="예보와 과거 기록을 비교한 순서">
           <li><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h22a6 6 0 1 0-6-6M4 24h33a6 6 0 1 0-5-9M4 30h24a6 6 0 1 1-6 6"/></svg><strong>날씨 예보</strong><span>기상 변수 8개</span></li>
-          <li><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h9m8 0h23M4 24h25m8 0h7M4 37h13m8 0h19 M21 11a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M37 24a4 4 0 1 1-8 0 4 4 0 1 1 8 0M25 37a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg><strong>단위 맞추기</strong><span>0~1로 변환 · 풍속 ×100</span></li>
+          <li><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h9m8 0h23M4 24h25m8 0h7M4 37h13m8 0h19 M21 11a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M37 24a4 4 0 1 1-8 0 4 4 0 1 1 8 0M25 37a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg><strong>변수 값 조정</strong><span>0~1로 변환 · 풍속 ×100</span></li>
           <li><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M34 20a14 14 0 1 1-28 0 14 14 0 1 1 28 0zM30 30l13 13M13 18h14M13 23h10"/></svg><strong>같은 발전기 검색</strong><span>과거 날씨와 거리 비교</span></li>
           <li><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v37h38 M12 31l10-12 8 6 12-17M34 8h8v8"/></svg><strong>발전량 예측</strong><span>가장 가까운 시점의 값</span></li>
         </ol><figcaption>같은 발전기에서 관측한 값과 예보 사이의 유클리드 거리를 계산했습니다. 거리가 가장 짧은 시점의 실제 발전량을 예측값으로 썼습니다.</figcaption></figure>
+      <figure class="wind-comparison">
+        <div class="power-plots">
+          <a class="photo" href="../assets/wind-actual-2022.png" aria-label="영광 WTG35의 2022년 실측 풍속별 실제 발전량 확대"><img src="../assets/wind-actual-2022.png" width="1152" height="816" loading="lazy" alt="영광 WTG35의 2022년 실측 풍속별 실제 발전량"><span><svg class="ic i-expand" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a>
+          <a class="photo" href="../assets/wind-nearest-2022.png" aria-label="같은 발전기의 실측 풍속별 기준 모델 예측값 확대"><img src="../assets/wind-nearest-2022.png" width="1152" height="816" loading="lazy" alt="같은 발전기의 실측 풍속별 기준 모델 예측값"><span><svg class="ic i-expand" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a>
+        </div>
+        <figcaption>공모전에 제출한 기준 모델로 영광 WTG35의 2022년 발전량을 다시 예측했습니다. 예측한 8,683시간 중 실측 풍속이 기록된 8,649시간을 비교했습니다. 풍속이 초속 5m 미만인 구간에서 예측값이 실제 발전량보다 넓게 흩어졌습니다.</figcaption>
+      </figure>
       <details class="supplement">
         <summary>영광 지역의 RandomForest 실험 결과</summary>
         <p>영광 지역 데이터로 랜덤 포레스트를 학습했을 때도 풍속의 중요도가 약 0.48로 가장 높았습니다. 두 번째로 높았던 기온은 약 0.10이었습니다.</p>
