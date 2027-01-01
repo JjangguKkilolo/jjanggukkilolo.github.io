@@ -81,7 +81,7 @@
             <h2><span>03</span> LSTM tuning</h2>
             <h3>When longer training increased the error</h3>
             <p>Training a larger LSTM for longer sometimes made forecasts worse. I suspected overfitting, so I added dropout and stopped training when validation error stopped falling.</p>
-            <p>I used random search and Bayesian optimization to compare training settings. Our LSTM’s normalized mean absolute error (NMAE) fell from 22% to 18%.</p>
+            <p>I used random search and Bayesian optimization to compare training settings. Our LSTM’s normalized mean absolute error (NMAE) fell from 22% to 18%. On the 2022 Gyeongju data, the LSTM we submitted had an NMAE of 17.53%.</p>
             <div class="compare">
             <strong>Team LSTM error (NMAE)</strong>
             <div>
@@ -98,7 +98,7 @@
             <h2><span>04</span> Follow-up</h2>
             <h3>Revisiting the competition data</h3>
             <p>While studying for the Big Data Analysis Engineer exam, I learned about principal component analysis (PCA). I wanted to see if I could reduce the error further, so I applied PCA to the weather data on my own.</p>
-            <p>I retrained the LSTM on the principal components. Using the same evaluation period and formula as in the competition, I measured an NMAE of 14%.</p>
+            <p>I encoded wind direction as sine and cosine and used PCA to reduce the weather inputs to three components. I trained the LSTM on 2020 data with five different random seeds. The mean validation NMAE for Gyeongju in 2021 was 14.36%.</p>
           </section>
         </article>
       </div>

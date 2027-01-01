@@ -5,14 +5,14 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>WindWise | 풍력발전량 예측 | 조승진</title>
-<meta content="한국동서발전 공모전에 검증으로 고른 LSTM을 제출했습니다. 2022년 자료로 다시 평가한 NMAE는 경주 17.53%, 영광 8.83%였습니다. 공모전 후 개인 실험에서 경주 NMAE를 14%까지 낮췄습니다." name="description"/>
+<meta content="한국동서발전 공모전에 제출한 LSTM을 2022년 자료로 다시 평가했습니다. 경주의 예측 오차는 17.53%였고 영광은 8.83%였습니다. 공모전 이후 개인 실험에서 경주의 2021년 검증 오차는 평균 14.36%였습니다." name="description"/>
 <meta content="#a6d6f0" name="theme-color"/>
 <link href="https://jjanggukkilolo.github.io/projects/windwise.html" rel="canonical"/>
 <meta content="ko_KR" property="og:locale"/>
 <meta content="article" property="og:type"/>
 <meta content="WindWise | 풍력발전량 예측 | 조승진" property="og:title"/>
 <meta content="https://jjanggukkilolo.github.io/projects/windwise.html" property="og:url"/>
-<meta content="한국동서발전 공모전에 검증으로 고른 LSTM을 제출했습니다. 2022년 자료로 다시 평가한 NMAE는 경주 17.53%, 영광 8.83%였습니다. 공모전 후 개인 실험에서 경주 NMAE를 14%까지 낮췄습니다." property="og:description"/>
+<meta content="한국동서발전 공모전에 제출한 LSTM을 2022년 자료로 다시 평가했습니다. 경주의 예측 오차는 17.53%였고 영광은 8.83%였습니다. 공모전 이후 개인 실험에서 경주의 2021년 검증 오차는 평균 14.36%였습니다." property="og:description"/>
 <link href="../assets/sj-mark.svg" rel="icon" type="image/svg+xml"/>
 <link href="../assets/site.css?v=c0b798311d" rel="stylesheet"/>
 <link href="../assets/wind-chart.css?v=b3f970c450" rel="stylesheet"/>
@@ -37,10 +37,10 @@
 <div class="case-label"><span>CASE 03</span><span>WindWise <i>/</i> 풍력발전량 예측</span></div>
 <h1>기상 예보를 이용한 풍력발전량 예측</h1>
 <p class="standfirst">한국동서발전 공모전에서 경주와 영광 풍력단지의 발전량을 예측했습니다.<br/>팀장으로 예측 모델을 비교하고 LSTM의 학습 조건을 조정했습니다. 공모전에는 검증으로 고른 LSTM을 제출했습니다.</p>
-<dl class="stats">
-<div><dt>경주 LSTM 재평가(NMAE)</dt><dd>17.53%</dd></div>
-<div><dt>영광 LSTM 재평가(NMAE)</dt><dd>8.83%</dd></div>
-<div><dt>경주 NMAE <span class="count">(공모전 후 개인 실험)</span></dt><dd>14%</dd></div>
+<dl class="stats" aria-label="풍력단지별 예측 오차(NMAE)">
+<div><dt>경주 NMAE <span class="count">(2022년 재평가)</span></dt><dd>17.53%</dd></div>
+<div><dt>영광 NMAE <span class="count">(2022년 재평가)</span></dt><dd>8.83%</dd></div>
+<div><dt>경주 개인 실험 <span class="count">(2021년 검증)</span></dt><dd>14.36%</dd></div>
 </dl>
 <div class="meta"><span>2024.09.20 ~ 11.02</span><span>BDA 한국동서발전 공모전</span></div>
 <div class="role"><b>담당</b> 팀장 / 모델 비교와 하이퍼파라미터 튜닝</div>
@@ -59,7 +59,7 @@
 <a href="#search">LSTM 학습을 멈춘 기준</a><a href="#baseline">최근접 이웃과 LSTM 비교</a>
 <a href="#charts">발전기 한 대로 해 본 별도 실험</a>
 
-<a href="#recheck">경주 오차를 14%까지 낮춘 실험</a>
+<a href="#recheck">공모전 후 개인 실험</a>
 <a class="back" href="../index.html#projects">← 전체 사례 보기</a>
 </nav>
 </aside>
@@ -109,16 +109,19 @@
 </section>
 
 <section id="recheck">
-<h2><span class="section-no">04</span>경주 오차를 14%까지 낮춘 실험</h2>
-<p>공모전이 끝나고 빅데이터분석기사 실기를 준비하면서 주성분 분석(PCA)을 배웠습니다. 경주 풍력단지의 기상 자료에서 서로 비슷하게 변하는 변수들을 몇 개의 주성분으로 묶어 LSTM을 다시 학습했습니다.</p>
+<h2><span class="section-no">04</span>공모전 후 개인 실험에서 확인한 경주 검증 오차</h2>
+<p>공모전이 끝나고 빅데이터분석기사 실기를 준비하면서 주성분 분석(PCA)을 배웠습니다. 기상 변수를 몇 개의 주성분으로 줄이면 경주 풍력단지의 발전량을 더 정확히 예측할 수 있을지 궁금했습니다.</p>
+<p>풍향이 359도에서 1도로 바뀌면 실제 차이는 2도입니다. 개인 실험을 재현할 때는 두 방향이 가깝다는 점을 반영하려고 풍향을 사인과 코사인 두 값으로 표현했습니다.</p>
+<p>지상 10m의 풍속과 지표면 거칠기로 터빈 허브 높이인 100m의 풍속을 계산했습니다. 두 높이의 풍속에 풍향과 기온 등을 더한 뒤 PCA로 주성분 세 개를 추렸습니다. 2020년 자료로 LSTM을 학습하고 2021년 경주 풍력단지의 발전량을 예측했습니다.</p>
 <figure class="route-figure"><ol aria-label="공모전 이후 개인 실험" class="route">
-<li><svg aria-hidden="true" fill="none" height="42" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 48 48" width="42"><path d="M7 11c0-9 34-9 34 0v26c0 9-34 9-34 0z M7 11c0 9 34 9 34 0M7 24c0 9 34 9 34 0"></path></svg><strong>기상 데이터</strong><span>공모전에 쓴 자료</span></li>
-<li><svg aria-hidden="true" fill="none" height="42" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 48 48" width="42"><path d="M3 14 24 4l21 10-21 10z M3 23l21 10 21-10M3 32l21 11 21-11"></path></svg><strong>주성분 분석</strong><span>변수를 주성분으로 축소</span></li>
-<li><svg aria-hidden="true" fill="none" height="42" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 48 48" width="42"><path d="M6 5v37h38 M12 31l10-12 8 6 12-17M34 8h8v8"></path></svg><strong>LSTM 재학습</strong><span>동일 구간에서 평가</span></li>
+<li><svg aria-hidden="true" fill="none" height="42" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 48 48" width="42"><path d="M7 11c0-9 34-9 34 0v26c0 9-34 9-34 0z M7 11c0 9 34 9 34 0M7 24c0 9 34 9 34 0"></path></svg><strong>경주 기상 자료</strong><span>풍향을 두 값으로 변환</span></li>
+<li><svg aria-hidden="true" fill="none" height="42" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 48 48" width="42"><path d="M3 14 24 4l21 10-21 10z M3 23l21 10 21-10M3 32l21 11 21-11"></path></svg><strong>주성분 분석</strong><span>입력 7개를 주성분 3개로</span></li>
+<li><svg aria-hidden="true" fill="none" height="42" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 48 48" width="42"><path d="M6 5v37h38 M12 31l10-12 8 6 12-17M34 8h8v8"></path></svg><strong>LSTM 재학습</strong><span>초기값을 바꿔 5회 학습</span></li>
 </ol></figure>
-<p>공모전 때와 같은 자료, 평가 구간, 계산식을 썼습니다. 이 개인 실험에서 <b>경주 풍력단지의 예측 오차(NMAE)를 14%까지 낮췄습니다.</b></p>
-<h3>입력 변수만 바꾼 후속 실험</h3>
-<p>그 뒤 경주와 영광에서 기상 변수를 줄인 효과를 따로 확인했습니다. 단지별로 학습 조건을 고정하고 기상 변수 여섯 개를 그대로 쓸 때와 주성분 네 개 또는 세 개로 줄일 때를 비교했습니다.</p>
+<p>초기값을 바꿔 다섯 번 학습한 결과 <b>2021년 경주 검증 오차(NMAE)는 평균 14.36%</b>였습니다.</p>
+<p class="caption">2021년 검증에는 8,739시간을 썼습니다. 같은 모델의 2022년 시험 오차는 8,503시간 기준 평균 16.89%였습니다.</p>
+<h3>경주와 영광에서 주성분 수를 바꿔 본 결과</h3>
+<p>두 단지에서는 풍향과 100m 풍속을 제외한 기상 변수 여섯 개로 별도 실험을 했습니다. 학습 조건을 고정하고 변수를 그대로 쓴 경우와 주성분 네 개 또는 세 개로 줄인 경우를 비교했습니다.</p>
 <p id="regional-test">2020년 자료로 학습하고 2021년 자료로 검증했습니다. 2022년에는 직전 20시간의 기상 자료로 한 시간 뒤의 발전량을 예측했습니다.</p>
 <div class="table ev-table numeric"><table aria-describedby="regional-test" aria-label="2022년 풍력단지별 PCA 조건에 따른 LSTM 시험 오차"><thead><tr><th scope="col">LSTM 입력</th><th scope="col">경주</th><th scope="col">영광</th></tr></thead><tbody><tr><th scope="row">기상 변수 6개</th><td><b>17.33%</b></td><td>8.83%</td></tr><tr><th scope="row">주성분 4개<small>분산 95% 이상 유지</small></th><td>17.55%</td><td>8.25%</td></tr><tr><th scope="row">주성분 3개</th><td>17.99%</td><td><b>7.23%</b></td></tr></tbody></table></div><p class="caption">단지별로 2022년의 같은 8,503시간을 비교한 NMAE입니다.</p><p class="result">영광에서는 주성분 세 개로 줄이자 오차가 8.83%에서 7.23%로 낮아졌습니다. 경주는 반대로 17.33%에서 17.99%로 높아졌습니다.</p><p>2021년 검증에서는 두 곳 모두 여섯 변수를 그대로 썼을 때 오차가 가장 작았습니다. 변수를 줄인 효과는 발전단지와 예측한 해에 따라 달랐습니다.</p>
 </section>
