@@ -38,14 +38,14 @@
 <div class="wrap case-start" id="main">
 <div class="case-label"><span>CASE 04</span><span>규비 <i>/</i> 복리후생 증빙 검수</span><a aria-label="포트폴리오 PDF에서 이 프로젝트 보기" class="case-pdf" href="../portfolio.pdf#page=4" rel="noopener" target="_blank" title="포트폴리오 PDF">PDF <span aria-hidden="true">↗</span></a></div>
 <h1>학기와 항목까지 구분하는 학자금 증빙 OCR</h1>
-<p class="standfirst">한 납입증명서에 수업료 372만 원이 두 번 나왔습니다.<br/>두 금액이 어느 학기에 속하는지 알아야 장학금을 뺀 뒤 실제로 낸 돈을 계산할 수 있었습니다.</p>
+<p class="standfirst">학자금 신청이 몰리는 시기에도 인사 담당자는 납입증명서와 사내 규정을 한 건씩 대조해야 했습니다.<br/>수업료가 두 학기 모두 372만 원이라도 장학금은 다를 수 있습니다. 저는 금액을 학기와 항목별로 구분해 읽는 OCR을 개발했습니다.</p>
 <dl class="stats">
 <div><dt>OCR 표 / 학기 포함 <span class="count">(177 / 219)</span></dt><dd>80.8%</dd></div>
 <div><dt>규정 검수 / 학기 포함 <span class="count">(148 / 219)</span></dt><dd>67.6%</dd></div>
 <div><dt>규정 검수 / 항목명과 금액 <span class="count">(196 / 239)</span></dt><dd>82.0%</dd></div>
 </dl>
 <p class="bench">팀에서 가상 납입증명서 100건을 대조했습니다. 0원과 합계를 뺀 239개 항목 중 학기가 적힌 항목은 219개였습니다.</p>
-<div class="meta"><span>2026.11 ~ 2026.12</span><span>SKALA 4기 최종 팀 프로젝트</span></div>
+<div class="meta"><span>2026.11 ~ 2026.12</span><span>SK AX · SKALA 4기 최종 과제</span></div>
 <div class="role"><b>담당</b> 6인 팀 / 증빙 OCR 개발 / 개인정보 마스킹 / 규정&nbsp;검사&nbsp;연동</div>
 <ul class="tags"><li>Python</li><li>PaddleOCR-VL</li><li>PP-OCRv5</li></ul>
 </div>
@@ -69,8 +69,8 @@
 <article aria-label="규비 개발 과정" class="article">
 <section id="context">
 <h2><span class="section-no">01</span>금액마다 위치를 남긴 이유</h2>
-<p>규비는 직원이 낸 복리후생 증빙을 사내 규정과 대조하는 서비스입니다. 저는 증빙을 읽는 OCR 모듈을 개발하고 판독 결과를 규정 검사에 연결했습니다.</p>
-<p>두 학기 수업료가 모두 372만 원인 납입증명서가 있었습니다. 장학금은 학기마다 달라서 금액만 넘기면 어느 쪽에서 얼마를 빼야 할지 알 수 없었습니다. 그래서 금액마다 학기와 항목명을 붙이고 각각 표의 어느 칸에서 읽었는지도 남겼습니다.</p>
+<p>현업 담당자에게 멘토링을 받으며 학자금 신청 한 건을 검토하는 과정을 살펴봤습니다. 학교마다 같은 항목을 다르게 표기해 인사 담당자끼리 어떤 항목인지 확인하는 일도 있었습니다.</p>
+<p>수업료 372만 원이라는 정보만으로는 어느 학기 장학금을 빼야 할지 알 수 없습니다. 저는 규정 검사에 금액을 넘길 때 학기와 항목명도 붙이고 표에서 각각 어느 칸을 읽었는지 남겼습니다.</p>
 <figure class="screen"><a aria-label="규비에서 조건별 판정과 등록금 납입 확인서를 대조하는 화면 확대" class="photo" href="../assets/gyubee-review.png"><img alt="규비에서 조건별 판정과 등록금 납입 확인서를 대조하는 화면" height="900" loading="lazy" src="../assets/gyubee-review.png" width="1440"/><span><svg aria-hidden="true" class="ic i-expand" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="17"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"></path></svg></span></a><figcaption>가상 증빙을 사용한 검수 화면입니다. 학교 이름을 공식 목록에서 확인하지 못하면 담당자가 오른쪽 원본과 대조할 수 있도록 표시합니다.</figcaption></figure>
 </section>
 <section id="ocr">

@@ -41,7 +41,42 @@ h3 { font-size: clamp(20px, 2.2vw, 28px); }
 .eyebrow { font-size: 14px; font-weight: 600; margin-bottom: 12px; }
 h1 span { display: block; }
 h1::after { content: ""; display: block; width: 96px; height: 4px; background: var(--blue); }
-.lead { color: var(--dim); max-width: 688px; margin-top: 32px; font-size: clamp(16.8px, 2vw, 20px); }
+.lead {
+  max-width: 752px;
+  margin-top: 28px;
+  color: var(--dim);
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.58;
+}
+.lead > div {
+  display: grid;
+  grid-template-columns: 7.3em minmax(0, 1fr);
+  column-gap: .95em;
+  align-items: baseline;
+}
+.lead > div + div { margin-top: 16px; }
+.lead dt a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .32em;
+  color: #95cbff;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.lead dt a span { font-size: .8em; font-weight: 500; }
+.lead dt a:hover, .lead dt a:focus-visible { color: #fff; text-decoration: underline; text-underline-offset: .22em; }
+.lead dt { font-size: .96em; }
+.lead dd { font-size: 1em; font-weight: 400; text-wrap: balance; }
+@media print { .lead dt a { color: var(--blue); } }
+@media (max-width: 650px) {
+  .lead > div { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .lead > div + div { margin-top: 16px; }
+}
+@media (min-width: 881px) and (max-height: 840px) {
+  .hero-in { padding-block: clamp(36px, 5.5vh, 52px); }
+  .hero h1 { font-size: clamp(58px, min(7vw, 11.25vh), 94px); }
+  .hero .actions { margin-top: 24px; }
+}
 .actions { margin-top: 32px; gap: 12px; flex-wrap: wrap; }
 .btn {
   display: inline-flex;

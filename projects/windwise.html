@@ -39,7 +39,7 @@
 <div class="wrap case-start" id="main">
 <div class="case-label"><span>CASE 03</span><span>WindWise <i>/</i> 풍력발전량 예측</span><a aria-label="포트폴리오 PDF에서 이 프로젝트 보기" class="case-pdf" href="../portfolio.pdf#page=3" rel="noopener" target="_blank" title="포트폴리오 PDF">PDF <span aria-hidden="true">↗</span></a></div>
 <h1>기상 예보를 이용한 풍력발전량 예측</h1>
-<p class="standfirst">한국동서발전 공모전에서 경주와 영광 풍력단지의 발전량을 예측했습니다.<br/>팀원이 기상 자료를 전처리하고 저는 모델별 예측 오차를 비교했습니다. 두 단지에서 모두 검증 오차가 가장 작았던 LSTM을 제출했습니다.</p>
+<p class="standfirst">한국동서발전 공모전에서 경주와 영광 풍력단지의 한 시간 뒤 발전량을 예측했습니다.<br/>바람이 강해지는지 잦아드는지도 예측에 반영하려고 시간에 따른 풍속 변화를 살폈습니다. 두 단지에서 모두 검증 오차가 가장 작았던 LSTM을 제출했습니다.</p>
 <dl class="stats" aria-label="풍력단지별 예측 오차(NMAE)">
 <div><dt>경주 NMAE <span class="count">(2022년 재현 평가)</span></dt><dd>17.53%</dd></div>
 <div><dt>영광 NMAE <span class="count">(2022년 재현 평가)</span></dt><dd>8.83%</dd></div>
@@ -69,7 +69,7 @@
 <article aria-label="WindWise 개발 과정" class="article">
 <section id="search">
 <h2><span class="section-no">01</span>LSTM 학습을 멈춘 기준</h2>
-<p>풍속이 초속 5m라는 예보 한 건만 보면 바람이 강해지는 중인지 약해지는 중인지 모릅니다. 그전까지 풍속이 어떻게 변했는지도 예측에 쓰려고 시간 순서대로 기상 자료를 LSTM에 넣었습니다.</p>
+<p>풍속이 초속 5m라는 예보 한 건만 보면 바람이 강해지는 중인지 약해지는 중인지 모릅니다. 팀원이 전처리한 기상 자료를 LSTM에 한 시간씩 순서대로 넣고 다른 모델과 오차를 비교했습니다.</p>
 <p>LSTM의 층을 더 쌓고 학습 횟수를 늘리자 검증 오차가 오히려 커질 때가 있었습니다. 과적합을 줄이려고 두 가지 방법을 썼습니다.</p><ul class="points"><li>학습 중 일부 뉴런을 무작위로 끄는 드롭아웃을 적용하고 그 비율을 조정했습니다.</li>
 <li>검증 오차가 더 줄지 않으면 남은 학습 횟수와 관계없이 멈췄습니다.</li></ul>
 <p>랜덤 서치와 베이지안 최적화로 찾은 설정을 기존 설정과 비교했습니다. 경주와 영광에서 각각 검증 오차가 가장 작은 설정을 골랐습니다.</p>

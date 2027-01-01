@@ -16,7 +16,7 @@
 <link href="assets/sj-mark.svg" rel="icon" type="image/svg+xml"/>
 <link href="assets/site.css?v=39b01a74f6" rel="stylesheet"/>
 <link href="assets/wind-chart.css?v=b3f970c450" rel="stylesheet"/>
-<link href="assets/home.css?v=9ec6513f62" rel="stylesheet"/>
+<link href="assets/home.css?v=6a1c3a6702" rel="stylesheet"/>
 <script defer="" src="assets/site.js?v=03c988522f"></script>
 </head>
 <body class="home" id="top">
@@ -41,7 +41,16 @@
 <div class="intro">
 <p class="eyebrow">컴퓨터 비전과 AI 서비스 개발</p>
 <h1 id="headline"><span>안녕하세요.</span> <span>AI 개발자</span> <span>조승진입니다.</span></h1>
-<p class="lead" style="text-wrap: balance">자동차 부품 검사에서 놓치기 쉬운 융착 불량을 사진으로 가려내는 CNN을 만들었습니다.<span style="display: block">구매팀은 NegoPilot에서 업체별 견적 단가와 납기 준수율을 한눈에 비교합니다.</span>저는 Spring 백엔드를 맡아 협력사 검색부터 제안서 발송까지 개발했습니다.</p>
+<dl class="lead" aria-label="대표 프로젝트">
+<div>
+<dt><a href="projects/cnn.html">부품 검사 CNN <span aria-hidden="true">↗</span></a></dt>
+<dd>자동차 부품 검사에서 놓치기 쉬운 융착 불량을 사진으로 가려내는 모델을 만들었습니다.</dd>
+</div>
+<div>
+<dt><a href="projects/negopilot.html">NegoPilot <span aria-hidden="true">↗</span></a></dt>
+<dd>구매팀이 업체별 견적 단가와 납기 준수율을 한눈에 비교하는 서비스입니다. Spring 백엔드를 맡아 협력사 검색부터 제안서 발송까지 개발했습니다.</dd>
+</div>
+</dl>
 <div class="actions">
 <a class="btn" href="#projects">프로젝트 보기 ↓</a>
 <a aria-haspopup="dialog" class="btn outline" data-contact="" href="#links">이메일 주소 보기</a>
@@ -70,14 +79,15 @@
 <span class="num">01</span><time>2026.07 — 2026.12</time>
 <div><h3>SKALA 4기</h3>
 <strong>SK AX AI 서비스 개발 과정</strong>
-<p>규비에서는 납입증명서의 금액이 어느 학기 수업료인지 구분하는 OCR을 개발했습니다. NegoPilot에서는 Spring에 AI 에이전트를 연결해 협력사 검색부터 제안서 발송까지 맡았습니다.</p>
+<p>최종 과제인 규비에서는 현업 담당자의 멘토링을 받으며 학자금 증빙을 읽는 OCR을 개발했습니다.</p>
+<p>단가 협상 서비스 NegoPilot에서는 Spring 백엔드에 AI 에이전트를 연결했습니다.</p>
 </div>
 </article>
 <article>
 <span class="num">02</span><time>2024년</time>
 <div><h3>경기대학교</h3>
 <strong>캡스톤디자인 · 한국동서발전 공모전</strong>
-<p>사람 수를 세는 YOLOv8n을 경량화하고 학술대회 논문 초안을 썼습니다. 풍력발전량 예측 공모전에서는 팀장으로 참여했습니다.</p>
+<p>휴대전화로 사람 수를 셀 때 영상 처리가 늦어지지 않도록 YOLOv8n을 경량화하고 논문 초안을 썼습니다. 풍력발전량 예측 공모전에서는 팀장으로 모델별 오차를 비교했습니다.</p>
 <ul><li>YOLOv8n의 추론 시간과 탐지 성능 비교</li><li>예측 모델 비교와 LSTM 튜닝</li></ul>
 </div>
 </article>
@@ -85,7 +95,7 @@
 <span class="num">03</span><time>2023.08.01–08.23</time>
 <div><h3>제이오토메이션</h3>
 <strong>경기대학교 SW Bootcamp 산학 프로젝트</strong>
-<p>첫 모델이 양품과 불량을 잘 구분하지 못해 업체에 사진을 더 요청했습니다. 양품 308장과 불량품 292장으로 CNN을 학습했습니다.</p>
+<p>자동차 부품의 융착 상태를 사진으로 판별하는 산학 프로젝트에 참여했습니다. 업체에 사진을 더 요청해 양품 308장과 불량품 292장으로 CNN을 학습했습니다.</p>
 </div>
 </article>
 </div>
@@ -104,7 +114,7 @@
 <div class="card-body">
 <h3>CNN</h3>
 <p class="subtitle">부품 융착 불량 판별</p>
-<p class="summary">업체에서 추가로 보내 준 사진을 포함해 600장으로 학습했습니다. 시험 사진 47장 중 42장을 맞혔습니다. 불량품은 <strong>18장 중 15장</strong>을 찾았고 양품 2장을 불량으로 잘못 분류했습니다.</p>
+<p class="summary">융착부 모양이 비슷한 양품과 불량품을 구분하려고 사진 600장으로 CNN을 학습했습니다. 시험 사진 47장 중 42장을 맞혔습니다. 불량품은 <strong>18장 중 15장</strong>을 찾았고 양품 2장을 불량으로 잘못 분류했습니다.</p>
 <dl>
 <div><dt>기간</dt><dd>2023.08.01 ~ 08.23</dd></div>
 <div><dt>역할</dt><dd>4인 팀 · 사진 전처리와 증강 / CNN 학습과 결과 분석</dd></div>
@@ -118,7 +128,7 @@
 <div class="card-body">
 <h3>NegoPilot</h3>
 <p class="subtitle">구매팀 단가 협상 서비스</p>
-<p class="summary">“부산 협력사 3곳 찾아줘”라고 했더니 같은 회사가 여러 번 나왔습니다. 각 업체가 한 번씩만 나오게 고치고 다음 질문에서 “첫 번째 기업”이라고만 해도 앞선 목록에서 찾도록 했습니다.</p>
+<p class="summary">견적을 비교하려고 부산 협력사 3곳을 찾았는데 같은 회사가 여러 번 나왔습니다. 업체별로 한 줄만 남기고 다음 질문에서 “첫 번째 기업”이라고 해도 그 회사를 찾도록 고쳤습니다.</p>
 <dl>
 <div><dt>기간</dt><dd>2026.10.19 ~ 10.26</dd></div>
 <div><dt>역할</dt><dd>6인 팀 · Spring 백엔드 / 협력사 검색부터 제안서 발송까지</dd></div>
@@ -132,7 +142,7 @@
 <div class="card-body">
 <h3>WindWise</h3>
 <p class="subtitle">풍력발전량 예측</p>
-<p class="summary">한국동서발전 공모전에 제출한 LSTM을 다시 학습했습니다. 2022년 발전량 예측 오차는 경주 17.53%, 영광 8.83%였습니다. <strong class="outcome pair-result"><span>공모전 후 개인 실험에서</span> <span>경주의 2021년 검증 오차는</span> <span>5회 평균 14.36%였습니다.</span></strong></p>
+<p class="summary">한 시점의 풍속만으로는 바람이 강해지는지 알기 어려워 시간에 따른 변화를 함께 봤습니다. 제출한 LSTM을 다시 학습해 2022년 발전량을 예측한 오차는 경주 17.53%, 영광 8.83%였습니다. <strong class="outcome pair-result"><span>공모전 후 개인 실험에서</span> <span>경주의 2021년 검증 오차는</span> <span>5회 평균 14.36%였습니다.</span></strong></p>
 <dl>
 <div><dt>기간</dt><dd>2024.09.20 ~ 11.02</dd></div>
 <div><dt>역할</dt><dd>2인 팀 · 팀장 / 예측 모델 비교와 LSTM 튜닝</dd></div>
@@ -146,7 +156,7 @@
 <div class="card-body">
 <h3>규비</h3>
 <p class="subtitle">복리후생 증빙 검수</p>
-<p class="summary">두 학기 수업료가 모두 372만 원이었습니다. 학기별로 다른 장학금을 제대로 빼기 위해 금액이 적힌 행과 열에서 학기와 항목을 찾았습니다. 팀에서 가상 증명서 100건을 대조했습니다. <strong class="outcome">OCR 표에서 학기와 항목명까지 맞은 금액 177 / 219개</strong></p>
+<p class="summary">두 학기 수업료가 똑같이 372만 원이어도 장학금은 달랐습니다. 인사 담당자가 어느 학기에 낸 돈인지 바로 확인할 수 있게 금액에 학기와 항목명을 붙였습니다. 팀에서 가상 증명서 100건을 대조했습니다. <strong class="outcome">OCR 표에서 학기와 항목명까지 맞은 금액 177 / 219개</strong></p>
 <dl>
 <div><dt>기간</dt><dd>2026.11 ~ 2026.12</dd></div>
 <div><dt>역할</dt><dd>6인 팀 · 증빙 OCR 개발 / 개인정보 마스킹 / 규정&nbsp;검사&nbsp;연동</dd></div>
@@ -160,7 +170,7 @@
 <div class="card-body">
 <h3>YOLOv8n</h3>
 <p class="subtitle">사람 수를 세는 모델 경량화</p>
-<p class="summary">INT8 모델에 10% 가지치기를 더하니 추론 시간은 줄었지만 사람을 탐지하는 성능도 떨어졌습니다. 팀은 기본 모델과 탐지 성능이 같았던 5% 가지치기 모델을 앱에 썼습니다. <strong class="outcome pair-result"><span>추론 시간 151.7ms → 62.6ms</span> <span class="separate">/ </span><span>mAP50-95 0.448 → 0.315</span></strong></p>
+<p class="summary">휴대전화에서 사람 수를 실시간으로 세려면 영상 처리 시간을 줄여야 했습니다. INT8에 10% 가지치기를 더하니 빨라졌지만 탐지 성능도 낮아졌습니다. 팀은 기본 모델과 탐지 성능이 같았던 5% 가지치기 모델을 썼습니다. <strong class="outcome pair-result"><span>추론 시간 151.7ms → 62.6ms</span> <span class="separate">/ </span><span>mAP50-95 0.448 → 0.315</span></strong></p>
 <dl>
 <div><dt>기간</dt><dd>2024년 1학기</dd></div>
 <div><dt>역할</dt><dd>6인 팀 · INT8 양자화 실험 / 논문 초안 작성</dd></div>
@@ -177,27 +187,27 @@
 <div>
 <details>
 <summary><span class="num">06</span><strong>지수 상승 확률 예측</strong><span class="duty">검증 구간 설계</span></summary>
-<div class="archive-note"><time>2026.10</time><p>변수를 추가하자 교차검증 AUC가 0.590에서 0.634로 올랐습니다. 학습에서 빼 둔 마지막 150일 동안은 변수를 추가해도 예측이 나아지지 않았습니다.</p></div>
+<div class="archive-note"><time>2026.10</time><p>짧은 평가 기간에 우연히 점수가 오른 건지 확인하려고 기간을 나눠 검증했습니다. 변수를 추가하자 교차검증 AUC가 0.590에서 0.634로 올랐지만 따로 남겨 둔 마지막 150일에는 효과가 없었습니다.</p></div>
 </details>
 <details id="langchain">
 <summary><span class="num">07</span><strong>고객 도입 문의 검토</strong><span class="duty">LangChain 개인 과제</span></summary>
-<div class="archive-note"><time>2026.09</time><p>고객의 도입 조건을 제품 사양과 대조해 견적과 회신 초안을 만들었습니다. 인증 정보가 빠졌으면 ‘확인 필요’, 요청한 지역에 데이터를 저장할 수 없으면 ‘지원 불가’로 표시했습니다.</p></div>
+<div class="archive-note"><time>2026.09</time><p>제품 소개서에 인증 정보가 빠졌다고 해서 인증이 없다고 답할 수는 없습니다. 이때는 ‘확인 필요’로, 고객이 요청한 지역에 데이터를 저장할 수 없을 때는 ‘지원 불가’로 구분해 견적과 회신 초안을 만들었습니다.</p></div>
 </details>
 <details>
 <summary><span class="num">08</span><strong>로북</strong><span class="duty">서비스 기획과 발표</span></summary>
-<div class="archive-note"><time>2026.09</time><p>게임 공략에서 봤던 팁 하나를 다시 찾느라 영상과 게시글을 여럿 열곤 했습니다. 팁과 원문 링크를 한곳에 모으는 서비스를 기획했습니다. 회원이 글을 올리고 운영자가 출처를 확인해 공개하는 과정을 Figma로 시연했습니다.</p><a class="outside" href="https://github.com/JjangguKkilolo/robuk-mini-project" rel="noopener noreferrer" target="_blank">GitHub에서 보기<svg aria-hidden="true" class="ic i-out" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="15"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
+<div class="archive-note"><time>2026.09</time><p>게임 공략에서 본 팁 하나를 다시 찾을 때마다 영상과 게시글을 여럿 열어야 했습니다. 팁과 원문 링크를 한곳에 모으는 서비스를 기획하고 회원이 팁을 올리면 운영자가 출처를 확인해 공개하는 과정을 Figma로 시연했습니다.</p><a class="outside" href="https://github.com/JjangguKkilolo/robuk-mini-project" rel="noopener noreferrer" target="_blank">GitHub에서 보기<svg aria-hidden="true" class="ic i-out" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="15"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
 </details>
 <details>
 <summary><span class="num">09</span><strong>PlanPick</strong><span class="duty">고객 화면과 API 연결</span></summary>
-<div class="archive-note"><time>2026.09</time><p>대리점 직원이 고객의 가입 이력과 추천 요금제를 한 화면에서 보도록 API를 연결했습니다. 요금제 이름이 비거나 가격에 NaN이 뜰 때가 있어, 필요한 값이 모두 도착한 뒤에 카드를 띄우도록 고쳤습니다.</p></div>
+<div class="archive-note"><time>2026.09</time><p>대리점 직원이 상담 중에 고객의 가입 이력과 추천 요금제를 한 화면에서 비교할 수 있게 API를 연결했습니다. 요금제 이름이 빠지거나 가격에 NaN이 뜨던 문제는 필요한 값이 모두 도착한 뒤 카드를 띄워 해결했습니다.</p></div>
 </details>
 <details>
 <summary><span class="num">10</span><strong>로아 성장 코치</strong><span class="duty">평가 기준 설계</span></summary>
-<div class="archive-note"><time>2026.08 ~ 09</time><p>협동 콘텐츠에 참여할 수 있는지는 Java에서 판정하고 그 이유는 AI가 설명하게 했습니다. AI의 답변이 늦어져도 사용자는 참여 가능 여부부터 확인할 수 있습니다.</p><a class="outside" href="https://github.com/JjangguKkilolo/lostark-growth-coach" rel="noopener noreferrer" target="_blank">GitHub에서 보기<svg aria-hidden="true" class="ic i-out" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="15"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
+<div class="archive-note"><time>2026.08 ~ 09</time><p>AI가 답할 때까지 기다리지 않고 내 캐릭터가 협동 콘텐츠에 참여할 수 있는지 확인하고 싶었습니다. 참여 조건은 Java에서 먼저 판정하고 AI는 그 이유를 설명하게 했습니다.</p><a class="outside" href="https://github.com/JjangguKkilolo/lostark-growth-coach" rel="noopener noreferrer" target="_blank">GitHub에서 보기<svg aria-hidden="true" class="ic i-out" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="15"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
 </details>
 <details>
 <summary><span class="num">11</span><strong>mymelody</strong><span class="duty">앱 기획과 동작 확인</span></summary>
-<div class="archive-note"><time>2026</time><p>음대 실기를 준비하는 친구의 피아노 연습 시간을 MIDI로 기록하는 앱을 기획했습니다. 악보를 보느라 손을 잠깐 뗄 때마다 기록이 끊겨서 30분 이상 쉬어야 새 연습으로 구분하도록 했습니다.</p><a class="outside" href="https://github.com/JjangguKkilolo/mymelody" rel="noopener noreferrer" target="_blank">GitHub에서 보기<svg aria-hidden="true" class="ic i-out" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="15"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
+<div class="archive-note"><time>2026</time><p>음대 실기를 준비하는 친구를 위해 피아노 연습 시간을 MIDI로 기록하는 앱을 기획했습니다. 악보를 보느라 손을 잠깐 뗄 때마다 기록이 끊겨서 30분 이상 쉬어야 새 연습으로 구분하도록 요청했습니다.</p><a class="outside" href="https://github.com/JjangguKkilolo/mymelody" rel="noopener noreferrer" target="_blank">GitHub에서 보기<svg aria-hidden="true" class="ic i-out" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="15"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
 </details>
 </div>
 </div>
