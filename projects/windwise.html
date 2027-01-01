@@ -5,18 +5,18 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>WindWise | 풍력발전량 예측 | 조승진</title>
-<meta content="한국동서발전 공모전에 제출한 LSTM을 다시 학습했습니다. 2022년 발전량 예측 오차는 경주 17.53%, 영광 8.83%였습니다. 공모전 후 개인 실험에서 경주의 2021년 검증 오차는 5회 평균 14.36%였습니다." name="description"/>
+<meta content="공모전에 제출한 LSTM으로 한 시간 뒤 발전량을 예측했습니다. 예측 오차는 경주 17.53%, 영광 8.83%였습니다. 공모전 후 경주 자료로 진행한 개인 실험에서 검증 오차는 5회 평균 14.36%였습니다." name="description"/>
 <meta content="#0f172a" name="theme-color"/>
 <link href="https://jjanggukkilolo.github.io/projects/windwise.html" rel="canonical"/>
 <meta content="ko_KR" property="og:locale"/>
 <meta content="article" property="og:type"/>
 <meta content="WindWise | 풍력발전량 예측 | 조승진" property="og:title"/>
 <meta content="https://jjanggukkilolo.github.io/projects/windwise.html" property="og:url"/>
-<meta content="한국동서발전 공모전에 제출한 LSTM을 다시 학습했습니다. 2022년 발전량 예측 오차는 경주 17.53%, 영광 8.83%였습니다. 공모전 후 개인 실험에서 경주의 2021년 검증 오차는 5회 평균 14.36%였습니다." property="og:description"/>
+<meta content="공모전에 제출한 LSTM으로 한 시간 뒤 발전량을 예측했습니다. 예측 오차는 경주 17.53%, 영광 8.83%였습니다. 공모전 후 경주 자료로 진행한 개인 실험에서 검증 오차는 5회 평균 14.36%였습니다." property="og:description"/>
 <link href="../assets/sj-mark.svg" rel="icon" type="image/svg+xml"/>
-<link href="../assets/site.css?v=ea3b35c85e" rel="stylesheet"/>
+<link href="../assets/site.css?v=6af083356d" rel="stylesheet"/>
 <link href="../assets/wind-chart.css?v=b3f970c450" rel="stylesheet"/>
-<link href="../assets/case.css?v=b35e6d39b2" rel="stylesheet"/>
+<link href="../assets/case.css?v=b40bb92f63" rel="stylesheet"/>
 <script defer="" src="../assets/site.js?v=03c988522f"></script>
 </head>
 <body class="case-page" id="top">
@@ -38,8 +38,13 @@
 <div class="sky">
 <div class="wrap case-start" id="main">
 <div class="case-label"><span>CASE 03</span><span>WindWise <i>/</i> 풍력발전량 예측</span><a aria-label="포트폴리오 PDF에서 이 프로젝트 보기" class="case-pdf" href="../portfolio.pdf#page=3" rel="noopener" target="_blank" title="포트폴리오 PDF">PDF <span aria-hidden="true">↗</span></a></div>
-<h1>기상 예보를 이용한 풍력발전량 예측</h1>
-<p class="standfirst">한국동서발전 공모전에서 경주와 영광 풍력단지의 한 시간 뒤 발전량을 예측했습니다.<br/>팀원은 기상 자료를 전처리하고 발전기별로 비슷한 예보를 찾는 모델을 만들었습니다. 저는 이 모델을 기준으로 예측 오차를 비교하고 LSTM의 학습 조건을 조정했습니다.</p>
+<div class="case-opening">
+<div class="opening-copy">
+<h1>한 시간 뒤 풍력발전량 예측</h1>
+<p class="standfirst">현재 풍속만으로는 바람이 강해지는지 잦아드는지 알기 어렵습니다. 직전 20시간의 기상 자료로 경주와 영광의 한 시간 뒤 발전량을 예측했습니다.</p>
+</div>
+<figure class="opening-figure opening-results"><div class="farm-results"><b>한 시간 뒤 발전량 예측 오차 <small>(NMAE)</small></b><div class="by-farm"><strong>경주</strong><div class="error-row"><span>최근접 이웃</span><i aria-hidden="true"><em style="width:91.12%"></em></i><b>22.78%</b></div><div class="error-row"><span>제출한 LSTM</span><i aria-hidden="true"><em style="width:70.12%"></em></i><b>17.53%</b></div></div><div class="by-farm"><strong>영광</strong><div class="error-row"><span>최근접 이웃</span><i aria-hidden="true"><em style="width:44.88%"></em></i><b>11.22%</b></div><div class="error-row"><span>제출한 LSTM</span><i aria-hidden="true"><em style="width:35.32%"></em></i><b>8.83%</b></div></div></div><figcaption>막대가 짧을수록 예측한 발전량이 실제 발전량에 가깝습니다.</figcaption></figure>
+</div>
 <dl class="stats" aria-label="풍력단지별 예측 오차(NMAE)">
 <div><dt>경주 NMAE</dt><dd>17.53%</dd></div>
 <div><dt>영광 NMAE</dt><dd>8.83%</dd></div>
@@ -79,10 +84,10 @@
 </ol><figcaption>같은 발전기의 예보끼리 기상 변수 여덟 개를 비교했습니다. 0과 1 사이로 환산한 뒤 풍속에 100을 곱하고 유클리드 거리가 가장 짧은 시각을 찾았습니다.</figcaption></figure>
 <figure class="wind-comparison">
 <div class="power-plots">
-<a aria-label="영광 WTG35의 2022년 실측 풍속별 실제 발전량 확대" class="photo" href="../assets/wind-actual-2022.png"><img alt="영광 WTG35의 2022년 실측 풍속별 실제 발전량" height="816" loading="lazy" src="../assets/wind-actual-2022.png" width="1152"/><span><svg aria-hidden="true" class="ic i-expand" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="17"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"></path></svg></span></a>
+<a aria-label="영광 WTG35의 실측 풍속별 실제 발전량 확대" class="photo" href="../assets/wind-actual-2022.png"><img alt="영광 WTG35의 실측 풍속별 실제 발전량" height="816" loading="lazy" src="../assets/wind-actual-2022.png" width="1152"/><span><svg aria-hidden="true" class="ic i-expand" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="17"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"></path></svg></span></a>
 <a aria-label="영광 WTG35의 실측 풍속별 팀원 모델 예측값 확대" class="photo" href="../assets/wind-nearest-2022.png"><img alt="영광 WTG35의 실측 풍속별 팀원 모델 예측값" height="816" loading="lazy" src="../assets/wind-nearest-2022.png" width="1152"/><span><svg aria-hidden="true" class="ic i-expand" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="17"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"></path></svg></span></a>
 </div>
-<figcaption>영광 35번 발전기(WTG35)의 실제 발전량과 팀원 모델의 예측값을 비교했습니다. 2022년 예측 대상 8,683시간 중 풍속 실측값이 있는 8,649시간을 표시했습니다. 초속 5m 미만에서는 같은 풍속에서도 예측값이 실제 발전량보다 넓게 퍼졌습니다.</figcaption>
+<figcaption>영광 35번 발전기(WTG35)의 실제 발전량과 팀원 모델의 예측값을 비교했습니다. 예측 대상 8,683시간 중 풍속 실측값이 있는 8,649시간을 표시했습니다. 초속 5m 미만에서는 같은 풍속에서도 예측값이 실제 발전량보다 넓게 퍼졌습니다.</figcaption>
 </figure>
 <p>저는 팀원의 모델을 비교 기준으로 삼았습니다. 이보다 오차가 작은 후보를 추린 뒤 학습 조건을 조정했습니다.</p>
 </section>
@@ -90,15 +95,15 @@
 <h2><span class="section-no">02</span>최근접 이웃과 LSTM 비교</h2>
 <p>풍속이 초속 5m라는 예보만으로는 바람이 강해지는지 잦아드는지 알기 어렵습니다. 저는 풍력단지별로 직전 20시간의 기상 자료를 묶어 한 시간 뒤 발전량을 예측했습니다.</p>
 <p>최근접 이웃은 날씨가 가장 비슷했던 20시간을 과거 기록에서 찾아 그다음 한 시간의 발전량을 예측값으로 썼습니다. 최근접 이웃과 랜덤 포레스트에는 기상 변수 여섯 개의 20시간치를 한 줄로 펼쳐 넣고, LSTM에는 한 시간씩 순서대로 넣었습니다.</p>
-<figure class="wind-bars wind-models"><strong>경주 풍력단지 예측 오차 <small>(NMAE)</small></strong><div class="plot-row"><span>최근접 이웃</span><span aria-hidden="true" class="plot-area"><i style="width:91.12%"></i></span><b>22.78%</b></div><div class="plot-row"><span>LSTM</span><span aria-hidden="true" class="plot-area"><i style="width:70.12%"></i></span><b>17.53%</b></div><div aria-hidden="true" class="plot-axis"><span>0%</span><span>5%</span><span>10%</span><span>15%</span><span>20%</span><span>25%</span></div><figcaption>경주에서는 LSTM의 오차가 최근접 이웃보다 5.25%p 작았습니다. NMAE는 평균 절대 오차를 설비 용량으로 나눈 값으로, 작을수록 예측이 정확합니다.</figcaption></figure>
-<h3>2022년 발전량 예측 오차</h3>
-<p id="model-test">2020년 자료로 학습하고 2021년 자료로 학습 조건을 골랐습니다. 2022년에는 단지별로 같은 8,503시간의 발전량을 예측해 실제 발전량과 비교했습니다.</p>
-<div class="table ev-table numeric"><table aria-label="2022년 풍력단지별 발전량 예측 오차(NMAE)" aria-describedby="model-test"><thead><tr><th scope="col">예측 방법</th><th scope="col">경주</th><th scope="col">영광</th></tr></thead><tbody><tr><th scope="row">최근접 이웃 1개</th><td>22.78%</td><td>11.22%</td></tr><tr><th scope="row">랜덤 포레스트</th><td>18.32%</td><td><b>8.36%</b></td></tr><tr><th scope="row">초기 LSTM</th><td>17.82%</td><td>8.37%</td></tr><tr><th scope="row">검증으로 고른 LSTM<small>공모전 제출 모델</small></th><td><b>17.53%</b></td><td>8.83%</td></tr></tbody></table></div>
-<p class="caption">※ 파란색은 각 단지에서 가장 낮은 예측 오차</p>
-<p>2021년 검증 오차를 기준으로 LSTM을 골랐습니다. 이 모델을 다시 학습해 2022년 발전량을 예측했습니다. 예측 오차(NMAE)는 <b>경주 17.53%, 영광 8.83%</b>였습니다. 경주에서는 이 모델의 오차가 가장 작았고 영광에서는 랜덤 포레스트가 8.36%로 가장 정확했습니다.</p>
+<p>경주에서는 LSTM의 오차가 최근접 이웃보다 5.25%p 작았습니다. NMAE는 평균 절대 오차를 설비 용량으로 나눈 값입니다.</p>
+<h3>풍력단지별 예측 오차</h3>
+<p id="model-test">단지별로 같은 8,503시간을 골라 각 모델이 예측한 발전량과 실제 발전량을 비교했습니다.</p>
+<div class="table ev-table numeric"><table aria-label="풍력단지별 발전량 예측 오차(NMAE)" aria-describedby="model-test"><thead><tr><th scope="col">예측 방법</th><th scope="col">경주</th><th scope="col">영광</th></tr></thead><tbody><tr><th scope="row">최근접 이웃 1개</th><td>22.78%</td><td>11.22%</td></tr><tr><th scope="row">랜덤 포레스트</th><td>18.32%</td><td><b>8.36%</b></td></tr><tr><th scope="row">초기 LSTM</th><td>17.82%</td><td>8.37%</td></tr><tr><th scope="row">검증으로 고른 LSTM<small>공모전 제출 모델</small></th><td><b>17.53%</b></td><td>8.83%</td></tr></tbody></table></div>
+<p class="caption">※ 학습 2020년 · 검증 2021년 · 예측 2022년</p>
+<p>공모전에 제출한 LSTM을 다시 학습해 발전량을 예측했습니다. 오차는 <b>경주 17.53%, 영광 8.83%</b>였습니다. 경주에서는 LSTM의 오차가 가장 작았고, 영광에서는 랜덤 포레스트가 8.36%로 가장 정확했습니다.</p>
 <details class="supplement">
 <summary>별도 실험 · 랜덤 포레스트의 변수 중요도</summary>
-<p>영광 풍력단지의 2020~2021년 기록에서 각 발전기의 시간당 발전량과 같은 시각의 기상 변수 여덟 개를 짝지었습니다. 이 자료로 랜덤 포레스트를 따로 학습했습니다. 변수 중요도는 풍속이 약 0.48로 가장 높았고, 기온이 약 0.10으로 그 뒤를 이었습니다.</p>
+<p>영광 풍력단지의 학습 자료와 검증 자료를 합쳤습니다. 발전기별로 시간당 발전량과 같은 시각의 기상 변수 여덟 개를 짝지었습니다. 이 자료로 랜덤 포레스트를 따로 학습했습니다. 변수 중요도는 풍속이 약 0.48로 가장 높았고, 기온이 약 0.10으로 그 뒤를 이었습니다.</p>
 
 <figure><a aria-label="영광 발전기별 자료로 학습한 랜덤 포레스트의 변수 중요도 확대" class="photo" href="../assets/wind-importance.png"><img alt="영광 발전기별 자료에서 풍속과 기온 순으로 중요도가 높은 기상 변수 여덟 개" height="547" loading="lazy" src="../assets/wind-importance.png" width="969"/><span><svg aria-hidden="true" class="ic i-expand" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="17"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"></path></svg></span></a><figcaption>영광 풍력단지의 기상 변수별 중요도(트리 100개)</figcaption></figure>
 </details>
@@ -106,21 +111,21 @@
 <section id="search">
 <h2><span class="section-no">03</span>LSTM을 제출한 이유</h2>
 <p>LSTM의 층을 늘리고 오래 학습할수록 검증 오차가 오히려 커질 때가 있었습니다. 과적합을 줄이려고 학습 중 일부 뉴런을 끄는 드롭아웃 비율을 조정했습니다. 검증 오차가 더 줄지 않으면 학습을 멈췄습니다.</p>
-<p>랜덤 서치와 베이지안 최적화로 찾은 설정을 기존 설정과 비교했습니다. 경주와 영광 각각 2021년 발전량을 가장 잘 예측한 설정을 골랐습니다.</p>
+<p>랜덤 서치와 베이지안 최적화로 찾은 설정을 기존 설정과 비교했습니다. 경주와 영광의 검증 결과를 보고 단지별로 학습 조건을 정했습니다.</p>
 <div class="project-observation"><b>공모전에 제출한 모델</b><p>팀원이 중요하게 본 풍속에 더해 직전 20시간 동안 바람이 강해졌는지 잦아들었는지도 반영했습니다. 두 단지 모두 검증 오차가 가장 작았던 <b>LSTM을 제출했습니다.</b></p></div>
 </section>
 <section id="recheck">
 <h2><span class="section-no">04</span>공모전 후 경주 자료로 다시 학습한 LSTM</h2>
 <p>공모전이 끝나고 빅데이터분석기사 실기를 준비하면서 주성분 분석(PCA)을 배웠습니다. 기상 변수를 몇 개의 주성분으로 줄이면 경주 풍력단지의 발전량을 더 정확히 예측할 수 있을지 궁금했습니다.</p>
 <p>풍향 359도와 1도는 2도 차이입니다. 두 방향이 가깝다는 점을 반영하려고 풍향을 사인과 코사인으로 바꿨습니다.</p>
-<p>지상 10m의 풍속과 지표면 거칠기로 터빈 허브 높이인 100m의 풍속을 계산했습니다. 두 높이의 풍속에 풍향과 기온 등을 더한 뒤 PCA로 주성분 세 개를 추렸습니다. 2020년 자료로 LSTM을 학습하고 2021년 경주 풍력단지의 발전량을 예측했습니다.</p>
+<p>지상 10m의 풍속과 지표면 거칠기로 터빈 허브 높이인 100m의 풍속을 계산했습니다. 두 높이의 풍속에 풍향과 기온 등을 더한 뒤 PCA로 주성분 세 개를 추렸습니다.</p>
 <figure class="route-figure"><ol aria-label="공모전 이후 개인 실험" class="route">
 <li><svg aria-hidden="true" fill="none" height="42" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 48 48" width="42"><path d="M7 11c0-9 34-9 34 0v26c0 9-34 9-34 0z M7 11c0 9 34 9 34 0M7 24c0 9 34 9 34 0"></path></svg><strong>경주 기상 자료</strong><span>풍향을 두 값으로 변환</span></li>
 <li><svg aria-hidden="true" fill="none" height="42" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 48 48" width="42"><path d="M3 14 24 4l21 10-21 10z M3 23l21 10 21-10M3 32l21 11 21-11"></path></svg><strong>주성분 분석</strong><span>입력 7개를 주성분 3개로</span></li>
 <li><svg aria-hidden="true" fill="none" height="42" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 48 48" width="42"><path d="M6 5v37h38 M12 31l10-12 8 6 12-17M34 8h8v8"></path></svg><strong>LSTM 재학습</strong><span>초기값을 바꿔 5회 학습</span></li>
 </ol></figure>
-<h3>경주 풍력단지의 2021년 검증 결과</h3>
-<p id="regional-test">초기값에 따라 오차가 얼마나 달라지는지 보려고 같은 자료로 LSTM을 다섯 번 학습했습니다. 검증 오차는 14.29%에서 14.46% 사이였고 <b>평균은 14.36%</b>였습니다.</p>
+<h3>경주 풍력단지 검증 결과</h3>
+<p id="regional-test">초기값을 바꿔 LSTM을 다섯 번 학습했습니다. 경주의 <b>검증 오차는 평균 14.36%</b>였습니다.</p>
 <div class="table ev-table numeric"><table aria-describedby="regional-test" aria-label="경주 풍력단지 LSTM 5회 검증 오차"><thead><tr><th scope="col">학습 회차</th><th scope="col">검증 오차(NMAE)</th></tr></thead><tbody>
 <tr><th scope="row">1회</th><td>14.32%</td></tr>
 <tr><th scope="row">2회</th><td>14.46%</td></tr>
@@ -129,8 +134,7 @@
 <tr><th scope="row">5회</th><td>14.40%</td></tr>
 <tr class="picked"><th scope="row"><b>5회 평균</b></th><td><b>14.36%</b></td></tr>
 </tbody></table></div>
-<p class="caption">※ 2021년 검증 8,739시간 · 평균은 반올림 전 값으로 계산</p>
-<p>같은 다섯 모델로 2022년 8,503시간의 발전량을 예측했을 때 평균 오차는 16.89%였습니다.</p>
+<p class="caption">※ 검증 자료 8,739시간 · 평균은 반올림 전 값으로 계산</p>
 </section>
 </article>
 </main>

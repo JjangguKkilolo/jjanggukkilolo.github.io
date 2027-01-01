@@ -5,17 +5,17 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>YOLOv8 | 인원 계수용 모델 경량화 | 조승진</title>
-<meta content="사람 수를 세는 YOLOv8n을 경량화했습니다. Colab T4에서 INT8 양자화 모델에 10% 가지치기를 더했을 때의 추론 시간과 탐지 성능을 비교하고 실제 앱의 동작을 확인했습니다." name="description"/>
+<meta content="시간대별 인원 변화를 보려면 같은 장소에서 계속 사람을 세야 합니다. 휴대전화 카메라로 사람 수를 세고 5초마다 기록해 그래프로 보여 주는 앱을 만들었습니다." name="description"/>
 <meta content="#0f172a" name="theme-color"/>
 <link href="https://jjanggukkilolo.github.io/projects/yolov8.html" rel="canonical"/>
 <meta content="ko_KR" property="og:locale"/>
 <meta content="article" property="og:type"/>
 <meta content="YOLOv8 | 인원 계수용 모델 경량화 | 조승진" property="og:title"/>
 <meta content="https://jjanggukkilolo.github.io/projects/yolov8.html" property="og:url"/>
-<meta content="사람 수를 세는 YOLOv8n을 경량화했습니다. Colab T4에서 INT8 양자화 모델에 10% 가지치기를 더했을 때의 추론 시간과 탐지 성능을 비교하고 실제 앱의 동작을 확인했습니다." property="og:description"/>
+<meta content="시간대별 인원 변화를 보려면 같은 장소에서 계속 사람을 세야 합니다. 휴대전화 카메라로 사람 수를 세고 5초마다 기록해 그래프로 보여 주는 앱을 만들었습니다." property="og:description"/>
 <link href="../assets/sj-mark.svg" rel="icon" type="image/svg+xml"/>
-<link href="../assets/site.css?v=ea3b35c85e" rel="stylesheet"/>
-<link href="../assets/case.css?v=b35e6d39b2" rel="stylesheet"/>
+<link href="../assets/site.css?v=6af083356d" rel="stylesheet"/>
+<link href="../assets/case.css?v=b40bb92f63" rel="stylesheet"/>
 <script defer="" src="../assets/site.js?v=03c988522f"></script>
 </head>
 <body class="case-page" id="top">
@@ -37,8 +37,13 @@
 <div class="sky">
 <div class="wrap case-start" id="main">
 <div class="case-label"><span>CASE 05</span><span>YOLOv8 <i>/</i> 인원 계수용 모델 경량화</span><a aria-label="포트폴리오 PDF에서 이 프로젝트 보기" class="case-pdf" href="../portfolio.pdf#page=5" rel="noopener" target="_blank" title="포트폴리오 PDF">PDF <span aria-hidden="true">↗</span></a></div>
-<h1>사람 수를 세는 YOLOv8n 경량화</h1>
-<p class="standfirst">휴대전화에서 영상을 빨리 처리해도 사람을 놓치면 인원수가 틀립니다.<br/>제가 실험한 INT8 모델에 10% 가지치기를 더하니 속도는 빨라졌지만 탐지 성능이 떨어졌습니다. 팀은 기본 모델과 탐지 성능이 같았던 5% 가지치기 모델을 썼습니다.</p>
+<div class="case-opening">
+<div class="opening-copy">
+<h1>휴대전화로 사람 수를 세는 앱</h1>
+<p class="standfirst">시간대별 인원 변화를 보려면 같은 장소에서 계속 사람을 세야 합니다. 휴대전화 카메라로 사람 수를 세고 5초마다 기록해 그래프로 보여 주는 앱을 만들었습니다.</p>
+</div>
+<figure class="opening-figure opening-yolov8"><a class="photo" href="../assets/yolo-app.png" aria-label="카메라 화면에서 탐지한 사람 9명과 별도로 저장한 시간대별 인원 그래프 확대"><img src="../assets/yolo-app.png" width="492" height="434" alt="카메라 화면에서 탐지한 사람 9명과 별도로 저장한 시간대별 인원 그래프" fetchpriority="high"/><span><svg aria-hidden="true" class="ic i-expand" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="17"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"></path></svg></span></a><figcaption>왼쪽은 카메라로 센 인원, 오른쪽은 따로 저장한 시간대별 기록입니다.</figcaption></figure>
+</div>
 <dl class="stats">
 <div><dt>INT8 양자화만 적용</dt><dd>151.7 ms</dd></div>
 <div><dt>10% 가지치기 추가</dt><dd>62.6 ms</dd></div>
@@ -94,7 +99,7 @@
 <p class="result">팀은 앱에 5% 가지치기 모델을 썼습니다. 기본 모델과 mAP50-95가 0.446으로 같았고 추론 시간은 303.0ms에서 66.7ms로 줄었습니다.</p>
 <p class="caption">※ 팀원 측정 · COCO128 · 공동 집필 논문 879쪽 표 1</p>
 <h3>휴대전화에서 확인한 동작</h3>
-<figure class="app-shot"><a aria-label="인원을 9명으로 표시한 앱 화면과 저장한 인원수 그래프 확대" class="photo" href="../assets/yolo-app.png"><img alt="인원을 9명으로 표시한 휴대전화 앱 화면과 저장한 인원수 그래프" height="434" loading="lazy" src="../assets/yolo-app.png" width="492"/><span><svg aria-hidden="true" class="ic i-expand" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="17"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"></path></svg></span></a><figcaption>캡스톤 최종보고서의 앱 화면입니다. 왼쪽은 카메라에서 탐지한 인원, 오른쪽은 따로 저장한 시간대별 인원입니다.</figcaption></figure>
+
 <p>공기계에 앱을 설치하고 카메라에 비친 사람마다 탐지 상자가 하나씩 뜨는지 확인했습니다.</p>
 <figure class="route-figure"><ol aria-label="휴대전화에서 인원을 세고 기록한 과정" class="route">
 <li><svg aria-hidden="true" fill="none" height="42" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 48 48" width="42"><path d="M5 14V5h10M33 5h10v9M43 34v9H33M15 43H5v-9M30 17a6 6 0 1 1-12 0 6 6 0 1 1 12 0M13 35q0-9 11-9t11 9z"></path></svg><strong>카메라</strong><span>프레임마다 인원 탐지</span></li>

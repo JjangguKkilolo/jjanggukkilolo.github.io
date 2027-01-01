@@ -14,7 +14,7 @@
 <meta content="https://jjanggukkilolo.github.io/" property="og:url"/>
 <meta content="AI 개발자 조승진입니다. 부품의 융착 상태를 판별하는 CNN을 학습하고 자동차 부품 구매팀의 단가 협상 서비스에서 LLM을 연동했습니다. 풍력발전량 예측과 학자금 증빙 OCR 및 YOLOv8n 경량화 경험을 소개합니다." property="og:description"/>
 <link href="assets/sj-mark.svg" rel="icon" type="image/svg+xml"/>
-<link href="assets/site.css?v=ea3b35c85e" rel="stylesheet"/>
+<link href="assets/site.css?v=6af083356d" rel="stylesheet"/>
 <link href="assets/wind-chart.css?v=b3f970c450" rel="stylesheet"/>
 <link href="assets/home.css?v=6a1c3a6702" rel="stylesheet"/>
 <script defer="" src="assets/site.js?v=03c988522f"></script>
@@ -114,7 +114,7 @@
 <div class="card-body">
 <h3>CNN</h3>
 <p class="subtitle">부품 융착 불량 판별</p>
-<p class="summary">융착부 모양이 비슷한 양품과 불량품을 구분하려고 사진 600장으로 CNN을 학습했습니다. 시험 사진 47장 중 42장을 맞혔습니다. 불량품은 <strong>18장 중 15장</strong>을 찾았고 양품 2장을 불량으로 잘못 분류했습니다.</p>
+<p class="summary">융착부 모양이 비슷한 부품을 구분하려고 CNN을 학습했습니다. 팀은 업체의 LabVIEW 검사 화면에 부품 사진과 불량 점수를 함께 표시했습니다. 시험에서 불량품 <strong>18장 중 15장</strong>을 찾았습니다.</p>
 <dl>
 <div><dt>기간</dt><dd>2023.08.01 ~ 08.23</dd></div>
 <div><dt>역할</dt><dd>4인 팀 · 사진 전처리와 증강 / CNN 학습과 결과 분석</dd></div>
@@ -128,7 +128,7 @@
 <div class="card-body">
 <h3>NegoPilot</h3>
 <p class="subtitle">구매팀 단가 협상 서비스</p>
-<p class="summary">견적을 비교하려고 부산 협력사 3곳을 찾았는데 같은 회사가 여러 번 나왔습니다. 업체별로 한 줄만 남기고 다음 질문에서 “첫 번째 기업”이라고 해도 그 회사를 찾도록 고쳤습니다.</p>
+<p class="summary">구매팀이 견적과 납기 기록을 일일이 찾는 수고를 줄이려 만든 단가 협상 서비스입니다. 협력사별 조건을 비교하고 제안서를 작성해 바로 보낼 수 있습니다.</p>
 <dl>
 <div><dt>기간</dt><dd>2026.10.19 ~ 10.26</dd></div>
 <div><dt>역할</dt><dd>6인 팀 · Spring 백엔드 / 협력사 검색부터 제안서 발송까지</dd></div>
@@ -142,7 +142,7 @@
 <div class="card-body">
 <h3>WindWise</h3>
 <p class="subtitle">풍력발전량 예측</p>
-<p class="summary">한 시점의 풍속만으로는 바람이 강해지는지 알기 어려워 시간에 따른 변화를 함께 봤습니다. 제출한 LSTM을 다시 학습해 2022년 발전량을 예측한 오차는 경주 17.53%, 영광 8.83%였습니다. <strong class="outcome pair-result"><span>공모전 후 개인 실험에서</span> <span>경주의 2021년 검증 오차는</span> <span>5회 평균 14.36%였습니다.</span></strong></p>
+<p class="summary">현재 풍속만으로는 바람이 강해지는지 알기 어려워 직전 20시간의 기상 자료로 한 시간 뒤 발전량을 예측했습니다. 제출한 LSTM의 오차는 경주 17.53%, 영광 8.83%였습니다. <strong class="outcome pair-result"><span>공모전 후 개인 실험에서</span> <span>경주의 검증 오차는</span> <span>5회 평균 14.36%였습니다.</span></strong></p>
 <dl>
 <div><dt>기간</dt><dd>2024.09.20 ~ 11.02</dd></div>
 <div><dt>역할</dt><dd>2인 팀 · 팀장 / 예측 모델 비교와 LSTM 튜닝</dd></div>
@@ -156,7 +156,7 @@
 <div class="card-body">
 <h3>규비</h3>
 <p class="subtitle">복리후생 증빙 검수</p>
-<p class="summary">두 학기 수업료가 똑같이 372만 원이어도 장학금은 달랐습니다. 인사 담당자가 어느 학기에 낸 돈인지 바로 확인할 수 있게 금액에 학기와 항목명을 붙였습니다. 팀에서 가상 증명서 100건을 대조했습니다. <strong class="outcome">OCR 표에서 학기와 항목명까지 맞은 금액 177 / 219개</strong></p>
+<p class="summary">인사팀이 복리후생 증빙을 한 건씩 검토하는 부담을 덜기 위해 만들었습니다. 직원이 증빙을 올리면 규비가 사내 규정과 대조해 확인할 항목을 원본 옆에 표시합니다. <strong class="outcome">가상 증명서 100건 · 학기와 항목명까지 맞게 읽은 금액 177 / 219개</strong></p>
 <dl>
 <div><dt>기간</dt><dd>2026.11 ~ 2026.12</dd></div>
 <div><dt>역할</dt><dd>6인 팀 · 증빙 OCR 개발 / 개인정보 마스킹 / 규정&nbsp;검사&nbsp;연동</dd></div>
@@ -170,7 +170,7 @@
 <div class="card-body">
 <h3>YOLOv8n</h3>
 <p class="subtitle">사람 수를 세는 모델 경량화</p>
-<p class="summary">휴대전화에서 사람 수를 실시간으로 세려면 영상 처리 시간을 줄여야 했습니다. INT8에 10% 가지치기를 더하니 빨라졌지만 탐지 성능도 낮아졌습니다. 팀은 기본 모델과 탐지 성능이 같았던 5% 가지치기 모델을 썼습니다. <strong class="outcome pair-result"><span>추론 시간 151.7ms → 62.6ms</span> <span class="separate">/ </span><span>mAP50-95 0.448 → 0.315</span></strong></p>
+<p class="summary">시간대마다 인원을 직접 세는 수고를 줄이려고 휴대전화 카메라로 사람 수를 세는 앱을 만들었습니다. 5초마다 인원을 기록하고 시간대별 변화를 그래프로 보여 줍니다. <strong class="outcome pair-result"><span>INT8에 10% 가지치기 추가</span> <span>151.7ms → 62.6ms</span></strong></p>
 <dl>
 <div><dt>기간</dt><dd>2024년 1학기</dd></div>
 <div><dt>역할</dt><dd>6인 팀 · INT8 양자화 실험 / 논문 초안 작성</dd></div>
