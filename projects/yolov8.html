@@ -14,7 +14,7 @@
 <meta content="https://jjanggukkilolo.github.io/projects/yolov8.html" property="og:url"/>
 <meta content="사람 수를 세는 YOLOv8n을 경량화했습니다. Colab T4에서 INT8 양자화 모델에 10% 가지치기를 더했을 때의 추론 시간과 탐지 성능을 비교하고 실제 앱의 동작을 확인했습니다." property="og:description"/>
 <link href="../assets/sj-mark.svg" rel="icon" type="image/svg+xml"/>
-<link href="../assets/site.css?v=39b01a74f6" rel="stylesheet"/>
+<link href="../assets/site.css?v=ea3b35c85e" rel="stylesheet"/>
 <link href="../assets/case.css?v=b35e6d39b2" rel="stylesheet"/>
 <script defer="" src="../assets/site.js?v=03c988522f"></script>
 </head>
@@ -85,12 +85,12 @@
 </section>
 <section id="team">
 <h2><span class="section-no">03</span>앱에 5% 가지치기를 쓴 이유</h2>
-<p>10%를 덜어 내서 생긴 차이인지 양자화와 함께 써서 생긴 차이인지 궁금했습니다. 팀원이 가지치기 비율만 바꿔 가며 측정한 결과를 찾아봤습니다.</p>
+<p>탐지 성능이 떨어진 이유가 10% 가지치기인지, 양자화를 함께 쓴 탓인지 궁금했습니다. 팀원이 가지치기 비율만 바꿔 가며 측정한 결과를 찾아봤습니다.</p>
 <div class="table yolo-data"><table aria-label="팀 논문 표 1에서 발췌한 비교 조건"><thead><tr><th scope="col">실험 조건</th><th scope="col">mAP50</th><th scope="col">mAP50-95</th><th scope="col">추론 시간</th></tr></thead>
 <tbody><tr><th scope="row">기본 YOLOv8n</th><td>0.605</td><td>0.446</td><td>303.0ms</td></tr>
 <tr><th scope="row">5% 가지치기</th><td>0.606</td><td><b>0.446</b></td><td>66.7ms</td></tr>
 <tr><th scope="row">10% 가지치기</th><td>0.457</td><td>0.315</td><td>66.2ms</td></tr><tr><th scope="row">30% 가지치기</th><td>0.0343</td><td>0.0177</td><td>63.1ms</td></tr></tbody></table></div>
-<p>양자화 없이 10%만 덜어 내도 mAP50-95는 0.315였습니다. 5%를 덜어 냈을 때보다 0.5ms 빨랐습니다.</p>
+<p>양자화 없이 10%만 가지치기해도 mAP50-95는 0.315였습니다. 추론 시간은 5% 가지치기보다 0.5ms 짧은 데 그쳤습니다.</p>
 <p class="result">팀은 앱에 5% 가지치기 모델을 썼습니다. 기본 모델과 mAP50-95가 0.446으로 같았고 추론 시간은 303.0ms에서 66.7ms로 줄었습니다.</p>
 <p class="caption">※ 팀원 측정 · COCO128 · 공동 집필 논문 879쪽 표 1</p>
 <h3>휴대전화에서 확인한 동작</h3>
