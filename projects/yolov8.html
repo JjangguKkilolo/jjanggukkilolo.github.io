@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>YOLOv8 | 인원 계수용 모델 경량화 | 조승진</title>
 <meta content="사람 수를 세는 YOLOv8n을 경량화했습니다. Colab T4에서 INT8 양자화 모델에 10% 가지치기를 더했을 때의 추론 시간과 탐지 성능을 비교하고 실제 앱의 동작을 확인했습니다." name="description"/>
-<meta content="#a6d6f0" name="theme-color"/>
+<meta content="#0f172a" name="theme-color"/>
 <link href="https://jjanggukkilolo.github.io/projects/yolov8.html" rel="canonical"/>
 <meta content="ko_KR" property="og:locale"/>
 <meta content="article" property="og:type"/>
@@ -14,28 +14,31 @@
 <meta content="https://jjanggukkilolo.github.io/projects/yolov8.html" property="og:url"/>
 <meta content="사람 수를 세는 YOLOv8n을 경량화했습니다. Colab T4에서 INT8 양자화 모델에 10% 가지치기를 더했을 때의 추론 시간과 탐지 성능을 비교하고 실제 앱의 동작을 확인했습니다." property="og:description"/>
 <link href="../assets/sj-mark.svg" rel="icon" type="image/svg+xml"/>
-<link href="../assets/site.css?v=c0b798311d" rel="stylesheet"/>
-<link href="../assets/case.css?v=3995abc9a1" rel="stylesheet"/>
-<script defer="" src="../assets/site.js?v=b076e332c4"></script>
+<link href="../assets/site.css?v=39b01a74f6" rel="stylesheet"/>
+<link href="../assets/case.css?v=b35e6d39b2" rel="stylesheet"/>
+<script defer="" src="../assets/site.js?v=03c988522f"></script>
 </head>
 <body class="case-page" id="top">
 <a class="skip" href="#main">본문 바로가기</a>
-<div class="sky">
-<header class="wrap header">
-<a aria-label="조승진 포트폴리오 홈" class="signature" href="../index.html">Seungjin Jo</a>
-<nav aria-label="주 메뉴" class="main-nav">
-<a href="../index.html">홈</a>
+<header class="header">
+<div class="header-in">
+<a aria-label="조승진 포트폴리오 홈" class="signature" href="../index.html#about">Seungjin Jo</a>
+<button aria-controls="menu" aria-expanded="false" aria-label="메뉴 열기" class="hamburger" type="button"><span></span></button>
+<nav aria-label="주 메뉴" class="main-nav" id="menu">
 <a href="../index.html#about">소개</a>
+<a href="../index.html#experience">경험</a>
+<a aria-current="location" href="../index.html#projects">프로젝트</a>
 <a href="../index.html#skills">기술</a>
-<a href="../index.html#projects">프로젝트</a>
-<a href="../index.html#resume">활동</a>
+<a href="../index.html#resume">이력</a>
+<a href="../index.html#links">Contact</a>
 </nav>
-<a aria-label="포트폴리오 PDF에서 이 프로젝트 보기" class="pdf" href="../portfolio.pdf#page=5" rel="noopener" target="_blank" title="포트폴리오 PDF">PDF</a>
+</div>
 </header>
+<div class="sky">
 <div class="wrap case-start" id="main">
-<div class="case-label"><span>CASE 05</span><span>YOLOv8 <i>/</i> 인원 계수용 모델 경량화</span></div>
+<div class="case-label"><span>CASE 05</span><span>YOLOv8 <i>/</i> 인원 계수용 모델 경량화</span><a aria-label="포트폴리오 PDF에서 이 프로젝트 보기" class="case-pdf" href="../portfolio.pdf#page=5" rel="noopener" target="_blank" title="포트폴리오 PDF">PDF <span aria-hidden="true">↗</span></a></div>
 <h1>사람 수를 세는 YOLOv8n 경량화</h1>
-<p class="standfirst">휴대전화 카메라로 사람 수를 세는 앱을 만들었습니다.<br/>제가 시험한 두 모델 중 빠른 쪽은 사람을 잡아내는 성능이 떨어졌습니다. 팀은 탐지 성능을 유지한 5% 가지치기 모델을 앱에 썼습니다.</p>
+<p class="standfirst">휴대전화 카메라로 사람 수를 세는 앱을 만들었습니다.<br/>제가 맡은 INT8 모델에 10% 가지치기를 더하자 추론 시간은 줄었지만 탐지 성능도 떨어졌습니다. 팀은 기본 모델과 탐지 성능이 같았던 5% 가지치기 모델을 앱에 썼습니다.</p>
 <dl class="stats">
 <div><dt>INT8 양자화만 적용</dt><dd>151.7 ms</dd></div>
 <div><dt>10% 가지치기 추가</dt><dd>62.6 ms</dd></div>
@@ -71,7 +74,7 @@
 <section id="mine">
 <h2><span class="section-no">02</span>INT8 양자화와 10% 가지치기</h2>
 <p>COCO128로 탐지 성능을 비교했습니다. 제가 맡은 두 모델의 추론 시간은 Google Colab에서 같은 GPU(Tesla T4)로 각각 다섯 번씩 재고 평균을 냈습니다.</p>
-<figure class="timing"><div class="metric"><strong>추론 시간</strong><div class="plot-row"><span>INT8</span><span aria-hidden="true" class="plot-area"><i style="width:94.81%"></i></span><b>151.7ms</b></div><div class="plot-row"><span>INT8 + 10% 가지치기</span><span aria-hidden="true" class="plot-area"><i style="width:39.12%"></i></span><b>62.6ms</b></div></div><div class="metric"><strong>탐지 성능 (mAP50-95)</strong><div class="plot-row"><span>INT8</span><span aria-hidden="true" class="plot-area"><i style="width:89.60%"></i></span><b>0.448</b></div><div class="plot-row"><span>INT8 + 10% 가지치기</span><span aria-hidden="true" class="plot-area"><i style="width:63.00%"></i></span><b>0.315</b></div></div><figcaption>각 그래프에서 INT8만 썼을 때와 10% 가지치기를 더했을 때를 비교했습니다. 추론 시간은 짧을수록 좋고 탐지 성능은 높을수록 좋습니다.</figcaption></figure>
+<figure class="timing"><div class="metric"><strong>추론 시간</strong><div class="plot-row"><span>INT8</span><span aria-hidden="true" class="plot-area"><i style="width:94.81%"></i></span><b>151.7ms</b></div><div class="plot-row"><span>INT8 + 10% 가지치기</span><span aria-hidden="true" class="plot-area"><i style="width:39.12%"></i></span><b>62.6ms</b></div></div><div class="metric"><strong>탐지 성능 (mAP50-95)</strong><div class="plot-row"><span>INT8</span><span aria-hidden="true" class="plot-area"><i style="width:89.60%"></i></span><b>0.448</b></div><div class="plot-row"><span>INT8 + 10% 가지치기</span><span aria-hidden="true" class="plot-area"><i style="width:63.00%"></i></span><b>0.315</b></div></div><figcaption>※ COCO128 · 추론 시간은 Google Colab의 Tesla T4에서 5회 측정한 평균</figcaption></figure>
 <details class="supplement"><summary>두 조건의 mAP50과 mAP50-95를 표로 보기</summary>
 <div class="table yolo-data"><table aria-label="직접 실험한 두 조건"><thead><tr><th scope="col">실험 조건</th><th scope="col">mAP50</th><th scope="col">mAP50-95</th><th scope="col">추론 시간</th></tr></thead>
 <tbody><tr><th scope="row">INT8</th><td>0.603</td><td><b>0.448</b></td><td>151.7ms</td></tr>
@@ -87,12 +90,12 @@
 <tbody><tr><th scope="row">기본 YOLOv8n</th><td>0.605</td><td>0.446</td><td>303.0ms</td></tr>
 <tr><th scope="row">5% 가지치기</th><td>0.606</td><td><b>0.446</b></td><td>66.7ms</td></tr>
 <tr><th scope="row">10% 가지치기</th><td>0.457</td><td>0.315</td><td>66.2ms</td></tr><tr><th scope="row">30% 가지치기</th><td>0.0343</td><td>0.0177</td><td>63.1ms</td></tr></tbody></table></div>
-<p>양자화를 빼도 10% 가지치기의 mAP50-95는 0.315였습니다. 가지치기 비율을 5%에서 10%로 올려서 줄어든 시간은 표에서 0.5ms에 그쳤습니다.</p>
+<p>양자화 없이 10%만 덜어 내도 mAP50-95는 0.315였습니다. 5%를 덜어 냈을 때보다 0.5ms 빨랐습니다.</p>
 <p class="result">팀은 앱에 5% 가지치기 모델을 썼습니다. 기본 모델과 mAP50-95가 0.446으로 같았고 추론 시간은 303.0ms에서 66.7ms로 줄었습니다.</p>
-<p class="caption">공동 집필한 논문 879쪽 표 1의 COCO128 평가 결과입니다. 팀원이 측정한 조건은 장비와 반복 횟수를 확인할 수 없어 논문에 실린 수치만 비교했습니다.</p>
+<p class="caption">※ 팀원 측정 · COCO128 · 공동 집필 논문 879쪽 표 1</p>
 <h3>휴대전화에서 확인한 동작</h3>
 <figure class="app-shot"><a aria-label="인원을 9명으로 표시한 앱 화면과 저장한 인원수 그래프 확대" class="photo" href="../assets/yolo-app.png"><img alt="인원을 9명으로 표시한 휴대전화 앱 화면과 저장한 인원수 그래프" height="434" loading="lazy" src="../assets/yolo-app.png" width="492"/><span><svg aria-hidden="true" class="ic i-expand" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="17"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"></path></svg></span></a><figcaption>캡스톤 최종보고서의 앱 화면입니다. 왼쪽은 카메라에서 탐지한 인원, 오른쪽은 따로 저장한 시간대별 인원입니다.</figcaption></figure>
-<p>공기계에 앱을 설치해 사람에게 탐지 상자가 뜨는지 확인했습니다. 표의 추론 시간은 휴대전화에서 잰 값이 아닙니다. mAP는 탐지 성능을 나타내며 실제 인원수를 맞힌 비율과는 다릅니다.</p>
+<p>공기계에 앱을 설치하고 카메라에 비친 사람마다 탐지 상자가 하나씩 뜨는지 확인했습니다.</p>
 <figure class="route-figure"><ol aria-label="휴대전화에서 인원을 세고 기록한 과정" class="route">
 <li><svg aria-hidden="true" fill="none" height="42" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 48 48" width="42"><path d="M5 14V5h10M33 5h10v9M43 34v9H33M15 43H5v-9M30 17a6 6 0 1 1-12 0 6 6 0 1 1 12 0M13 35q0-9 11-9t11 9z"></path></svg><strong>카메라</strong><span>프레임마다 인원 탐지</span></li>
 <li><svg aria-hidden="true" fill="none" height="42" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 48 48" width="42"><path d="M7 11c0-9 34-9 34 0v26c0 9-34 9-34 0z M7 11c0 9 34 9 34 0M7 24c0 9 34 9 34 0"></path></svg><strong>SQLite</strong><span>5초마다 시각과 인원 저장</span></li>

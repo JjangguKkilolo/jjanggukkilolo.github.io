@@ -16,7 +16,6 @@
   --muted: #334155;
   --soft: #f8fafc;
   --line: #e2e8f0;
-  --offset: 76px;
   --dim: #cfd1d5;
   --num: Plex, "SJ", monospace;
   --gap: clamp(32px, 4vw, 56px);
@@ -27,31 +26,10 @@ h1, h2, h3 { font-weight: 700; line-height: 1.16; letter-spacing: -.035em; }
 h1 { font-size: clamp(44px, 7vw, 96px); }
 h2 { font-size: clamp(32px, 4.2vw, 56px); }
 h3 { font-size: clamp(20px, 2.2vw, 28px); }
-.header, .hero, footer { background: var(--ink); color: white; }
-.header { position: sticky; top: 0; z-index: 10; }
-.header-in, .main-nav, .brand, .actions, .foot { display: flex; align-items: center; }
-.header-in, .foot { height: 76px; justify-content: space-between; }
-.brand { gap: 12px; font-size: 13.76px; font-weight: 800; }
-.brand b {
-  font: 800 14px/1.7 var(--num);
-  display: grid;
-  place-items: center;
-  width: 35.2px;
-  height: 35.2px;
-  background: var(--blue);
-  border-radius: 4px;
-}
-.hamburger { display: none; }
-.main-nav { gap: clamp(16px, 2.5vw, 32px); }
-.main-nav a {
-  font-size: 14px;
-  font-weight: 650;
-  color: var(--dim);
-  padding: 4px 0;
-  border-bottom: 2px solid transparent;
-}
-.main-nav a[aria-current], .main-nav a:hover { color: white; border-color: currentColor; }
-.brand:hover, .btn:hover, footer a:hover { color: white; }
+.hero, footer { background: var(--ink); color: white; }
+.actions, .foot { display: flex; align-items: center; }
+.foot { height: 76px; justify-content: space-between; }
+.btn:hover, footer a:hover { color: white; }
 .hero-in {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 320px;
@@ -288,31 +266,6 @@ footer .notice:not(:empty) { display: block; margin-top: 5px; }
   .contact dl > div { grid-template-columns: 65px minmax(0, 1fr); gap: 8px; }
   .copy { font-size: 13.5px; padding: 10px; }
 }
-@media (max-width: 670px) {
-  .brand span, .main-nav { display: none; }
-  .hamburger { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #ffffff38; border-radius: 4px; }
-  .hamburger span, .hamburger span::before, .hamburger span::after { width: 14px; height: 1.5px; display: block; background: currentColor; }
-  .hamburger span::before, .hamburger span::after { content: ""; position: absolute; transform: translateY(-4px); }
-  .hamburger span::after { transform: translateY(4px); }
-  .main-nav.open {
-    display: grid;
-    position: absolute;
-    right: 10px;
-    top: 68px;
-    width: min(288px, 100% - 20px);
-    max-height: calc(100dvh - 80px);
-    overflow: auto;
-    padding: 8px;
-    gap: 4px;
-    background: var(--ink);
-    border: 1px solid #ffffff38;
-    border-radius: 4px;
-    box-shadow: 0 14px 32px #050c211c;
-  }
-  .main-nav a { border: none; border-left: 3px solid transparent; padding: 11.5px 12px; }
-  .main-nav a[aria-current], .main-nav a:hover { border-color: white; background: #ffffff10; }
-  .main-nav a:focus-visible { outline-offset: -3px; }
-}
 @media (max-width: 540px) {
   h1 span { display: block; }
   .steps { grid-template-columns: minmax(0, 1fr); }
@@ -332,7 +285,7 @@ footer .notice:not(:empty) { display: block; margin-top: 5px; }
   .actions .btn { padding-inline: 10px; font-size: 14px; }
 }
 @media print {
-  .header, .actions, .skip, .archive, .foot, dialog, .detail-link { display: none; }
+  .actions, .skip, .archive, .foot, dialog, .detail-link { display: none; }
   .hero, footer { color: var(--ink); background: white; }
   .hero-in { min-height: auto; }
   .hero-in, .section, .working, footer { padding-block: 2rem; }
@@ -341,12 +294,7 @@ footer .notice:not(:empty) { display: block; margin-top: 5px; }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  .main-nav.open { animation: enter .2s ease-out; }
   .appearing { animation: enter .42s cubic-bezier(.22,1,.36,1); }
-  @keyframes enter {
-    from { opacity: .35; translate: 0 12px; }
-    to { opacity: 1; translate: 0 0; }
-  }
 }
 
 /* 대표 프로젝트와 나머지 경험의 간격 */

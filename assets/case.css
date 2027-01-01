@@ -16,11 +16,6 @@
   font-weight: 800 900;
   font-display: swap;
 }
-@font-face {
-  font-family: Signature;
-  src: url("fonts/signature.woff2") format("woff2");
-  font-display: swap;
-}
 :root {
   --ink: #0a0c10;
   --blue: #2f5fd0;
@@ -29,39 +24,25 @@
   --sub: #3d4a5c;
   --sky: #a6d6f0;
   --line: #dbe3ed;
-  --offset: 28px;
+  --offset: calc(var(--header-height) + 24px);
 }
 body { font: 400 17px/1.65 Round, SJ, "Malgun Gothic", sans-serif; }
 .wrap { width: min(1100px, 100% - 80px); }
 .sky { background: linear-gradient(var(--sky), #d4edfa); }
-.header, .main-nav, .case-label, .tags, footer, .refs { display: flex; align-items: center; }
-.header { height: 96px; justify-content: space-between; }
-.signature {
-  display: block;
-  position: relative;
-  width: 171px;
-  font: 42px/46px Signature, cursive;
+.case-label, .tags, footer, .refs { display: flex; align-items: center; }
+.case-pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--deep-blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
   white-space: nowrap;
-  letter-spacing: -.025em;
-  color: var(--blue);
-  transform: rotate(-3deg);
 }
-.signature::after {
-  position: absolute;
-  content: "";
-  width: 95%;
-  height: 5px;
-  bottom: 3px;
-  left: 2px;
-  border-top: 2px solid;
-  border-radius: 50%;
-  transform: rotate(-4deg);
-}
-.signature:hover { color: var(--deep-blue); }
-.main-nav { gap: 36px; font-weight: 500; }
-.main-nav a { padding: 6px 0; }
-.pdf { display: grid; place-items: center; width: 46px; height: 37px; border: 1px solid; font-size: 15px; font-weight: 700; border-radius: 4px; }
-.pdf:hover { color: var(--deep-blue); background: #ffffff36; }
+.case-pdf:hover { color: var(--ink); }
 .case-start { padding: 56px 0 8px; }
 .case-label { flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 15px; font-weight: 500; }
 .case-label > span:first-child { font-weight: 600; color: var(--blue); letter-spacing: .1em; }
@@ -99,8 +80,8 @@ h1 {
 .side { grid-column: 2; grid-row: 1; }
 .toc {
   position: sticky;
-  top: 32px;
-  max-height: calc(100dvh - 64px);
+  top: var(--offset);
+  max-height: calc(100dvh - var(--offset) - 24px);
   overflow: auto;
   display: flex;
   flex-direction: column;
@@ -193,8 +174,6 @@ dialog:has(img[src*="cnn-ok"]) img { width: min(90vw, 700px); }
   dialog img[src$="cnn-training.png"] { width: min(1120px, 405dvh); max-width: none; max-height: none; }
 }
 @media (max-width: 800px) {
-  .header { flex-wrap: wrap; gap: 10px; padding: 18px 0; height: auto; }
-  .main-nav { order: 3; width: 100%; gap: 24px; font-size: 16px; }
   .role { display: block; margin-top: 5px; }
   .role b { margin-left: 0; }
   .next { padding: 54px 0; }
@@ -203,9 +182,9 @@ dialog:has(img[src*="cnn-ok"]) img { width: min(90vw, 700px); }
 @media (max-width: 680px) {
   body { font-size: 16px; }
   .wrap { width: calc(100% - 40px); }
-  .signature { font-size: 33px; width: 134px; line-height: 36px; }
   .case-start { padding-top: 32px; }
-  .main-nav { gap: clamp(14px, 5.65vw, 24px); }
+  .case-label { column-gap: 8px; font-size: 14px; }
+  .case-label > span:nth-child(2) { flex: 1; min-width: 0; }
   .article { font-size: 17px; }
   .article h2 { gap: 10px; }
   .article h3 { font-size: 19px; }
@@ -235,10 +214,9 @@ dialog:has(img[src*="cnn-ok"]) img { width: min(90vw, 700px); }
   .stats { grid-template-columns: minmax(0, 1fr); }
   .article .yolo-data table { font-size: 12px; }
   .article th, .article td { padding-inline: 3px; }
-  .main-nav { font-size: 15px; gap: 16px; }
 }
 @media print {
-  .header, .toc, .next, footer, .hills, dialog, .photo span, .swipe-hint { display: none; }
+  .toc, .next, footer, .hills, dialog, .photo span, .swipe-hint { display: none; }
   .wrap { width: 100%; }
   .sky { background: white; }
   .reading { display: block; }

@@ -30,7 +30,7 @@
     matchMedia('(max-width: 670px)').addEventListener('change', () => setMenu(false));
   }
 
-  if (menu && 'IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  if (!article && 'IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
     const reveal = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
@@ -60,7 +60,7 @@
   let queued = false;
   function highlight() {
     queued = false;
-    const threshold = article ? Math.min(170, innerHeight * 0.24) : Math.max(110, innerHeight * 0.28);
+    const threshold = article ? Math.max(header.offsetHeight + 30, Math.min(170, innerHeight * 0.24)) : Math.max(110, innerHeight * 0.28);
     let current = article ? -1 : 0;
     sections.forEach((node, i) => {
       if (node && node.getBoundingClientRect().top <= threshold) current = i;

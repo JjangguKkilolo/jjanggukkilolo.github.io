@@ -5,7 +5,14 @@
   font-weight: 100 900;
   font-display: swap;
 }
+@font-face {
+  font-family: Signature;
+  src: url("fonts/signature.woff2") format("woff2");
+  font-display: swap;
+}
 * { box-sizing: border-box; }
+:root { --header-height: 76px; --offset: var(--header-height); }
+@media (max-width: 670px) { :root { --header-height: 66px; } }
 html { scroll-behavior: smooth; scroll-padding-top: var(--offset, 32px); }
 body, h1, h2, h3, h4, p, dl, dd, ul, ol, figure { margin: 0; padding: 0; }
 body { word-break: keep-all; overflow-wrap: anywhere; color: var(--ink); background: white; }
@@ -26,3 +33,87 @@ svg.ic { display: inline-block; vertical-align: middle; flex: none; }
   html { scroll-behavior: auto; }
   *, *::after, *::before { animation: none !important; transition: none !important; }
 }
+
+/* The same masthead and home destinations on all six pages. */
+.header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  background: #0f172a;
+  color: white;
+  font: 400 16px/1.7 SJ, "Malgun Gothic", sans-serif;
+}
+.header-in, .main-nav { display: flex; align-items: center; }
+.header-in {
+  width: min(1184px, 100% - 32px);
+  margin-inline: auto;
+  height: var(--header-height);
+  justify-content: space-between;
+}
+.signature {
+  display: block;
+  position: relative;
+  width: 171px;
+  font: 42px/46px Signature, cursive;
+  white-space: nowrap;
+  letter-spacing: -.025em;
+  color: #94c5ff;
+  transform: rotate(-3deg);
+}
+.signature::after {
+  position: absolute;
+  content: "";
+  width: 95%;
+  height: 5px;
+  bottom: 3px;
+  left: 2px;
+  border-top: 2px solid;
+  border-radius: 50%;
+  transform: rotate(-4deg);
+}
+.signature:hover, .signature:focus-visible { color: #d3e9ff; }
+.hamburger { display: none; }
+.main-nav { gap: clamp(16px, 2.5vw, 32px); }
+.main-nav a {
+  font-size: 14px;
+  font-weight: 650;
+  color: #cfd1d5;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+.main-nav a[aria-current], .main-nav a:hover { color: white; border-color: currentColor; }
+@media (max-width: 700px) { .header-in { width: calc(100% - 20px); } }
+@media (max-width: 670px) {
+  .signature { font-size: 33px; line-height: 36px; width: 134px; }
+  .main-nav { display: none; }
+  .hamburger { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #ffffff38; border-radius: 4px; }
+  .hamburger span, .hamburger span::before, .hamburger span::after { width: 14px; height: 1.5px; display: block; background: currentColor; }
+  .hamburger span::before, .hamburger span::after { content: ""; position: absolute; transform: translateY(-4px); }
+  .hamburger span::after { transform: translateY(4px); }
+  .main-nav.open {
+    display: grid;
+    position: absolute;
+    right: 10px;
+    top: calc(100% - 6px);
+    width: min(288px, 100% - 20px);
+    max-height: calc(100dvh - 80px);
+    overflow: auto;
+    padding: 8px;
+    gap: 4px;
+    background: #0f172a;
+    border: 1px solid #ffffff38;
+    border-radius: 4px;
+    box-shadow: 0 14px 32px #050c211c;
+  }
+  .main-nav a { border: none; border-left: 3px solid transparent; padding: 11.5px 12px; }
+  .main-nav a[aria-current], .main-nav a:hover { border-color: white; background: #ffffff10; }
+  .main-nav a:focus-visible { outline-offset: -3px; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .main-nav.open { animation: enter .2s ease-out; }
+  @keyframes enter {
+    from { opacity: .35; translate: 0 12px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}
+@media print { .header { display: none; } }
