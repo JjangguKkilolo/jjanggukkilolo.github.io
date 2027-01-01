@@ -1,4 +1,4 @@
-/* The same two team measurements on the project card and the WindWise page. */
+/* WindWise: model comparison on the same 2022 test hours. */
 .wind-bars {
   --axis-label: 4.5em;
   --value-label: 3.5em;
@@ -42,4 +42,14 @@
 .wind-bars figcaption { margin-top: 1.1em; }
 @media(max-width: 560px) {
   .wind-bars { --axis-label: 3.65em; --value-label: 2.85em; --row-gap: .62em; font-size: 14px; }
+}
+
+.wind-bars.wind-models {
+  --axis-label: 5.2em;
+  --value-label: 4.3em;
+}
+.wind-models .plot-row > span:first-child { white-space: nowrap; }
+.wind-models .plot-row b { text-align: right; }
+@media (max-width: 560px) {
+  .wind-bars.wind-models { --axis-label: 4.95em; --value-label: 4em; --row-gap: .5em; }
 }

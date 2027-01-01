@@ -15,7 +15,7 @@
 <meta content="AI 개발자 조승진입니다. 부품의 융착 상태를 판별하는 CNN을 학습하고 자동차 부품 구매팀의 단가 협상 서비스에서 LLM을 연동했습니다. 풍력발전량 예측과 학자금 증빙 OCR 및 YOLOv8n 경량화 경험을 소개합니다." property="og:description"/>
 <link href="assets/sj-mark.svg" rel="icon" type="image/svg+xml"/>
 <link href="assets/site.css?v=c0b798311d" rel="stylesheet"/>
-<link href="assets/wind-chart.css?v=b38632d78f" rel="stylesheet"/>
+<link href="assets/wind-chart.css?v=b3f970c450" rel="stylesheet"/>
 <link href="assets/home.css?v=44733958e8" rel="stylesheet"/>
 <script defer="" src="assets/site.js?v=b076e332c4"></script>
 </head>
@@ -128,11 +128,11 @@
 </div>
 </a>
 <a aria-label="WindWise 풍력발전량 예측 자세히 보기" class="card windwise" href="projects/windwise.html">
-<div aria-hidden="true" class="cover"><div class="wind-bars wind-hero"><strong>팀 LSTM 예측 오차 <small>(NMAE)</small></strong><div class="plot-row"><span>튜닝 전</span><span aria-hidden="true" class="plot-area"><i style="width:88.00%"></i></span><b>22%</b></div><div class="plot-row"><span>튜닝 후</span><span aria-hidden="true" class="plot-area"><i style="width:72.00%"></i></span><b>18%</b></div><div aria-hidden="true" class="plot-axis"><span>0%</span><span>5%</span><span>10%</span><span>15%</span><span>20%</span><span>25%</span></div></div></div>
+<div aria-hidden="true" class="cover"><div class="wind-bars wind-hero wind-models"><strong>경주 풍력단지 예측 오차 <small>(NMAE)</small></strong><div class="plot-row"><span>최근접 이웃</span><span aria-hidden="true" class="plot-area"><i style="width:91.12%"></i></span><b>22.78%</b></div><div class="plot-row"><span>LSTM</span><span aria-hidden="true" class="plot-area"><i style="width:70.12%"></i></span><b>17.53%</b></div><div aria-hidden="true" class="plot-axis"><span>0%</span><span>5%</span><span>10%</span><span>15%</span><span>20%</span><span>25%</span></div></div></div>
 <div class="card-body">
 <h3>WindWise</h3>
 <p class="subtitle">풍력발전량 예측</p>
-<p class="summary">검증 오차를 보며 LSTM의 학습 횟수를 조정했습니다. 공모전 후에는 기상 변수를 주성분으로 묶어 봤습니다. 두 지역을 따로 비교하니 영광과 경주에서 결과가 달랐습니다. <strong class="outcome pair-result"><span>팀 LSTM 오차 22% → 18%</span> <span class="separate">/ </span><span>공모전 후 개인 평가 14%</span></strong></p>
+<p class="summary">한국동서발전 공모전에 검증으로 고른 LSTM을 제출했습니다. 2022년 발전량을 다시 예측했을 때 경주와 영광 모두 최근접 이웃보다 오차가 작았습니다. <strong class="outcome pair-result"><span>LSTM 예측 오차(NMAE)</span> <span class="separate">/ </span><span>경주 17.53% · 영광 8.83%</span></strong></p>
 <dl>
 <div><dt>기간</dt><dd>2024.09.20 ~ 11.02</dd></div>
 <div><dt>역할</dt><dd>팀장 · 모델 선정과 튜닝</dd></div>
