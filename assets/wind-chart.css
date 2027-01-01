@@ -53,3 +53,36 @@
 @media (max-width: 560px) {
   .wind-bars.wind-models { --axis-label: 4.95em; --value-label: 4em; --row-gap: .5em; }
 }
+
+/* 개인 실험은 같은 경주 자료로 학습한 두 조건을 한 묶음으로 표시한다. */
+.case-opening + .stats.wind-stats {
+  grid-template-columns: 1fr 1fr minmax(18rem,1.72fr);
+  font-variant-numeric: tabular-nums;
+}
+.wind-stats .personal-comparison {
+  padding-left: 22px;
+  border-left: 1px solid #23648d45;
+}
+.wind-stats .personal-comparison dd {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 12px;
+}
+.wind-stats .personal-comparison small {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 400;
+  color: var(--sub);
+}
+.wind-stats .personal-comparison dt { margin-top: 3px; font-size: 13px; }
+#recheck .ev-table.numeric :is(th,td):first-child { width: 28%; }
+#recheck .ev-table.numeric thead th { white-space: normal; }
+@media (max-width: 720px) {
+  .case-opening + .stats.wind-stats { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px 12px; }
+  .wind-stats .personal-comparison {
+    grid-column: 1/-1; padding: 12px 0 0;
+    border-left: none; border-top: 1px solid #23648d36;
+  }
+}

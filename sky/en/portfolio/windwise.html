@@ -98,7 +98,7 @@
             <h2><span>04</span> Follow-up</h2>
             <h3>Revisiting the competition data</h3>
             <p>While studying for the Big Data Analysis Engineer exam, I learned about principal component analysis (PCA). I wanted to see if I could reduce the error further, so I applied PCA to the weather data on my own.</p>
-            <p>I encoded wind direction as sine and cosine and used PCA to reduce the weather inputs to three components. I trained the LSTM on 2020 data with five different random seeds. The mean validation NMAE for Gyeongju in 2021 was 14.36%.</p>
+            <p>I encoded wind direction as sine and cosine and trained the LSTM with five different random seeds for each set of inputs. On the Gyeongju validation data, mean NMAE was 13.64% with all seven weather variables and 14.36% with three principal components. The full set gave a lower error in all five runs.</p>
           </section>
         </article>
       </div>

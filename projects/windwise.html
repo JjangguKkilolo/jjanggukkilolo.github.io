@@ -5,17 +5,17 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>WindWise | 풍력발전량 예측 | 조승진</title>
-<meta content="발전량 예측 오차와 정산금을 함께 평가하는 공모전에서 경주와 영광의 풍력발전량을 예측했습니다. 제출한 LSTM을 다시 학습해 구한 예측 오차는 경주 17.53%, 영광 8.83%였습니다. 공모전 후 경주 개인 실험의 검증 오차는 5회 평균 14.36%였습니다." name="description"/>
+<meta content="발전량 예측 오차와 정산금을 함께 평가하는 공모전에서 경주와 영광의 풍력발전량을 예측했습니다. 제출한 LSTM을 다시 학습해 구한 예측 오차는 경주 17.53%, 영광 8.83%였습니다. 공모전 후 경주 개인 실험에서 5회 평균 검증 오차는 기상 변수 7개를 썼을 때 13.64%, 주성분 3개를 썼을 때 14.36%였습니다." name="description"/>
 <meta content="#0f172a" name="theme-color"/>
 <link href="https://jjanggukkilolo.github.io/projects/windwise.html" rel="canonical"/>
 <meta content="ko_KR" property="og:locale"/>
 <meta content="article" property="og:type"/>
 <meta content="WindWise | 풍력발전량 예측 | 조승진" property="og:title"/>
 <meta content="https://jjanggukkilolo.github.io/projects/windwise.html" property="og:url"/>
-<meta content="발전량 예측 오차와 정산금을 함께 평가하는 공모전에서 경주와 영광의 풍력발전량을 예측했습니다. 제출한 LSTM을 다시 학습해 구한 예측 오차는 경주 17.53%, 영광 8.83%였습니다. 공모전 후 경주 개인 실험의 검증 오차는 5회 평균 14.36%였습니다." property="og:description"/>
+<meta content="발전량 예측 오차와 정산금을 함께 평가하는 공모전에서 경주와 영광의 풍력발전량을 예측했습니다. 제출한 LSTM을 다시 학습해 구한 예측 오차는 경주 17.53%, 영광 8.83%였습니다. 공모전 후 경주 개인 실험에서 5회 평균 검증 오차는 기상 변수 7개를 썼을 때 13.64%, 주성분 3개를 썼을 때 14.36%였습니다." property="og:description"/>
 <link href="../assets/sj-mark.svg" rel="icon" type="image/svg+xml"/>
 <link href="../assets/site.css?v=1d28683a47" rel="stylesheet"/>
-<link href="../assets/wind-chart.css?v=b3f970c450" rel="stylesheet"/>
+<link href="../assets/wind-chart.css?v=9c86112923" rel="stylesheet"/>
 <link href="../assets/case.css?v=b40bb92f63" rel="stylesheet"/>
 <script defer="" src="../assets/site.js?v=03c988522f"></script>
 </head>
@@ -45,10 +45,10 @@
 </div>
 <figure class="opening-figure opening-results"><div class="farm-results"><b>한 시간 뒤 발전량 예측 오차 <small>(NMAE)</small></b><div class="by-farm"><strong>경주</strong><div class="error-row"><span>최근접 이웃</span><i aria-hidden="true"><em style="width:91.12%"></em></i><b>22.78%</b></div><div class="error-row"><span>제출한 LSTM</span><i aria-hidden="true"><em style="width:70.12%"></em></i><b>17.53%</b></div></div><div class="by-farm"><strong>영광</strong><div class="error-row"><span>최근접 이웃</span><i aria-hidden="true"><em style="width:44.88%"></em></i><b>11.22%</b></div><div class="error-row"><span>제출한 LSTM</span><i aria-hidden="true"><em style="width:35.32%"></em></i><b>8.83%</b></div></div></div><figcaption>막대가 짧을수록 예측한 발전량이 실제 발전량에 가깝습니다.</figcaption></figure>
 </div>
-<dl class="stats" aria-label="풍력단지별 예측 오차(NMAE)">
+<dl class="stats wind-stats" aria-label="단지별 예측 오차와 공모전 후 개인 실험의 검증 오차">
 <div><dt>경주 NMAE</dt><dd>17.53%</dd></div>
 <div><dt>영광 NMAE</dt><dd>8.83%</dd></div>
-<div><dt>공모전 후 경주 개인 실험 <span class="count">(검증 NMAE 평균)</span></dt><dd aria-label="검증 NMAE 5회 평균 14.36%">14.36%</dd></div>
+<div class="personal-comparison"><dt>공모전 후 경주 개인 실험 <span class="count">(검증 NMAE 5회 평균)</span></dt><dd><span>13.64%<small>기상 변수 7개</small></span><span>14.36%<small>주성분 3개</small></span></dd></div>
 </dl>
 <div class="meta"><span>2024.09.20 ~ 11.02</span><span>BDA 한국동서발전 공모전</span></div>
 <div class="role"><b>담당</b> 2인 팀 / 팀장 / 예측 모델 비교와 LSTM 튜닝</div>
@@ -121,20 +121,20 @@
 <p>지상 10m의 풍속과 지표면 거칠기로 터빈 허브 높이인 100m의 풍속을 계산했습니다. 두 높이의 풍속과 풍향, 기온 등 7개 입력값에 PCA를 적용해 주성분 세 개를 추렸습니다.</p>
 <figure class="route-figure"><ol aria-label="공모전 이후 개인 실험" class="route">
 <li><svg aria-hidden="true" fill="none" height="42" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 48 48" width="42"><path d="M7 11c0-9 34-9 34 0v26c0 9-34 9-34 0z M7 11c0 9 34 9 34 0M7 24c0 9 34 9 34 0"></path></svg><strong>경주 기상 자료</strong><span>풍향을 두 값으로 변환</span></li>
-<li><svg aria-hidden="true" fill="none" height="42" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 48 48" width="42"><path d="M3 14 24 4l21 10-21 10z M3 23l21 10 21-10M3 32l21 11 21-11"></path></svg><strong>두 조건 비교</strong><span>입력 7개와 주성분 3개</span></li>
+<li><svg aria-hidden="true" fill="none" height="42" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 48 48" width="42"><path d="M3 14 24 4l21 10-21 10z M3 23l21 10 21-10M3 32l21 11 21-11"></path></svg><strong>두 조건 비교</strong><span>기상 변수 7개와 주성분 3개</span></li>
 <li><svg aria-hidden="true" fill="none" height="42" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 48 48" width="42"><path d="M6 5v37h38 M12 31l10-12 8 6 12-17M34 8h8v8"></path></svg><strong>LSTM 학습</strong><span>초기값을 바꿔 5회씩</span></li>
 </ol></figure>
-<h3>주성분을 세 개로 줄였을 때의 검증 오차</h3>
-<p id="regional-test">같은 경주 자료로 초기값을 바꿔 가며 다섯 번씩 학습했습니다. 검증 오차는 입력값 7개를 그대로 썼을 때 평균 13.64%, 주성분 3개로 줄였을 때 <b>평균 14.36%</b>였습니다.</p>
-<div class="table ev-table numeric"><table aria-describedby="regional-test" aria-label="경주 풍력단지 LSTM 5회 검증 오차"><thead><tr><th scope="col">학습 회차</th><th scope="col">검증 오차(NMAE)</th></tr></thead><tbody>
-<tr><th scope="row">1회</th><td>14.32%</td></tr>
-<tr><th scope="row">2회</th><td>14.46%</td></tr>
-<tr><th scope="row">3회</th><td>14.29%</td></tr>
-<tr><th scope="row">4회</th><td>14.30%</td></tr>
-<tr><th scope="row">5회</th><td>14.40%</td></tr>
-<tr class="picked"><th scope="row"><b>5회 평균</b></th><td><b>14.36%</b></td></tr>
+<h3>기상 변수 7개와 주성분 3개의 검증 오차</h3>
+<p id="regional-test">같은 경주 자료로 초기값을 바꿔 가며 LSTM을 다섯 번씩 학습했습니다. 평균 검증 오차는 기상 변수 7개를 그대로 썼을 때 <b>13.64%</b>, 주성분 3개로 줄였을 때 <b>14.36%</b>였습니다.</p>
+<div class="table ev-table numeric"><table aria-describedby="regional-test" aria-label="경주 풍력단지 LSTM 입력 조건별 5회 검증 오차(NMAE)"><thead><tr><th scope="col">학습 회차</th><th scope="col">기상 변수 7개</th><th scope="col">주성분 3개</th></tr></thead><tbody>
+<tr><th scope="row">1회</th><td>13.50%</td><td>14.32%</td></tr>
+<tr><th scope="row">2회</th><td>13.68%</td><td>14.46%</td></tr>
+<tr><th scope="row">3회</th><td>13.66%</td><td>14.29%</td></tr>
+<tr><th scope="row">4회</th><td>13.91%</td><td>14.30%</td></tr>
+<tr><th scope="row">5회</th><td>13.45%</td><td>14.40%</td></tr>
+<tr class="picked"><th scope="row"><b>5회 평균</b></th><td><b>13.64%</b></td><td><b>14.36%</b></td></tr>
 </tbody></table></div>
-<p class="caption">※ 주성분 3개를 쓴 LSTM · 검증 자료 8,739시간 · 평균은 반올림 전 값으로 계산</p>
+<p class="caption">※ 경주 검증 자료 8,739시간 · 평균은 반올림 전 값으로 계산</p>
 <p>다섯 번 모두 기상 변수를 그대로 넣었을 때 오차가 더 작았습니다.</p>
 </section>
 </article>
