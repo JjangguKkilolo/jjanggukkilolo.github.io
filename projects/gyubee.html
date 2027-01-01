@@ -46,7 +46,7 @@
 </dl>
 <p class="bench">팀에서 가상 납입증명서 100건을 대조했습니다. 0원과 합계를 뺀 239개 항목 중 학기가 적힌 항목은 219개였습니다.</p>
 <div class="meta"><span>2026.11 ~ 2026.12</span><span>SKALA 4기 최종 팀 프로젝트</span></div>
-<div class="role"><b>담당</b> OCR 개발 / 개인정보 마스킹 / 규정 검사 연동</div>
+<div class="role"><b>담당</b> 6인 팀 / 증빙 OCR 개발 / 개인정보 마스킹 / 규정&nbsp;검사&nbsp;연동</div>
 <ul class="tags"><li>Python</li><li>PaddleOCR-VL</li><li>PP-OCRv5</li></ul>
 </div>
 <svg aria-hidden="true" class="hills" preserveaspectratio="none" viewbox="0 0 1440 216">
@@ -69,8 +69,8 @@
 <article aria-label="규비 개발 과정" class="article">
 <section id="context">
 <h2><span class="section-no">01</span>금액마다 위치를 남긴 이유</h2>
-<p>규비는 직원이 제출한 복리후생 증빙을 사내 규정과 대조하는 서비스입니다. 저는 납입증명서를 읽는 OCR을 개발하고 그 결과를 규정 검사에 연결했습니다.</p>
-<p>팀에서 요청한 일은 OCR 결과를 넘기는 것이었습니다. 그런데 수업료가 372만 원으로 같아도 장학금은 학기마다 달랐습니다. 금액만 보내면 어느 쪽에서 얼마를 빼야 할지 알 수 없었습니다. 그래서 금액마다 학기와 항목명을 붙이고 세 값이 표에서 각각 어느 칸에 있었는지 남겼습니다.</p>
+<p>규비는 직원이 낸 복리후생 증빙을 사내 규정과 대조하는 서비스입니다. 저는 증빙을 읽는 OCR 모듈을 개발하고 판독 결과를 규정 검사에 연결했습니다.</p>
+<p>두 학기 수업료가 모두 372만 원인 납입증명서가 있었습니다. 장학금은 학기마다 달라서 금액만 넘기면 어느 쪽에서 얼마를 빼야 할지 알 수 없었습니다. 그래서 금액마다 학기와 항목명을 붙이고 각각 표의 어느 칸에서 읽었는지도 남겼습니다.</p>
 <figure class="screen"><a aria-label="규비에서 조건별 판정과 등록금 납입 확인서를 대조하는 화면 확대" class="photo" href="../assets/gyubee-review.png"><img alt="규비에서 조건별 판정과 등록금 납입 확인서를 대조하는 화면" height="900" loading="lazy" src="../assets/gyubee-review.png" width="1440"/><span><svg aria-hidden="true" class="ic i-expand" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="17"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"></path></svg></span></a><figcaption>가상 증빙을 사용한 검수 화면입니다. 학교 이름을 공식 목록에서 확인하지 못하면 담당자가 오른쪽 원본과 대조할 수 있도록 표시합니다.</figcaption></figure>
 </section>
 <section id="ocr">
@@ -87,7 +87,7 @@
 <li>사진에서는 새로 찾은 금액의 위치를 같은 행의 이름과 같은 열의 제목에 맞춰 봤습니다. 들어갈 칸이 하나일 때만 채웠습니다.</li>
 <li>수업료인지 장학금인지 구분할 수 없으면 규정 검사에서 합산을 보류했습니다. 빈칸은 눈에 띄어도 잘못 더한 금액은 맞는 값처럼 넘어갈 수 있기 때문입니다.</li></ul>
 <h3>개인정보와 납입일 구분</h3>
-<p>전화번호가 여러 조각으로 읽히면 숫자를 이어 붙여 형식을 확인한 뒤 가렸습니다. 학번도 가리되 규정을 확인하는 데 필요한 여덟 자리 납입일은 남겼습니다. 이름은 신청 정보와 대조해 가리므로 한 글자만 다르게 읽혀도 놓칠 수 있습니다.</p>
+<p>학교명에 전화번호가 붙어 있으면 학교명까지 가려졌습니다. 괄호와 붙임표로 나뉜 숫자를 전화번호 하나로 묶어 번호만 가리도록 고쳤습니다. 학번은 가리고 규정 검사에 필요한 여덟 자리 납입일은 남겼습니다.</p>
 </section>
 <section id="example">
 <h2><span class="section-no">03</span>두 번 나온 372만 원</h2>

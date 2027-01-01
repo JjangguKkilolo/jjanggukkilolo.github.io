@@ -38,14 +38,14 @@
 <div class="wrap case-start" id="main">
 <div class="case-label"><span>CASE 05</span><span>YOLOv8 <i>/</i> 인원 계수용 모델 경량화</span><a aria-label="포트폴리오 PDF에서 이 프로젝트 보기" class="case-pdf" href="../portfolio.pdf#page=5" rel="noopener" target="_blank" title="포트폴리오 PDF">PDF <span aria-hidden="true">↗</span></a></div>
 <h1>사람 수를 세는 YOLOv8n 경량화</h1>
-<p class="standfirst">휴대전화 카메라로 사람 수를 세는 앱을 만들었습니다.<br/>제가 맡은 INT8 모델에 10% 가지치기를 더하자 추론 시간은 줄었지만 탐지 성능도 떨어졌습니다. 팀은 기본 모델과 탐지 성능이 같았던 5% 가지치기 모델을 앱에 썼습니다.</p>
+<p class="standfirst">휴대전화 카메라로 사람 수를 세는 앱에서 모델 경량화를 맡았습니다.<br/>INT8 모델에 10% 가지치기를 더하자 추론 시간은 줄었지만 탐지 성능도 떨어졌습니다. 팀은 기본 모델과 탐지 성능이 같았던 5% 가지치기 모델을 앱에 썼습니다.</p>
 <dl class="stats">
 <div><dt>INT8 양자화만 적용</dt><dd>151.7 ms</dd></div>
 <div><dt>10% 가지치기 추가</dt><dd>62.6 ms</dd></div>
 <div><dt>탐지 성능 (mAP50-95)</dt><dd>0.448 → 0.315</dd></div>
 </dl>
 <div class="meta"><span>2024년 1학기</span><span>경기대학교 캡스톤디자인</span></div>
-<div class="role"><b>담당</b> INT8 양자화와 10% 가지치기 실험 / 논문 초안 전체 작성</div>
+<div class="role"><b>담당</b> 6인 팀 / 실험 환경 구성 / INT8 모델의 10% 가지치기 전후 비교 / 논문 초안 작성</div>
 <ul class="tags"><li>YOLOv8n</li><li>INT8</li><li>Pruning</li></ul>
 </div>
 <svg aria-hidden="true" class="hills" preserveaspectratio="none" viewbox="0 0 1440 216">
@@ -69,7 +69,7 @@
 <section id="goal">
 <h2><span class="section-no">01</span>속도와 탐지 성능을 함께 본 이유</h2>
 <p>카메라에 비친 한 사람을 두 번 세거나 아예 놓치는 경우가 있었습니다. 매 프레임을 빨리 처리해도 인원수가 틀리면 시간대별 인원 기록을 믿기 어려웠습니다.</p>
-<p>팀에서 YOLOv8n을 가볍게 만드는 다섯 가지 실험을 나눠 맡았습니다. 저는 가중치를 8비트 정수로 바꾸는 INT8 양자화를 적용했습니다. 여기에 가중치 일부를 덜어 내는 가지치기까지 적용하면 계산 시간이 얼마나 더 줄어드는지 비교했습니다.</p>
+<p>팀장과 함께 실험 환경을 마련한 뒤 다섯 가지 경량화 실험을 팀원들과 나눠 맡았습니다. 저는 가중치를 8비트 정수로 바꾸는 INT8 양자화만 적용한 모델과 여기에 가지치기를 더한 모델을 비교했습니다.</p>
 </section>
 <section id="mine">
 <h2><span class="section-no">02</span>INT8 양자화와 10% 가지치기</h2>
@@ -105,7 +105,7 @@
 <section id="paper">
 <h2><span class="section-no">04</span>논문</h2>
 <h3>People Counting을 위한 YOLOv8 모델 경량화</h3>
-<p>기본 모델과 경량화한 다섯 모델의 실험 결과를 정리해 논문 초안을 썼습니다. 한국정보기술학회 하계종합학술대회 논문에 공동저자로 참여했습니다.</p>
+<p>제가 맡은 두 조건과 팀원들이 측정한 네 조건의 결과를 모아 논문 초안 전체를 썼습니다. 한국정보기술학회 하계종합학술대회 논문에 공동저자로 참여했습니다.</p>
 <details class="supplement"><summary>논문 표 1 원본 보기</summary><figure class="source-table"><a aria-label="기본 모델과 경량화한 다섯 조건의 평가 결과 확대" class="photo" href="../assets/yolo-evaluation.png"><img alt="기본 모델과 경량화한 다섯 조건의 평가 결과" height="1030" loading="lazy" src="../assets/yolo-evaluation.png" width="817"/><span><svg aria-hidden="true" class="ic i-expand" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="17"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"></path></svg></span></a><figcaption>공동 집필한 논문 원고의 표 1입니다. COCO128에서 비교한 여섯 조건이 담겨 있습니다.</figcaption></figure></details>
 <p>한국정보기술학회 2024년도 하계종합학술대회 및 대학생논문경진대회 논문집<br/>2024.05 / 878~880쪽</p>
 <div class="refs"><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11825688" rel="noopener noreferrer" target="_blank">DBpia 논문 보기 <span aria-hidden="true">↗</span></a></div>

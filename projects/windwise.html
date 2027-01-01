@@ -39,14 +39,14 @@
 <div class="wrap case-start" id="main">
 <div class="case-label"><span>CASE 03</span><span>WindWise <i>/</i> 풍력발전량 예측</span><a aria-label="포트폴리오 PDF에서 이 프로젝트 보기" class="case-pdf" href="../portfolio.pdf#page=3" rel="noopener" target="_blank" title="포트폴리오 PDF">PDF <span aria-hidden="true">↗</span></a></div>
 <h1>기상 예보를 이용한 풍력발전량 예측</h1>
-<p class="standfirst">한국동서발전 공모전에서 경주와 영광 풍력단지의 발전량을 예측했습니다.<br/>팀장으로 예측 모델을 비교하고 LSTM의 학습 조건을 조정했습니다. 공모전에는 검증으로 고른 LSTM을 제출했습니다.</p>
+<p class="standfirst">한국동서발전 공모전에서 경주와 영광 풍력단지의 발전량을 예측했습니다.<br/>팀원이 기상 자료를 전처리하고 저는 모델별 예측 오차를 비교했습니다. 두 단지에서 모두 검증 오차가 가장 작았던 LSTM을 제출했습니다.</p>
 <dl class="stats" aria-label="풍력단지별 예측 오차(NMAE)">
 <div><dt>경주 NMAE <span class="count">(2022년 재현 평가)</span></dt><dd>17.53%</dd></div>
 <div><dt>영광 NMAE <span class="count">(2022년 재현 평가)</span></dt><dd>8.83%</dd></div>
 <div><dt>경주 개인 실험 <span class="count">(2021년 검증 5회 평균)</span></dt><dd>14.36%</dd></div>
 </dl>
 <div class="meta"><span>2024.09.20 ~ 11.02</span><span>BDA 한국동서발전 공모전</span></div>
-<div class="role"><b>담당</b> 팀장 / 모델 비교와 하이퍼파라미터 튜닝</div>
+<div class="role"><b>담당</b> 2인 팀 / 팀장 / 예측 모델 비교와 LSTM 튜닝</div>
 <ul class="tags"><li>Python</li><li>LSTM</li><li>Bayesian Optimization</li></ul>
 </div>
 <svg aria-hidden="true" class="hills" preserveaspectratio="none" viewbox="0 0 1440 216">
@@ -70,7 +70,7 @@
 <section id="search">
 <h2><span class="section-no">01</span>LSTM 학습을 멈춘 기준</h2>
 <p>풍속이 초속 5m라는 예보 한 건만 보면 바람이 강해지는 중인지 약해지는 중인지 모릅니다. 그전까지 풍속이 어떻게 변했는지도 예측에 쓰려고 시간 순서대로 기상 자료를 LSTM에 넣었습니다.</p>
-<p>그런데 층을 더 쌓고 학습 횟수를 늘리자 검증 오차가 오히려 커질 때가 있었습니다. 과적합을 줄이려고 학습 방법을 두 가지 바꿨습니다.</p><ul class="points"><li>학습 중 일부 뉴런을 무작위로 끄는 드롭아웃을 적용했습니다.</li>
+<p>LSTM의 층을 더 쌓고 학습 횟수를 늘리자 검증 오차가 오히려 커질 때가 있었습니다. 과적합을 줄이려고 두 가지 방법을 썼습니다.</p><ul class="points"><li>학습 중 일부 뉴런을 무작위로 끄는 드롭아웃을 적용하고 그 비율을 조정했습니다.</li>
 <li>검증 오차가 더 줄지 않으면 남은 학습 횟수와 관계없이 멈췄습니다.</li></ul>
 <p>랜덤 서치와 베이지안 최적화로 찾은 설정을 기존 설정과 비교했습니다. 경주와 영광에서 각각 검증 오차가 가장 작은 설정을 골랐습니다.</p>
 </section>
@@ -88,8 +88,8 @@
 </section>
 <section id="charts">
 <h2><span class="section-no">03</span>발전기 한 대로 해 본 별도 실험</h2>
-<p>팀원은 발전기별로 과거 예보를 한 시간씩 살펴보고 날씨가 가장 비슷했던 시각의 발전량을 쓰자고 했습니다. 영광의 35번 발전기에서 이 방법으로 예측한 값과 실제 발전량을 비교했습니다.</p>
-<p>기온과 습도가 비슷해도 풍속이 다르면 발전량이 달라집니다. 팀원은 두 예보의 차이를 계산할 때 풍속에 가장 큰 가중치를 줬습니다.</p>
+<p>공모전 때 팀원은 발전기마다 날씨가 가장 비슷했던 시각을 찾아 그때의 발전량을 예측값으로 쓰는 모델을 만들었습니다. 이 모델은 제가 처음 학습한 모델보다 오차가 작았습니다. 그래서 팀원의 모델을 기준으로 삼고 이보다 오차가 작은 후보만 골라 학습 조건을 조정했습니다.</p>
+<p>기온과 습도가 비슷해도 풍속이 다르면 발전량이 달라집니다. 그래서 팀원은 두 예보를 비교할 때 풍속에 가장 큰 가중치를 줬습니다. 아래는 이 방식으로 영광 35번 발전기의 발전량을 예측한 결과입니다.</p>
 <figure class="route-figure"><ol aria-label="예보와 과거 기록을 비교한 순서" class="route">
 <li><svg aria-hidden="true" fill="none" height="42" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 48 48" width="42"><path d="M4 18h22a6 6 0 1 0-6-6M4 24h33a6 6 0 1 0-5-9M4 30h24a6 6 0 1 1-6 6"></path></svg><strong>예측할 시각의 예보</strong><span>기상 변수 8개</span></li>
 <li><svg aria-hidden="true" fill="none" height="42" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 48 48" width="42"><path d="M4 11h9m8 0h23M4 24h25m8 0h7M4 37h13m8 0h19 M21 11a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M37 24a4 4 0 1 1-8 0 4 4 0 1 1 8 0M25 37a4 4 0 1 1-8 0 4 4 0 1 1 8 0"></path></svg><strong>변수 값 조정</strong><span>0~1로 변환 · 풍속 ×100</span></li>
