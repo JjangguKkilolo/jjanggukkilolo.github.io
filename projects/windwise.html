@@ -5,16 +5,16 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>WindWise | 풍력발전량 예측 | 조승진</title>
-<meta content="공모전에 제출한 LSTM으로 한 시간 뒤 발전량을 예측했습니다. 예측 오차는 경주 17.53%, 영광 8.83%였습니다. 공모전 후 경주 자료로 진행한 개인 실험에서 검증 오차는 5회 평균 14.36%였습니다." name="description"/>
+<meta content="발전량 예측 오차와 정산금을 함께 평가하는 공모전에서 경주와 영광의 풍력발전량을 예측했습니다. 제출한 LSTM의 예측 오차는 경주 17.53%, 영광 8.83%였습니다. 공모전 후 경주 개인 실험의 검증 오차는 5회 평균 14.36%였습니다." name="description"/>
 <meta content="#0f172a" name="theme-color"/>
 <link href="https://jjanggukkilolo.github.io/projects/windwise.html" rel="canonical"/>
 <meta content="ko_KR" property="og:locale"/>
 <meta content="article" property="og:type"/>
 <meta content="WindWise | 풍력발전량 예측 | 조승진" property="og:title"/>
 <meta content="https://jjanggukkilolo.github.io/projects/windwise.html" property="og:url"/>
-<meta content="공모전에 제출한 LSTM으로 한 시간 뒤 발전량을 예측했습니다. 예측 오차는 경주 17.53%, 영광 8.83%였습니다. 공모전 후 경주 자료로 진행한 개인 실험에서 검증 오차는 5회 평균 14.36%였습니다." property="og:description"/>
+<meta content="발전량 예측 오차와 정산금을 함께 평가하는 공모전에서 경주와 영광의 풍력발전량을 예측했습니다. 제출한 LSTM의 예측 오차는 경주 17.53%, 영광 8.83%였습니다. 공모전 후 경주 개인 실험의 검증 오차는 5회 평균 14.36%였습니다." property="og:description"/>
 <link href="../assets/sj-mark.svg" rel="icon" type="image/svg+xml"/>
-<link href="../assets/site.css?v=6af083356d" rel="stylesheet"/>
+<link href="../assets/site.css?v=1ce455ed49" rel="stylesheet"/>
 <link href="../assets/wind-chart.css?v=b3f970c450" rel="stylesheet"/>
 <link href="../assets/case.css?v=b40bb92f63" rel="stylesheet"/>
 <script defer="" src="../assets/site.js?v=03c988522f"></script>
@@ -41,14 +41,14 @@
 <div class="case-opening">
 <div class="opening-copy">
 <h1>한 시간 뒤 풍력발전량 예측</h1>
-<p class="standfirst">현재 풍속만으로는 바람이 강해지는지 잦아드는지 알기 어렵습니다. 직전 20시간의 기상 자료로 경주와 영광의 한 시간 뒤 발전량을 예측했습니다.</p>
+<p class="standfirst">풍력발전 사업자는 다음 날 발전량을 정해진 오차 범위 안에서 맞히면 예측 정산금을 받을 수 있습니다. 저희 팀은 경주와 영광의 기상 예보를 20시간씩 묶어 어느 모델이 한 시간 뒤 발전량을 더 잘 맞히는지 비교했습니다.</p>
 </div>
 <figure class="opening-figure opening-results"><div class="farm-results"><b>한 시간 뒤 발전량 예측 오차 <small>(NMAE)</small></b><div class="by-farm"><strong>경주</strong><div class="error-row"><span>최근접 이웃</span><i aria-hidden="true"><em style="width:91.12%"></em></i><b>22.78%</b></div><div class="error-row"><span>제출한 LSTM</span><i aria-hidden="true"><em style="width:70.12%"></em></i><b>17.53%</b></div></div><div class="by-farm"><strong>영광</strong><div class="error-row"><span>최근접 이웃</span><i aria-hidden="true"><em style="width:44.88%"></em></i><b>11.22%</b></div><div class="error-row"><span>제출한 LSTM</span><i aria-hidden="true"><em style="width:35.32%"></em></i><b>8.83%</b></div></div></div><figcaption>막대가 짧을수록 예측한 발전량이 실제 발전량에 가깝습니다.</figcaption></figure>
 </div>
 <dl class="stats" aria-label="풍력단지별 예측 오차(NMAE)">
 <div><dt>경주 NMAE</dt><dd>17.53%</dd></div>
 <div><dt>영광 NMAE</dt><dd>8.83%</dd></div>
-<div><dt>공모전 후 경주 개인 실험</dt><dd>14.36%</dd></div>
+<div><dt>공모전 후 경주 개인 실험 <span class="count">(검증 평균)</span></dt><dd aria-label="검증 NMAE 5회 평균 14.36%">14.36%</dd></div>
 </dl>
 <div class="meta"><span>2024.09.20 ~ 11.02</span><span>BDA 한국동서발전 공모전</span></div>
 <div class="role"><b>담당</b> 2인 팀 / 팀장 / 예측 모델 비교와 LSTM 튜닝</div>
@@ -74,7 +74,8 @@
 <article aria-label="WindWise 개발 과정" class="article">
 <section id="charts">
 <h2><span class="section-no">01</span>팀원이 만든 예측 모델</h2>
-<p>공모전 초반에는 팀원이 만든 모델이 제가 처음 학습한 모델보다 정확했습니다. 팀원은 발전기마다 예보가 가장 비슷했던 과거 시각을 찾아 그때의 실제 발전량을 예측값으로 썼습니다.</p>
+<p>공모전에서는 두 풍력단지의 발전량 예측 오차와 그에 따른 정산금, 분석 방법을 평가했습니다.</p>
+<p>초반에는 팀원이 만든 모델이 제가 처음 학습한 모델보다 정확했습니다. 팀원은 발전기마다 예보가 가장 비슷했던 과거 시각을 찾아 그때의 실제 발전량을 예측값으로 썼습니다.</p>
 <p>기온과 습도가 비슷해도 풍속에 따라 발전량은 크게 달라집니다. 그래서 팀원은 두 예보를 비교할 때 풍속에 가장 큰 가중치를 줬습니다.</p>
 <figure class="route-figure"><ol aria-label="예보와 과거 기록을 비교한 순서" class="route">
 <li><svg aria-hidden="true" fill="none" height="42" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 48 48" width="42"><path d="M4 18h22a6 6 0 1 0-6-6M4 24h33a6 6 0 1 0-5-9M4 30h24a6 6 0 1 1-6 6"></path></svg><strong>예측할 시각의 예보</strong><span>기상 변수 8개</span></li>
@@ -93,7 +94,7 @@
 </section>
 <section id="baseline">
 <h2><span class="section-no">02</span>최근접 이웃과 LSTM 비교</h2>
-<p>풍속이 초속 5m라는 예보만으로는 바람이 강해지는지 잦아드는지 알기 어렵습니다. 저는 풍력단지별로 직전 20시간의 기상 자료를 묶어 한 시간 뒤 발전량을 예측했습니다.</p>
+<p>풍속이 초속 5m라는 예보만으로는 바람이 강해지는지 잦아드는지 알기 어렵습니다. 저는 풍력단지별로 직전 20시간의 기상 예보를 묶어 한 시간 뒤 발전량을 예측했습니다.</p>
 <p>최근접 이웃은 날씨가 가장 비슷했던 20시간을 과거 기록에서 찾아 그다음 한 시간의 발전량을 예측값으로 썼습니다. 최근접 이웃과 랜덤 포레스트에는 기상 변수 여섯 개의 20시간치를 한 줄로 펼쳐 넣고, LSTM에는 한 시간씩 순서대로 넣었습니다.</p>
 <p>경주에서는 LSTM의 오차가 최근접 이웃보다 5.25%p 작았습니다. NMAE는 평균 절대 오차를 설비 용량으로 나눈 값입니다.</p>
 <h3>풍력단지별 예측 오차</h3>

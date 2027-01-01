@@ -14,7 +14,7 @@
 <meta content="https://jjanggukkilolo.github.io/" property="og:url"/>
 <meta content="AI 개발자 조승진입니다. 부품의 융착 상태를 판별하는 CNN을 학습하고 자동차 부품 구매팀의 단가 협상 서비스에서 LLM을 연동했습니다. 풍력발전량 예측과 학자금 증빙 OCR 및 YOLOv8n 경량화 경험을 소개합니다." property="og:description"/>
 <link href="assets/sj-mark.svg" rel="icon" type="image/svg+xml"/>
-<link href="assets/site.css?v=6af083356d" rel="stylesheet"/>
+<link href="assets/site.css?v=1ce455ed49" rel="stylesheet"/>
 <link href="assets/wind-chart.css?v=b3f970c450" rel="stylesheet"/>
 <link href="assets/home.css?v=6a1c3a6702" rel="stylesheet"/>
 <script defer="" src="assets/site.js?v=03c988522f"></script>
@@ -114,7 +114,7 @@
 <div class="card-body">
 <h3>CNN</h3>
 <p class="subtitle">부품 융착 불량 판별</p>
-<p class="summary">융착부 모양이 비슷한 부품을 구분하려고 CNN을 학습했습니다. 팀은 업체의 LabVIEW 검사 화면에 부품 사진과 불량 점수를 함께 표시했습니다. 시험에서 불량품 <strong>18장 중 15장</strong>을 찾았습니다.</p>
+<p class="summary">사진을 봐도 융착부 모양이 비슷해 양품과 불량품을 구분하기 어려웠습니다. 저희 팀은 업체의 LabVIEW 검사 화면에 부품 사진과 CNN의 불량 점수를 함께 표시했습니다. 시험에서 불량품 <strong>18장 중 15장</strong>을 찾았습니다.</p>
 <dl>
 <div><dt>기간</dt><dd>2023.08.01 ~ 08.23</dd></div>
 <div><dt>역할</dt><dd>4인 팀 · 사진 전처리와 증강 / CNN 학습과 결과 분석</dd></div>
@@ -142,7 +142,7 @@
 <div class="card-body">
 <h3>WindWise</h3>
 <p class="subtitle">풍력발전량 예측</p>
-<p class="summary">현재 풍속만으로는 바람이 강해지는지 알기 어려워 직전 20시간의 기상 자료로 한 시간 뒤 발전량을 예측했습니다. 제출한 LSTM의 오차는 경주 17.53%, 영광 8.83%였습니다. <strong class="outcome pair-result"><span>공모전 후 개인 실험에서</span> <span>경주의 검증 오차는</span> <span>5회 평균 14.36%였습니다.</span></strong></p>
+<p class="summary">풍력발전 사업자는 다음 날 발전량을 정확히 예측하면 정산금을 받을 수 있습니다. 공모전에 제출한 LSTM으로 한 시간 뒤 발전량을 예측했을 때 오차는 경주 17.53%, 영광 8.83%였습니다. <strong class="outcome pair-result"><span>공모전 후 개인 실험에서</span> <span>경주의 검증 오차는</span> <span>5회 평균 14.36%였습니다.</span></strong></p>
 <dl>
 <div><dt>기간</dt><dd>2024.09.20 ~ 11.02</dd></div>
 <div><dt>역할</dt><dd>2인 팀 · 팀장 / 예측 모델 비교와 LSTM 튜닝</dd></div>
@@ -170,7 +170,7 @@
 <div class="card-body">
 <h3>YOLOv8n</h3>
 <p class="subtitle">사람 수를 세는 모델 경량화</p>
-<p class="summary">시간대마다 인원을 직접 세는 수고를 줄이려고 휴대전화 카메라로 사람 수를 세는 앱을 만들었습니다. 5초마다 인원을 기록하고 시간대별 변화를 그래프로 보여 줍니다. <strong class="outcome pair-result"><span>INT8에 10% 가지치기 추가</span> <span>151.7ms → 62.6ms</span></strong></p>
+<p class="summary">시간대마다 인원을 직접 세는 수고를 줄이려고 휴대전화 카메라로 사람 수를 세는 앱을 만들었습니다. 5초마다 인원을 기록하고 시간대별 변화를 그래프로 보여 줍니다. <strong class="outcome pair-result"><span>INT8 모델에 10% 가지치기를 더했을 때</span> <span>T4 기준 추론 시간 151.7ms → 62.6ms</span></strong></p>
 <dl>
 <div><dt>기간</dt><dd>2024년 1학기</dd></div>
 <div><dt>역할</dt><dd>6인 팀 · INT8 양자화 실험 / 논문 초안 작성</dd></div>
@@ -230,7 +230,7 @@
 <article>
 <span class="num">02</span>
 <h3>백엔드와 LLM 연동</h3>
-<p>AI 담당 팀원과 API 명세를 정했습니다. 답변 속 금액을 DB와 대조하고 확정한 인사말과 다른 문서가 발송되지 않도록 했습니다.</p>
+<p>AI 담당 팀원과 API 명세를 정했습니다. AI가 답한 금액은 DB에서 조회한 값과 대조했습니다. 인사말이 바뀌면 담당자가 다시 확인해야 제안서를 보낼 수 있게 했습니다.</p>
 <ul><li class="core">Java</li><li class="core">Spring</li><li>FastAPI</li><li>Ollama</li><li class="core">MCP</li><li>OpenAPI</li></ul>
 </article>
 <article>

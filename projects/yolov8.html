@@ -14,7 +14,7 @@
 <meta content="https://jjanggukkilolo.github.io/projects/yolov8.html" property="og:url"/>
 <meta content="시간대별 인원 변화를 보려면 같은 장소에서 계속 사람을 세야 합니다. 휴대전화 카메라로 사람 수를 세고 5초마다 기록해 그래프로 보여 주는 앱을 만들었습니다." property="og:description"/>
 <link href="../assets/sj-mark.svg" rel="icon" type="image/svg+xml"/>
-<link href="../assets/site.css?v=6af083356d" rel="stylesheet"/>
+<link href="../assets/site.css?v=1ce455ed49" rel="stylesheet"/>
 <link href="../assets/case.css?v=b40bb92f63" rel="stylesheet"/>
 <script defer="" src="../assets/site.js?v=03c988522f"></script>
 </head>
@@ -42,13 +42,14 @@
 <h1>휴대전화로 사람 수를 세는 앱</h1>
 <p class="standfirst">시간대별 인원 변화를 보려면 같은 장소에서 계속 사람을 세야 합니다. 휴대전화 카메라로 사람 수를 세고 5초마다 기록해 그래프로 보여 주는 앱을 만들었습니다.</p>
 </div>
-<figure class="opening-figure opening-yolov8"><a class="photo" href="../assets/yolo-app.png" aria-label="카메라 화면에서 탐지한 사람 9명과 별도로 저장한 시간대별 인원 그래프 확대"><img src="../assets/yolo-app.png" width="492" height="434" alt="카메라 화면에서 탐지한 사람 9명과 별도로 저장한 시간대별 인원 그래프" fetchpriority="high"/><span><svg aria-hidden="true" class="ic i-expand" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="17"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"></path></svg></span></a><figcaption>왼쪽은 카메라로 센 인원, 오른쪽은 따로 저장한 시간대별 기록입니다.</figcaption></figure>
+<figure class="opening-figure opening-yolov8"><a class="photo" href="../assets/yolo-app.png" aria-label="카메라 화면에서 탐지한 사람 9명과 다른 때 저장한 시간대별 인원 그래프 확대"><img src="../assets/yolo-app.png" width="492" height="434" alt="카메라 화면에서 탐지한 사람 9명과 다른 때 저장한 시간대별 인원 그래프" fetchpriority="high"/><span><svg aria-hidden="true" class="ic i-expand" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="17"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"></path></svg></span></a><figcaption>왼쪽은 카메라로 센 인원, 오른쪽은 다른 때 저장한 시간대별 기록입니다.</figcaption></figure>
 </div>
-<dl class="stats">
-<div><dt>INT8 양자화만 적용</dt><dd>151.7 ms</dd></div>
-<div><dt>10% 가지치기 추가</dt><dd>62.6 ms</dd></div>
+<dl class="stats" aria-label="Colab T4에서 비교한 INT8 모델의 추론 시간과 탐지 성능">
+<div><dt>추론 시간 (INT8만 적용)</dt><dd>151.7 ms</dd></div>
+<div><dt>추론 시간 (INT8 + 10% 가지치기)</dt><dd>62.6 ms</dd></div>
 <div><dt>탐지 성능 (mAP50-95)</dt><dd>0.448 → 0.315</dd></div>
 </dl>
+<p class="bench">※ 추론 시간은 Colab T4에서 5회 측정한 평균입니다. 앱에는 5% 가지치기 모델을 썼습니다.</p>
 <div class="meta"><span>2024년 1학기</span><span>경기대학교 캡스톤디자인</span></div>
 <div class="role"><b>담당</b> 6인 팀 / 실험 환경 구성 / INT8 모델의 10% 가지치기 전후 비교 / 논문 초안 작성</div>
 <ul class="tags"><li>YOLOv8n</li><li>INT8</li><li>Pruning</li></ul>
