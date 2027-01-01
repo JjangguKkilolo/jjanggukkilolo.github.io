@@ -121,12 +121,17 @@
 <li><svg aria-hidden="true" fill="none" height="42" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 48 48" width="42"><path d="M3 14 24 4l21 10-21 10z M3 23l21 10 21-10M3 32l21 11 21-11"></path></svg><strong>주성분 분석</strong><span>입력 7개를 주성분 3개로</span></li>
 <li><svg aria-hidden="true" fill="none" height="42" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 48 48" width="42"><path d="M6 5v37h38 M12 31l10-12 8 6 12-17M34 8h8v8"></path></svg><strong>LSTM 재학습</strong><span>초기값을 바꿔 5회 학습</span></li>
 </ol></figure>
-<p>초기값을 바꿔 LSTM을 다섯 번 다시 학습했습니다. <b>경주의 2021년 검증 오차(NMAE)는 평균 14.36%</b>였습니다.</p>
-<p class="caption">※ 2021년 검증 8,739시간 · 2022년 시험 8,503시간의 평균 오차 16.89%</p>
-<h3>경주와 영광에서 주성분 수를 바꿔 본 결과</h3>
-<p>두 단지에서는 풍향과 100m 풍속을 제외한 기상 변수 여섯 개로 별도 실험을 했습니다. 학습 조건을 고정하고 변수를 그대로 쓴 경우와 주성분 네 개 또는 세 개로 줄인 경우를 비교했습니다.</p>
-<p id="regional-test">2020년 자료로 학습하고 2021년 자료로 검증했습니다. 2022년에는 직전 20시간의 기상 자료로 한 시간 뒤의 발전량을 예측했습니다.</p>
-<div class="table ev-table numeric"><table aria-describedby="regional-test" aria-label="2022년 풍력단지별 PCA 조건에 따른 LSTM 시험 오차"><thead><tr><th scope="col">LSTM 입력</th><th scope="col">경주</th><th scope="col">영광</th></tr></thead><tbody><tr><th scope="row">기상 변수 6개</th><td><b>17.33%</b></td><td>8.83%</td></tr><tr><th scope="row">주성분 4개<small>분산 95% 이상 유지</small></th><td>17.55%</td><td>8.25%</td></tr><tr><th scope="row">주성분 3개</th><td>17.99%</td><td><b>7.23%</b></td></tr></tbody></table></div><p class="caption">※ 2022년 단지별 8,503시간 · 조건별로 한 번씩 다시 학습한 LSTM의 NMAE</p><p class="result">영광에서는 주성분 세 개로 줄이자 오차가 8.83%에서 7.23%로 낮아졌습니다. 경주는 반대로 17.33%에서 17.99%로 높아졌습니다.</p><p>2021년 검증에서는 두 곳 모두 여섯 변수를 그대로 썼을 때 오차가 가장 작았습니다. 변수를 줄인 효과는 발전단지와 예측한 해에 따라 달랐습니다.</p>
+<h3>경주 풍력단지의 2021년 검증 결과</h3>
+<p id="regional-test">초기값에 따라 오차가 얼마나 달라지는지 보려고 같은 자료로 LSTM을 다섯 번 학습했습니다. 검증 오차는 14.29%에서 14.46% 사이였고 <b>평균은 14.36%</b>였습니다.</p>
+<div class="table ev-table numeric"><table aria-describedby="regional-test" aria-label="경주 풍력단지 LSTM 5회 검증 오차"><thead><tr><th scope="col">학습 회차</th><th scope="col">검증 오차(NMAE)</th></tr></thead><tbody>
+<tr><th scope="row">1회</th><td>14.32%</td></tr>
+<tr><th scope="row">2회</th><td>14.46%</td></tr>
+<tr><th scope="row">3회</th><td>14.29%</td></tr>
+<tr><th scope="row">4회</th><td>14.30%</td></tr>
+<tr><th scope="row">5회</th><td>14.40%</td></tr>
+<tr class="picked"><th scope="row"><b>5회 평균</b></th><td><b>14.36%</b></td></tr>
+</tbody></table></div>
+<p class="caption">※ 2021년 검증 8,739시간 · 2022년 시험 8,503시간의 평균 오차 16.89% · 평균은 반올림 전 값으로 계산</p>
 </section>
 </article>
 </main>
