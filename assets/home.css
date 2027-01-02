@@ -93,11 +93,11 @@ h1::after { content: ""; display: block; width: 96px; height: 4px; background: v
 .btn:hover { background: #075985; }
 .hero .outline:hover { background: white; color: var(--ink); }
 .profile img {
-  width: 232px;
+  width: 192px;
   height: auto;
-  aspect-ratio: 1 / 1.1;
-  object-fit: cover;
-  object-position: center 38%;
+  aspect-ratio: auto 3 / 4;
+  object-fit: contain;
+  object-position: center;
   margin: 0 auto 20px;
   border: 2px solid #30394a;
   border-radius: 4px;
@@ -276,7 +276,7 @@ footer .notice:not(:empty) { display: block; margin-top: 5px; }
   h1 span:first-child { display: block; }
   h1 { text-wrap: balance; }
   .profile { width: min(100%, 480px); }
-  .profile img { width: 184px; }
+  .profile img { width: 152px; }
   .contact, .split { gap: 40px; }
   .split .heading, .contact .heading { margin-bottom: 0; }
   .split .tags { margin-top: 32px; }
